@@ -140,6 +140,50 @@
             <span class="nav-txt">Danh bạ khách hàng</span>
           </router-link>
         </nav>
+
+        <nav class="nav-group" aria-label="Nội dung và Hình ảnh">
+          <div class="nav-group-label">Nội dung &amp; Hình ảnh</div>
+
+          <router-link
+            v-if="authStore.hasPermission('PORTFOLIO_VIEW')"
+            to="/quan-tri-hy-su-studio/album"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-regular fa-images nav-ico"></i>
+            <span class="nav-txt">Album &amp; Thư viện ảnh</span>
+          </router-link>
+
+          <router-link
+            v-if="authStore.hasPermission('BANNER_VIEW')"
+            to="/quan-tri-hy-su-studio/banner"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-panorama nav-ico"></i>
+            <span class="nav-txt">Banner trang chủ</span>
+          </router-link>
+
+          <router-link
+            v-if="authStore.hasPermission('SERVICE_VIEW')"
+            to="/quan-tri-hy-su-studio/dich-vu"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles nav-ico"></i>
+            <span class="nav-txt">Dịch vụ cưới</span>
+          </router-link>
+
+          <router-link
+            v-if="authStore.hasPermission('PACKAGE_VIEW')"
+            to="/quan-tri-hy-su-studio/goi-cuoi"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-box-open nav-ico"></i>
+            <span class="nav-txt">Gói cưới trọn gói</span>
+          </router-link>
+        </nav>
       </q-scroll-area>
 
       <div class="sidebar-footer">
@@ -207,6 +251,10 @@ const currentPageTitle = computed(() => {
   if (path.includes('/danh-gia')) return 'Kiểm duyệt đánh giá'
   if (path.includes('/khach-hang')) return 'Danh bạ khách hàng'
   if (path.includes('/tu-van')) return 'Yêu cầu tư vấn'
+  if (path.includes('/album')) return 'Album & Thư viện hình ảnh'
+  if (path.includes('/banner')) return 'Banner & Ảnh trang chủ'
+  if (path.includes('/dich-vu')) return 'Quản lý dịch vụ cưới'
+  if (path.includes('/goi-cuoi')) return 'Quản lý gói cưới trọn gói'
   return 'Hệ thống quản trị'
 })
 

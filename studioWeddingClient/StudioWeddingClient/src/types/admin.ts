@@ -169,3 +169,108 @@ export interface PagedAdminResponse<T> {
 }
 
 export type AdminBookingRow = BookingDetailDto
+
+// ==================== CMS & PORTFOLIO ====================
+export interface AdminPortfolioCategoryRow {
+  categoryId: number
+  name: string
+  slug: string
+  description?: string | null
+  isActive: boolean
+  displayOrder: number
+  albumCount: number
+  createdAt: string
+}
+
+export interface AdminAlbumRow {
+  albumId: number
+  categoryId: number
+  categoryName: string
+  title: string
+  slug: string
+  description?: string | null
+  coverImageUrl?: string | null
+  isFeatured: boolean
+  isActive: boolean
+  displayOrder: number
+  photoCount: number
+  createdAt: string
+  updatedAt: string
+}
+
+export interface AdminPhotoRow {
+  photoId: number
+  albumId: number
+  imageUrl: string
+  thumbnailUrl?: string | null
+  caption?: string | null
+  displayOrder: number
+  isActive: boolean
+  createdAt: string
+}
+
+export interface AdminBannerRow {
+  bannerId: number
+  title: string
+  description?: string | null
+  linkUrl?: string | null
+  displayOrder: number
+  isActive: boolean
+  startDate?: string | null
+  endDate?: string | null
+  imageCount: number
+  firstImageUrl?: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface AdminImageBannerRow {
+  imageBannerId: number
+  bannerId: number
+  imageUrl: string
+  mobileImageUrl?: string | null
+  altText?: string | null
+  displayOrder: number
+  isActive: boolean
+  createdAt: string
+}
+
+export interface AdminServiceRow {
+  serviceId: number
+  name: string
+  slug: string
+  description?: string | null
+  price: number
+  durationMinutes?: number | null
+  imageUrl?: string | null
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface AdminPackageServiceItem {
+  serviceId: number
+  serviceName: string
+  servicePrice: number
+  quantity: number
+}
+
+export interface AdminPackageRow {
+  packageId: number
+  name: string
+  slug: string
+  description?: string | null
+  price: number
+  imageUrl?: string | null
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+  includedServices: AdminPackageServiceItem[]
+}
+
+export interface ServiceOptionItem {
+  serviceId: number
+  name: string
+  price: number
+  isActive: boolean
+}

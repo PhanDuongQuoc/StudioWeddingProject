@@ -19,6 +19,10 @@ const routes: RouteRecordRaw[] = [
       { path: 'danh-gia', component: () => import('@/pages/admin/AdminReviewsPage.vue') },
       { path: 'khach-hang', component: () => import('@/pages/admin/AdminCustomersPage.vue') },
       { path: 'tu-van', component: () => import('@/pages/admin/AdminContactsPage.vue') },
+      { path: 'album', component: () => import('@/pages/admin/AdminAlbumsPage.vue') },
+      { path: 'banner', component: () => import('@/pages/admin/AdminBannersPage.vue') },
+      { path: 'dich-vu', component: () => import('@/pages/admin/AdminServicesPage.vue') },
+      { path: 'goi-cuoi', component: () => import('@/pages/admin/AdminPackagesPage.vue') },
     ],
   },
   {
