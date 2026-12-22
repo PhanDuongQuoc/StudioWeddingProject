@@ -72,7 +72,7 @@
                 </q-item-section>
                 <q-item-section>Lịch đặt của tôi</q-item-section>
               </q-item>
-              <q-item clickable v-close-popup v-if="authStore.userRoles.includes('Admin')" to="/quan-tri-hy-su-studio">
+              <q-item clickable v-close-popup v-if="authStore.isAdminOrStaff" to="/quan-tri-hy-su-studio">
                 <q-item-section avatar>
                   <q-icon name="fa-solid fa-gauge" size="16px" />
                 </q-item-section>
@@ -192,7 +192,7 @@
               </router-link>
 
               <router-link
-                v-if="authStore.userRoles.includes('Admin')"
+                v-if="authStore.isAdminOrStaff"
                 to="/quan-tri-hy-su-studio"
                 class="btn-vintage-outline full-width font-serif q-mb-sm"
                 @click="mobileMenuOpen = false"

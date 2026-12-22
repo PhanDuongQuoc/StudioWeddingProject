@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import authService from '@/services/authService'
+import adminService from '@/services/adminService'
 import type { LoginRequest, RegisterRequest, UserProfileDto } from '@/types/auth'
+import type { AdminLoginRequest } from '@/types/admin'
 
 interface AuthState {
   token: string | null
@@ -44,7 +46,13 @@ export const useAuthStore = defineStore('auth', {
     isAuthenticated: (state) => !!state.token,
     currentUser: (state) => state.user,
     userRoles: (state) => state.roles,
-    hasRole: (state) => (role: string) => state.roles.includes(role),
+    hasRole: (state) => (role: string) =>
+      state.roles.some((r) => r.toUpperCase() === role.toUpperCase()),
+    isAdminOrStaff: (state) =>
+      state.roles.some((r) => ['ADMIN', 'STAFF'].includes(r.toUpperCase())),
+    hasPermission: (state) => (perm: string) =>
+      state.roles.some((r) => r.toUpperCase() === 'ADMIN') ||
+      state.permissions.some((p) => p.toUpperCase() === perm.toUpperCase()),
   },
 
   actions: {
@@ -66,6 +74,33 @@ export const useAuthStore = defineStore('auth', {
           return res
         }
         throw new Error(res.message || 'Đăng nhập thất bại!')
+      } finally {
+        this.isLoading = false
+      }
+    },
+
+    async adminLogin(credentials: AdminLoginRequest) {
+      this.isLoading = true
+      try {
+        const res = await adminService.login(credentials)
+        if (res.success && res.accessToken && res.user) {
+          this.token = res.accessToken
+          this.user = {
+            userId: res.user.userId,
+            username: res.user.username,
+            email: res.user.email,
+            fullName: res.user.fullName
+          }
+          this.roles = res.roles || []
+          this.permissions = res.permissions || []
+
+          localStorage.setItem('access_token', res.accessToken)
+          localStorage.setItem('auth_user', JSON.stringify(this.user))
+          localStorage.setItem('auth_roles', JSON.stringify(this.roles))
+          localStorage.setItem('auth_permissions', JSON.stringify(this.permissions))
+          return res
+        }
+        throw new Error(res.message || 'Đăng nhập quản trị thất bại!')
       } finally {
         this.isLoading = false
       }

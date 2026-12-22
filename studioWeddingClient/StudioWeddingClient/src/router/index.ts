@@ -35,8 +35,27 @@ export default defineRouter((/* { store, ssrContext } */) => {
   });
 
   Router.beforeEach((to) => {
-    if (to.meta?.requiresAuth) {
-      const token = localStorage.getItem('access_token');
+    const token = localStorage.getItem('access_token');
+    let roles: string[];
+    try {
+      const rawRoles = localStorage.getItem('auth_roles');
+      roles = rawRoles ? (JSON.parse(rawRoles) as string[]) : [];
+    } catch {
+      roles = [];
+    }
+
+    const isAdminOrStaff = roles.some((r) => ['ADMIN', 'STAFF'].includes(r.toUpperCase()));
+
+    if (to.matched.some((record) => record.meta?.requiresAdmin)) {
+      if (!token || !isAdminOrStaff) {
+        return {
+          path: '/dang-nhap-quan-tri-hy-su-studio',
+          query: { redirect: to.fullPath },
+        };
+      }
+    }
+
+    if (to.matched.some((record) => record.meta?.requiresAuth)) {
       if (!token) {
         return {
           path: '/dang-nhap',
@@ -44,6 +63,7 @@ export default defineRouter((/* { store, ssrContext } */) => {
         };
       }
     }
+
     return true;
   });
 

@@ -159,7 +159,7 @@ async function handleLogin() {
       const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
       if (redirect && redirect.startsWith('/')) {
         await router.push(redirect)
-      } else if (authStore.userRoles.includes('Admin')) {
+      } else if (authStore.isAdminOrStaff) {
         await router.push('/quan-tri-hy-su-studio')
       } else {
         await router.push('/trang-chu')

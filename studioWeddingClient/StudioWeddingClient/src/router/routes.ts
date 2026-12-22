@@ -10,9 +10,15 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/quan-tri-hy-su-studio',
     component: () => import('@/layouts/AdminLayout.vue'),
+    meta: { requiresAdmin: true },
     children: [
-      { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') },
+      { path: '', redirect: '/quan-tri-hy-su-studio/tong-quan' },
+      { path: 'tong-quan', component: () => import('@/pages/admin/AdminDashboardPage.vue') },
+      { path: 'don-dat-lich', component: () => import('@/pages/admin/AdminBookingsPage.vue') },
+      { path: 'thanh-toan', component: () => import('@/pages/admin/AdminPaymentsPage.vue') },
+      { path: 'danh-gia', component: () => import('@/pages/admin/AdminReviewsPage.vue') },
+      { path: 'khach-hang', component: () => import('@/pages/admin/AdminCustomersPage.vue') },
+      { path: 'tu-van', component: () => import('@/pages/admin/AdminContactsPage.vue') },
     ],
   },
   {
@@ -53,8 +59,7 @@ const routes: RouteRecordRaw[] = [
     path: '/dang-nhap-quan-tri-hy-su-studio',
     component: () => import('@/layouts/AuthAdminLayout.vue'),
     children: [
-      { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') },
+      { path: '', component: () => import('@/pages/admin/AdminLoginPage.vue') },
     ]
   },
   {
