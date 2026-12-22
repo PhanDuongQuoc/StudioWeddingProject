@@ -55,8 +55,8 @@ function renderChart() {
       spacingLeft: 10,
       styledMode: false,
       style: {
-        fontFamily: "'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif",
-        color: '#242421'
+        fontFamily: "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif",
+        color: '#1C1B18'
       },
       ...props.options.chart
     },
@@ -79,7 +79,7 @@ function renderChart() {
       padding: 6,
       backgroundColor: '#FFFFFF',
       itemStyle: { color: '#45433D', fontWeight: '500', fontSize: '12px' },
-      itemHoverStyle: { color: '#8E2929' },
+      itemHoverStyle: { color: '#9B1D20' },
       itemHiddenStyle: { color: '#BDB7AC' },
       ...props.options.legend
     },

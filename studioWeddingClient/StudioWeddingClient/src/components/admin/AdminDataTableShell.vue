@@ -402,12 +402,12 @@ function clearSearch() {
   }
 
   thead th {
-    background: #8e2929;
+    background: #9b1d20;
     color: #ffffff;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     padding: 13px 14px;
     text-align: left;
     white-space: nowrap;
@@ -430,7 +430,7 @@ function clearSearch() {
       transition: background-color 0.15s ease;
 
       &:hover {
-        background: #762020;
+        background: #7a1417;
       }
     }
 
@@ -560,8 +560,8 @@ function clearSearch() {
   }
 
   .pg-num-btn.active {
-    background: #8e2929;
-    border-color: #8e2929;
+    background: #9b1d20;
+    border-color: #9b1d20;
     color: #ffffff;
     font-weight: 700;
   }

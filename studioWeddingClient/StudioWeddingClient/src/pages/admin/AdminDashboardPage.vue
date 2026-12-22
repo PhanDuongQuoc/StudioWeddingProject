@@ -61,55 +61,51 @@
     </div>
 
     <template v-else-if="overview">
-      <!-- Row 0: 4 Balanced KPI Cards -->
+      <!-- Row 0: 4 Balanced Editorial KPI Cards (Pure White) -->
       <div class="kpi-grid">
-        <div class="kpi-card">
+        <div class="kpi-card accent-lacquer">
           <div class="kpi-top">
             <span class="kpi-label">Doanh thu thực thu</span>
             <span class="kpi-trend" :class="overview.revenueGrowthPercent >= 0 ? 'up' : 'down'">
-              {{ overview.revenueGrowthPercent >= 0 ? '▲' : '▼' }} {{ Math.abs(overview.revenueGrowthPercent) }}%
+              {{ overview.revenueGrowthPercent >= 0 ? '+' : '' }}{{ overview.revenueGrowthPercent }}%
             </span>
           </div>
-          <div class="kpi-value">{{ formatCurrency(overview.totalPaidRevenue) }}</div>
+          <div class="kpi-value font-serif">{{ formatCurrency(overview.totalPaidRevenue) }}</div>
           <div class="kpi-foot">
-            <span class="kpi-dot rev"></span>
             Tháng này: <strong>{{ formatCurrency(overview.currentMonthRevenue) }}</strong>
           </div>
         </div>
 
-        <div class="kpi-card">
+        <div class="kpi-card accent-jade">
           <div class="kpi-top">
             <span class="kpi-label">Tổng đơn đặt lịch</span>
             <span class="kpi-trend neutral">{{ overview.pendingBookings }} chờ duyệt</span>
           </div>
-          <div class="kpi-value">{{ overview.totalBookings }} <span class="unit">đơn</span></div>
+          <div class="kpi-value font-serif">{{ overview.totalBookings }} <span class="unit font-sans">đơn</span></div>
           <div class="kpi-foot">
-            <span class="kpi-dot book"></span>
             Đã xác nhận: <strong>{{ overview.confirmedBookings }}</strong> · Hoàn thành: <strong>{{ overview.completedBookings }}</strong>
           </div>
         </div>
 
-        <div class="kpi-card">
+        <div class="kpi-card accent-amber">
           <div class="kpi-top">
             <span class="kpi-label">Tổng khách hàng</span>
             <span class="kpi-trend up">+{{ overview.newCustomersThisMonth }} tháng này</span>
           </div>
-          <div class="kpi-value">{{ overview.totalCustomers }} <span class="unit">khách</span></div>
+          <div class="kpi-value font-serif">{{ overview.totalCustomers }} <span class="unit font-sans">khách</span></div>
           <div class="kpi-foot">
-            <span class="kpi-dot cust"></span>
-            Tư vấn mới chưa xử lý: <strong>{{ overview.newContacts }}</strong>
+            Yêu cầu tư vấn mới: <strong>{{ overview.newContacts }}</strong>
           </div>
         </div>
 
-        <div class="kpi-card">
+        <div class="kpi-card accent-slate">
           <div class="kpi-top">
             <span class="kpi-label">Đánh giá khách hàng</span>
             <span class="kpi-trend warn">{{ overview.pendingReviews }} chờ duyệt</span>
           </div>
-          <div class="kpi-value">{{ overview.averageRating.toFixed(1) }} <span class="unit">/ 5.0 ★</span></div>
+          <div class="kpi-value font-serif">{{ overview.averageRating.toFixed(1) }} <span class="unit font-sans">/ 5.0 ★</span></div>
           <div class="kpi-foot">
-            <span class="kpi-dot revw"></span>
-            Mức độ hài lòng từ đơn đã hoàn thành
+            Điểm hài lòng từ các đơn hoàn thành
           </div>
         </div>
       </div>
@@ -495,8 +491,8 @@ const revenueTrendOptions = computed<Highcharts.Options>(() => {
         fillColor: {
           linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
           stops: [
-            [0, 'rgba(142, 41, 41, 0.24)'],
-            [1, 'rgba(142, 41, 41, 0.01)']
+            [0, 'rgba(155, 29, 32, 0.22)'],
+            [1, 'rgba(155, 29, 32, 0.01)']
           ]
         },
         lineWidth: 2.5,
@@ -504,7 +500,7 @@ const revenueTrendOptions = computed<Highcharts.Options>(() => {
           radius: 4,
           fillColor: '#FFFFFF',
           lineWidth: 2,
-          lineColor: '#8E2929'
+          lineColor: '#9B1D20'
         }
       }
     },
@@ -512,7 +508,7 @@ const revenueTrendOptions = computed<Highcharts.Options>(() => {
       {
         name: 'Doanh thu thực thu',
         type: 'areaspline',
-        color: '#8E2929',
+        color: '#9B1D20',
         data: buckets.map((b) => b.revenue)
       }
     ]
@@ -548,7 +544,7 @@ const topItemsColumnOptions = computed<Highcharts.Options>(() => {
       {
         name: 'Doanh thu gói / dịch vụ',
         type: 'column',
-        color: '#F2A359',
+        color: '#C98A3A',
         borderRadius: 6,
         data: items.map((i) => ({
           name: i.itemName,
@@ -588,7 +584,7 @@ const monthlyComboOptions = computed<Highcharts.Options>(() => {
         name: 'Doanh thu thực thu',
         type: 'column',
         yAxis: 0,
-        color: '#E07A5F',
+        color: '#B84A4D',
         borderRadius: 6,
         maxPointWidth: 36,
         data: buckets.map((b) => b.revenue),
@@ -598,13 +594,13 @@ const monthlyComboOptions = computed<Highcharts.Options>(() => {
         name: 'Số lượng đơn đặt lịch',
         type: 'spline',
         yAxis: 1,
-        color: '#2A9D8F',
+        color: '#1D4B46',
         lineWidth: 2.5,
         marker: {
           radius: 4.5,
           fillColor: '#FFFFFF',
           lineWidth: 2,
-          lineColor: '#2A9D8F'
+          lineColor: '#1D4B46'
         },
         data: buckets.map((b) => b.bookingCount),
         tooltip: { valueSuffix: ' đơn' }
@@ -617,11 +613,11 @@ const monthlyComboOptions = computed<Highcharts.Options>(() => {
 const statusDonutOptions = computed<Highcharts.Options>(() => {
   const dist = (overview.value?.bookingStatusDistribution || []).filter((d) => d.count > 0)
   const colorMap: Record<string, string> = {
-    PENDING: '#F2A359',
-    CONFIRMED: '#4F6BED',
-    IN_PROGRESS: '#8B5CF6',
-    COMPLETED: '#2A9D8F',
-    CANCELLED: '#D64550'
+    PENDING: '#C98A3A',
+    CONFIRMED: '#4B6473',
+    IN_PROGRESS: '#7A4E5D',
+    COMPLETED: '#1D4B46',
+    CANCELLED: '#9B1D20'
   }
 
   return {
@@ -660,7 +656,7 @@ const statusDonutOptions = computed<Highcharts.Options>(() => {
         data: dist.map((d) => ({
           name: d.label,
           y: d.count,
-          color: colorMap[d.key] || '#8E2929',
+          color: colorMap[d.key] || '#9B1D20',
           custom: { statusKey: d.key }
         }))
       }
@@ -671,7 +667,7 @@ const statusDonutOptions = computed<Highcharts.Options>(() => {
 // Chart 5: Modern Donut - Payment Method Breakdown
 const paymentMethodOptions = computed<Highcharts.Options>(() => {
   const rows = overview.value?.paymentMethodBreakdown || []
-  const palette = ['#8E2929', '#2A9D8F', '#F2A359', '#4F6BED', '#8B5CF6', '#78756E']
+  const palette = ['#9B1D20', '#1D4B46', '#C98A3A', '#4B6473', '#7A4E5D', '#857E73']
   return {
     tooltip: {
       pointFormat: 'Tổng thu: <b>{point.y:,.0f} ₫</b> ({point.percentage:.1f}%)'
@@ -1063,18 +1059,23 @@ onMounted(() => {
 
 .kpi-card {
   background: #ffffff;
-  border: 1px solid #e9e4dc;
-  border-radius: 14px;
+  border: 1px solid #eae4db;
+  border-top: 2px solid var(--color-burgundy);
+  border-radius: 12px;
   padding: 18px 20px;
-  box-shadow: 0 4px 18px rgba(24, 35, 34, 0.04);
+  box-shadow: 0 2px 12px rgba(28, 27, 24, 0.03);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  gap: 8px;
+  transition: border-color 0.2s ease;
+
+  &.accent-lacquer { border-top-color: #9b1d20; }
+  &.accent-jade { border-top-color: #1d4b46; }
+  &.accent-amber { border-top-color: #c98a3a; }
+  &.accent-slate { border-top-color: #4b6473; }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(24, 35, 34, 0.07);
+    border-color: #d6cdc0;
   }
 
   .kpi-top {
@@ -1085,55 +1086,40 @@ onMounted(() => {
 
     .kpi-label {
       font-size: 0.82rem;
-      font-weight: 600;
-      color: #78756e;
+      font-weight: 500;
+      color: var(--color-muted);
     }
 
     .kpi-trend {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 99px;
 
-      &.up { background: #eaf7ee; color: #1f6d3b; }
-      &.down { background: #fdeaea; color: #b83b3b; }
-      &.neutral { background: #edf2fb; color: #2b59a2; }
-      &.warn { background: #fef5e7; color: #b4690e; }
+      &.up { background: #edf6f3; color: #1d4b46; }
+      &.down { background: #fdf2f2; color: #9b1d20; }
+      &.neutral { background: #f2f5f7; color: #4b6473; }
+      &.warn { background: #fdf6eb; color: #9a6318; }
     }
   }
 
   .kpi-value {
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: #1f2421;
+    font-size: clamp(1.7rem, 2.2vw, 2.05rem);
+    font-weight: 600;
+    color: var(--color-ink);
     line-height: 1.15;
     font-variant-numeric: tabular-nums;
 
     .unit {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #78756e;
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--color-muted);
     }
   }
 
   .kpi-foot {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    color: #6b6861;
-
-    .kpi-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-
-      &.rev { background: #8e2929; }
-      &.book { background: #4f6bed; }
-      &.cust { background: #2a9d8f; }
-      &.revw { background: #f2a359; }
-    }
+    font-size: 0.79rem;
+    color: var(--color-ink-soft);
   }
 }
 
@@ -1344,7 +1330,7 @@ onMounted(() => {
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 7px;
-      background: #8e2929;
+      background: #9b1d20;
       color: #ffffff;
     }
   }
@@ -1365,7 +1351,7 @@ onMounted(() => {
   th {
     text-align: left;
     padding: 11px 12px;
-    background: #8e2929;
+    background: #9b1d20;
     color: #ffffff;
     font-weight: 700;
     font-size: 0.72rem;

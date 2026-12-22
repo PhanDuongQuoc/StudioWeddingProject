@@ -1,98 +1,112 @@
 <template>
   <div class="service-page">
-    <!-- 1. Unified Vintage Loading State -->
-    <VintageLoading v-if="isLoading" text="Đang tải danh sách dịch vụ..." />
+    <!-- 1. Loading State -->
+    <VintageLoading v-if="isLoading" text="Đang mở danh mục dịch vụ phòng ảnh..." />
 
     <!-- 2. Error State -->
     <div v-else-if="error" class="service-error-state studio-container">
-      <div class="error-box paper-card">
+      <div class="error-box">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="error-title font-serif">Không thể tải danh sách Dịch Vụ</h2>
         <p class="error-desc">{{ error }}</p>
-        <button @click="fetchServices" class="btn-vintage font-serif">
-          <i class="fa-solid fa-rotate-right q-mr-xs"></i>
+        <button type="button" @click="fetchServices" class="btn-vintage">
+          <i class="fa-solid fa-rotate-right"></i>
           <span>Thử lại</span>
         </button>
       </div>
     </div>
 
-    <!-- 3. Main Services Content (Exact Mockup Match) -->
-    <main v-else class="service-main-content studio-container">
+    <!-- 3. Main Services Directory -->
+    <main v-else class="service-main">
       <!-- Breadcrumb Bar -->
-      <nav class="breadcrumb-trail font-serif" aria-label="Breadcrumb">
-        <router-link to="/trang-chu">Trang chủ</router-link>
-        <span class="sep">/</span>
-        <span class="current-crumb">Dịch vụ</span>
-      </nav>
+      <section class="page-breadcrumb-bar">
+        <div class="studio-container">
+          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <router-link to="/trang-chu">Trang chủ</router-link>
+            <span class="sep">/</span>
+            <span class="current-crumb">Dịch vụ</span>
+          </nav>
+        </div>
+      </section>
 
-      <!-- Page Heading -->
-      <div class="page-title-row">
-        <h1 class="page-main-title font-serif">Dịch vụ của chúng tôi</h1>
-      </div>
+      <div class="studio-container page-body">
+        <!-- Editorial Masthead -->
+        <header class="page-masthead">
+          <div class="masthead-left">
+            <span class="masthead-kicker">DỊCH VỤ PHÒNG ẢNH · 服務項目</span>
+            <h1 class="masthead-title font-serif">Dịch Vụ Cưới Nghệ Thuật</h1>
+          </div>
+          <p class="masthead-lead">
+            Từ chụp ảnh phóng sự cưới, trang điểm cô dâu cổ điển đến cho thuê áo dài – váy cưới tuyển chọn, mỗi hạng mục đều được thực hiện tỉ mỉ theo dấu ấn điện ảnh thập niên 90.
+          </p>
+        </header>
 
-      <!-- Empty State -->
-      <div v-if="services.length === 0" class="empty-service-box">
-        <i class="fa-solid fa-camera empty-icon"></i>
-        <h3 class="empty-title font-serif">Chưa có dịch vụ nào</h3>
-        <p class="empty-desc font-serif">Hiện tại chưa có dịch vụ nào được cập nhật.</p>
-      </div>
+        <!-- Empty State -->
+        <div v-if="services.length === 0" class="empty-service-box">
+          <h3 class="empty-title font-serif">Chưa có dịch vụ nào được cập nhật</h3>
+          <p class="empty-desc">Quý khách vui lòng liên hệ trực tiếp để nhận tư vấn theo nhu cầu riêng.</p>
+        </div>
 
-      <!-- 3-Column Service Grid (Mockup Match) -->
-      <div v-else class="services-catalog-grid">
-        <article
-          v-for="service in services"
-          :key="service.serviceId"
-          class="service-card-mockup"
-        >
-          <router-link :to="`/dich-vu/${service.slug}`" class="card-inner-link">
-            <!-- Service Image Container -->
-            <div class="card-image-box">
-              <img
-                :src="service.imageUrl || defaultServiceCover"
-                :alt="service.name"
-                class="service-img film-photo"
-                loading="lazy"
-              />
-            </div>
-
-            <!-- Service Info Below Image -->
-            <div class="card-content-box">
-              <div class="title-with-arrow">
-                <h2 class="service-title font-serif">{{ service.name }}</h2>
-                <i class="fa-solid fa-arrow-right-long arrow-icon"></i>
+        <!-- 3-Column Editorial Directory Grid -->
+        <div v-else class="services-catalog-grid">
+          <article
+            v-for="(service, idx) in services"
+            :key="service.serviceId"
+            class="service-editorial-card"
+          >
+            <router-link :to="`/dich-vu/${service.slug}`" class="card-inner-link">
+              <div class="card-image-box">
+                <img
+                  :src="service.imageUrl || defaultServiceCover"
+                  :alt="service.name"
+                  class="service-img film-photo"
+                  loading="lazy"
+                />
+                <span class="service-index">{{ String((page - 1) * 9 + idx + 1).padStart(2, '0') }}</span>
               </div>
 
-              <p class="service-desc font-serif" v-if="service.description">
-                {{ truncateText(service.description, 90) }}
-              </p>
-            </div>
-          </router-link>
-        </article>
-      </div>
+              <div class="card-content-box">
+                <h2 class="service-title font-serif">{{ service.name }}</h2>
 
-      <!-- Pagination -->
-      <div class="pagination-row" v-if="totalPages > 1">
-        <button
-          class="page-arrow-btn"
-          :disabled="page <= 1"
-          @click="setPage(page - 1)"
-          title="Trang trước"
-        >
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
+                <p v-if="service.description" class="service-desc">
+                  {{ truncateText(service.description, 105) }}
+                </p>
 
-        <span class="page-indicator font-serif">
-          {{ String(page).padStart(2, '0') }} / {{ String(totalPages).padStart(2, '0') }}
-        </span>
+                <div class="card-foot">
+                  <span class="explore-label">Xem chi tiết dịch vụ</span>
+                  <i class="fa-solid fa-arrow-right-long arrow-icon"></i>
+                </div>
+              </div>
+            </router-link>
+          </article>
+        </div>
 
-        <button
-          class="page-arrow-btn"
-          :disabled="page >= totalPages"
-          @click="setPage(page + 1)"
-          title="Trang sau"
-        >
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
+        <!-- Pagination -->
+        <div v-if="totalPages > 1" class="pagination-row">
+          <button
+            type="button"
+            class="page-arrow-btn"
+            :disabled="page <= 1"
+            @click="setPage(page - 1)"
+            title="Trang trước"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <span class="page-indicator">
+            {{ String(page).padStart(2, '0') }} / {{ String(totalPages).padStart(2, '0') }}
+          </span>
+
+          <button
+            type="button"
+            class="page-arrow-btn"
+            :disabled="page >= totalPages"
+            @click="setPage(page + 1)"
+            title="Trang sau"
+          >
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
       </div>
     </main>
   </div>
@@ -115,7 +129,7 @@ const {
 
 const defaultServiceCover = 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80'
 
-function truncateText(text?: string | null, maxLen = 90): string {
+function truncateText(text?: string | null, maxLen = 105): string {
   if (!text) return ''
   if (text.length <= maxLen) return text
   return text.slice(0, maxLen).trim() + '...'
@@ -131,49 +145,80 @@ onMounted(async () => {
   min-height: 100vh;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  padding: 24px 0 80px;
+  padding-bottom: 88px;
 }
 
-.breadcrumb-trail {
-  margin-bottom: 24px;
+.page-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
 }
 
-.page-title-row {
-  margin-bottom: 36px;
+.page-body {
+  padding-top: clamp(32px, 5vw, 56px);
+}
 
-  .page-main-title {
-    font-size: clamp(2rem, 3.5vw, 2.5rem);
+// Masthead
+.page-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px 48px;
+  align-items: end;
+  padding-bottom: 32px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid var(--color-border);
+
+  @media (max-width: 840px) {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .masthead-kicker {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--color-burgundy);
     font-weight: 600;
-    color: var(--color-ink);
+    margin-bottom: 10px;
+  }
+
+  .masthead-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.08;
     margin: 0;
-    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .masthead-lead {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+    margin: 0;
   }
 }
 
-// 3-Column x 2-Row Grid Layout (Mockup Match)
+// 3-Column Editorial Directory Grid
 .services-catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1024px) {
     grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+    gap: 24px;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
   }
 }
 
-// Service Card (Exact Mockup Match)
-.service-card-mockup {
+.service-editorial-card {
   background-color: var(--color-paper-light);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  overflow: hidden;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 
   .card-inner-link {
     display: flex;
@@ -183,124 +228,135 @@ onMounted(async () => {
   }
 
   .card-image-box {
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background-color: var(--color-paper-dark);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border-light);
 
     .service-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.4s ease;
+    }
+
+    .service-index {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      background-color: rgba(17, 34, 32, 0.82);
+      color: var(--color-amber);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      font-weight: 500;
     }
   }
 
   .card-content-box {
-    padding: 18px 20px;
+    padding: 22px 24px 20px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 10px;
     flex-grow: 1;
 
-    .title-with-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-
-      .service-title {
-        font-size: 1.22rem;
-        font-weight: 600;
-        color: var(--color-ink);
-        margin: 0;
-        line-height: 1.35;
-        transition: color 0.2s;
-      }
-
-      .arrow-icon {
-        font-size: 0.95rem;
-        color: var(--color-ink-soft);
-        transition: transform 0.25s ease, color 0.2s;
-        flex-shrink: 0;
-      }
+    .service-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      margin: 0;
+      line-height: 1.24;
+      transition: color 0.2s ease;
     }
 
     .service-desc {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--color-muted);
+      font-size: 0.87rem;
+      line-height: 1.68;
+      color: var(--color-ink-soft);
       margin: 0;
+      flex-grow: 1;
+    }
+
+    .card-foot {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-ink-soft);
+      transition: color 0.2s ease;
+
+      .arrow-icon {
+        font-size: 0.85rem;
+        transition: transform 0.25s ease;
+      }
     }
   }
 
   &:hover {
     border-color: var(--color-burgundy);
+    transform: translateY(-2px);
 
     .card-image-box .service-img {
-      transform: scale(1.035);
+      transform: scale(1.04);
     }
 
-    .title-with-arrow {
-      .service-title {
-        color: var(--color-burgundy);
-      }
+    .service-title,
+    .card-foot {
+      color: var(--color-burgundy);
+    }
 
-      .arrow-icon {
-        color: var(--color-burgundy);
-        transform: translateX(4px);
-      }
+    .card-foot .arrow-icon {
+      transform: translateX(4px);
     }
   }
 }
 
-// Empty State
 .empty-service-box {
-  padding: 60px 20px;
+  padding: 72px 24px;
   text-align: center;
   background-color: var(--color-paper-light);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-
-  .empty-icon {
-    font-size: 2.5rem;
-    color: var(--color-muted);
-    margin-bottom: 12px;
-  }
 
   .empty-title {
-    font-size: 1.35rem;
-    margin: 0 0 8px;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin: 0 0 10px;
   }
 
   .empty-desc {
-    color: var(--color-muted);
-    font-size: 0.95rem;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    margin: 0;
   }
 }
 
-// Pagination
 .pagination-row {
-  margin-top: 40px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-border-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
 
   .page-arrow-btn {
     background: var(--color-paper-light);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--color-ink);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
       border-color: var(--color-burgundy);
@@ -314,39 +370,41 @@ onMounted(async () => {
   }
 
   .page-indicator {
-    font-size: 0.92rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.14em;
     color: var(--color-ink-soft);
     font-weight: 500;
   }
 }
 
-// Error State
 .service-error-state {
-  min-height: 50vh;
+  min-height: 55vh;
   display: flex;
   align-items: center;
   justify-content: center;
 
   .error-box {
     max-width: 480px;
-    padding: 36px;
+    padding: 44px 36px;
     text-align: center;
     background-color: var(--color-paper-light);
+    border: 1px solid var(--color-border);
 
     .error-icon {
-      font-size: 2.5rem;
+      font-size: 2rem;
       color: var(--color-burgundy);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .error-title {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       margin: 0 0 8px;
     }
 
     .error-desc {
-      color: var(--color-muted);
-      margin: 0 0 20px;
+      color: var(--color-ink-soft);
+      font-size: 0.9rem;
+      margin: 0 0 24px;
     }
   }
 }

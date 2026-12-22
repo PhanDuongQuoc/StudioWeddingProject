@@ -1,22 +1,29 @@
 <template>
   <q-layout view="lHh Lpr lFf" class="admin-shell">
-    <!-- Top Header -->
+    <!-- Pure White Editorial Topbar -->
     <q-header class="admin-topbar">
       <q-toolbar class="topbar-inner">
-        <q-btn flat dense round icon="fa-solid fa-bars" aria-label="Menu" class="menu-toggle-btn"
-          @click="leftDrawerOpen = !leftDrawerOpen" />
+        <q-btn
+          flat
+          dense
+          round
+          icon="fa-solid fa-bars"
+          aria-label="Mở trình đơn quản trị"
+          class="menu-toggle-btn"
+          @click="leftDrawerOpen = !leftDrawerOpen"
+        />
 
         <div class="topbar-title-group">
-          <span class="topbar-page-title font-serif">{{ currentPageTitle }}</span>
-          <span class="topbar-sub">Hỷ Sự Studio Admin Portal</span>
+          <h1 class="topbar-page-title font-serif">{{ currentPageTitle }}</h1>
+          <span class="topbar-date">{{ formattedToday }}</span>
         </div>
 
         <q-space />
 
         <div class="topbar-actions">
-          <router-link to="/trang-chu" target="_blank" class="visit-site-btn" title="Xem trang khách hàng">
+          <router-link to="/trang-chu" target="_blank" class="visit-site-btn" title="Mở trang khách hàng">
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            <span class="desktop-label">Xem Website</span>
+            <span class="desktop-label">Trang khách</span>
           </router-link>
 
           <q-btn-dropdown flat dense no-caps class="admin-user-dropdown">
@@ -24,13 +31,12 @@
               <div class="admin-user-pill">
                 <span class="admin-avatar">{{ userInitial }}</span>
                 <div class="admin-user-meta desktop-label">
-                  <span class="admin-name">{{ authStore.currentUser?.fullName || authStore.currentUser?.username
-                    }}</span>
-                  <span class="admin-role">{{ primaryRole }}</span>
+                  <span class="admin-name">{{ authStore.currentUser?.fullName || authStore.currentUser?.username }}</span>
+                  <span class="admin-role">{{ primaryRoleLabel }}</span>
                 </div>
               </div>
             </template>
-            <q-list style="min-width: 190px">
+            <q-list style="min-width: 196px">
               <q-item clickable v-close-popup to="/quan-tri-hy-su-studio/tong-quan">
                 <q-item-section avatar><q-icon name="fa-solid fa-chart-line" size="15px" /></q-item-section>
                 <q-item-section>Tổng quan</q-item-section>
@@ -52,71 +58,99 @@
       </q-toolbar>
     </q-header>
 
-    <!-- Left Sidebar Drawer -->
+    <!-- Pure White Atelier Sidebar -->
     <q-drawer v-model="leftDrawerOpen" show-if-above :width="236" class="admin-sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-seal font-chinese">囍</div>
-        <div class="brand-text">
-          <span class="brand-name font-serif">Hỷ Sự Studio</span>
-          <!-- <span class="brand-tag">MANAGEMENT CONSOLE</span> -->
-        </div>
-      </div>
+      <router-link to="/quan-tri-hy-su-studio/tong-quan" class="sidebar-brand">
+        <svg class="brand-flower-logo" viewBox="0 0 24 24" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.75" />
+          <path
+            d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
+            fill="#F7F3EB"
+          />
+          <path
+            d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
+            fill="#F7F3EB"
+          />
+          <path
+            d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
+            fill="#F7F3EB"
+          />
+          <path
+            d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
+            fill="#F7F3EB"
+          />
+          <circle cx="12" cy="12" r="2.2" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.6" />
+        </svg>
+        <span class="brand-name font-serif">Hỷ Sự Studio</span>
+      </router-link>
 
       <q-scroll-area class="sidebar-scroll">
-        <div class="nav-group">
-          <div class="nav-group-label">TỔNG QUAN</div>
+        <nav class="nav-group" aria-label="Tổng quan">
+          <div class="nav-group-label">Phân tích</div>
           <router-link to="/quan-tri-hy-su-studio/tong-quan" class="side-link" active-class="active">
             <i class="fa-solid fa-chart-pie nav-ico"></i>
-            <span class="nav-txt">Dashboard Phân Tích</span>
+            <span class="nav-txt">Tổng quan hiệu suất</span>
           </router-link>
-        </div>
+        </nav>
 
-        <div class="nav-group">
-          <div class="nav-group-label">VẬN HÀNH STUDIO</div>
+        <nav class="nav-group" aria-label="Vận hành Studio">
+          <div class="nav-group-label">Vận hành</div>
 
-          <router-link v-if="authStore.hasPermission('BOOKING_VIEW')" to="/quan-tri-hy-su-studio/don-dat-lich"
-            class="side-link" active-class="active">
+          <router-link
+            v-if="authStore.hasPermission('BOOKING_VIEW')"
+            to="/quan-tri-hy-su-studio/don-dat-lich"
+            class="side-link"
+            active-class="active"
+          >
             <i class="fa-regular fa-calendar-check nav-ico"></i>
-            <span class="nav-txt">Đơn Đặt Lịch</span>
-            <span v-if="badges.pendingBookings > 0" class="nav-badge warn">{{ badges.pendingBookings }}</span>
+            <span class="nav-txt">Đơn đặt lịch</span>
+            <span v-if="badges.pendingBookings > 0" class="nav-badge amber">{{ badges.pendingBookings }}</span>
           </router-link>
 
-          <router-link v-if="authStore.hasPermission('BOOKING_VIEW')" to="/quan-tri-hy-su-studio/thanh-toan"
-            class="side-link" active-class="active">
+          <router-link
+            v-if="authStore.hasPermission('BOOKING_VIEW')"
+            to="/quan-tri-hy-su-studio/thanh-toan"
+            class="side-link"
+            active-class="active"
+          >
             <i class="fa-solid fa-credit-card nav-ico"></i>
-            <span class="nav-txt">Thanh Toán & Cọc</span>
-            <span v-if="badges.pendingPayments > 0" class="nav-badge warn">{{ badges.pendingPayments }}</span>
+            <span class="nav-txt">Thanh toán &amp; cọc</span>
+            <span v-if="badges.pendingPayments > 0" class="nav-badge amber">{{ badges.pendingPayments }}</span>
           </router-link>
 
-          <router-link v-if="authStore.hasPermission('REVIEW_VIEW')" to="/quan-tri-hy-su-studio/danh-gia"
-            class="side-link" active-class="active">
+          <router-link
+            v-if="authStore.hasPermission('REVIEW_VIEW')"
+            to="/quan-tri-hy-su-studio/danh-gia"
+            class="side-link"
+            active-class="active"
+          >
             <i class="fa-regular fa-star nav-ico"></i>
-            <span class="nav-txt">Duyệt Đánh Giá</span>
+            <span class="nav-txt">Duyệt đánh giá</span>
             <span v-if="badges.pendingReviews > 0" class="nav-badge">{{ badges.pendingReviews }}</span>
           </router-link>
 
           <router-link to="/quan-tri-hy-su-studio/tu-van" class="side-link" active-class="active">
             <i class="fa-regular fa-envelope nav-ico"></i>
-            <span class="nav-txt">Yêu Cầu Tư Vấn</span>
+            <span class="nav-txt">Yêu cầu tư vấn</span>
             <span v-if="badges.newContacts > 0" class="nav-badge">{{ badges.newContacts }}</span>
           </router-link>
 
           <router-link to="/quan-tri-hy-su-studio/khach-hang" class="side-link" active-class="active">
             <i class="fa-solid fa-users nav-ico"></i>
-            <span class="nav-txt">Khách Hàng</span>
+            <span class="nav-txt">Danh bạ khách hàng</span>
           </router-link>
-        </div>
+        </nav>
       </q-scroll-area>
 
       <div class="sidebar-footer">
         <button type="button" class="sidebar-logout-btn" @click="handleLogout">
           <i class="fa-solid fa-right-from-bracket"></i>
-          <span>Đăng xuất quản trị</span>
+          <span>Đăng xuất</span>
         </button>
       </div>
     </q-drawer>
 
-    <!-- Main Admin Page Content -->
+    <!-- Pure White Main Admin Canvas (Full-Width Responsive) -->
     <q-page-container class="admin-page-container">
       <div class="admin-content-inner">
         <router-view @refresh-badges="fetchAdminSession" />
@@ -151,17 +185,29 @@ const userInitial = computed(() => {
   return name.charAt(0).toUpperCase()
 })
 
-const primaryRole = computed(() => authStore.userRoles[0] || 'ADMIN')
+const primaryRoleLabel = computed(() => {
+  const r = (authStore.userRoles[0] || 'ADMIN').toUpperCase()
+  return r === 'ADMIN' ? 'Quản trị viên' : r === 'STAFF' ? 'Nhân viên Studio' : r
+})
+
+const formattedToday = computed(() =>
+  new Intl.DateTimeFormat('vi-VN', {
+    weekday: 'long',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  }).format(new Date())
+)
 
 const currentPageTitle = computed(() => {
   const path = route.path
-  if (path.includes('/tong-quan')) return 'Dashboard Phân Tích & Thống Kê'
-  if (path.includes('/don-dat-lich')) return 'Quản Lý Đơn Đặt Lịch'
-  if (path.includes('/thanh-toan')) return 'Quản Lý Thanh Toán & Công Nợ'
-  if (path.includes('/danh-gia')) return 'Kiểm Duyệt Đánh Giá Khách Hàng'
-  if (path.includes('/khach-hang')) return 'Danh Bạ Khách Hàng'
-  if (path.includes('/tu-van')) return 'Yêu Cầu Tư Vấn Từ Website'
-  return 'Trang Quản Trị'
+  if (path.includes('/tong-quan')) return 'Tổng quan & Phân tích'
+  if (path.includes('/don-dat-lich')) return 'Quản lý đơn đặt lịch'
+  if (path.includes('/thanh-toan')) return 'Quản lý thanh toán & cọc'
+  if (path.includes('/danh-gia')) return 'Kiểm duyệt đánh giá'
+  if (path.includes('/khach-hang')) return 'Danh bạ khách hàng'
+  if (path.includes('/tu-van')) return 'Yêu cầu tư vấn'
+  return 'Hệ thống quản trị'
 })
 
 async function fetchAdminSession() {
@@ -183,7 +229,7 @@ async function handleLogout() {
   authStore.logout()
   $q.notify({
     type: 'info',
-    message: 'Đã đăng xuất khỏi cổng Quản trị.',
+    message: 'Đã đăng xuất khỏi cổng quản trị.',
     position: 'top',
     timeout: 2200
   })
@@ -197,19 +243,19 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .admin-shell {
-  background-color: #f6f4f0;
+  background-color: #ffffff;
   color: var(--color-ink);
 }
 
 .admin-topbar {
   background-color: #ffffff;
   color: var(--color-ink);
-  border-bottom: 1px solid #e4ddd2;
-  box-shadow: 0 2px 10px rgba(36, 36, 33, 0.04);
+  border-bottom: 1px solid #ece6dd;
+  box-shadow: none;
 
   .topbar-inner {
-    min-height: 64px;
-    padding: 0 20px;
+    min-height: 66px;
+    padding: 0 22px;
   }
 
   .menu-toggle-btn {
@@ -222,15 +268,17 @@ onMounted(() => {
     flex-direction: column;
 
     .topbar-page-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      line-height: 1.2;
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.15;
       color: var(--color-ink);
     }
 
-    .topbar-sub {
-      font-size: 0.74rem;
+    .topbar-date {
+      font-size: 0.76rem;
       color: var(--color-muted);
+      text-transform: capitalize;
     }
   }
 
@@ -243,13 +291,15 @@ onMounted(() => {
   .visit-site-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border: 1px solid var(--color-border);
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid #e2dbd0;
     border-radius: var(--radius-xs);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
+    font-weight: 500;
     color: var(--color-ink-soft);
-    background: #faf8f5;
+    background: #ffffff;
+    transition: border-color 0.2s ease, color 0.2s ease;
 
     &:hover {
       border-color: var(--color-burgundy);
@@ -267,12 +317,12 @@ onMounted(() => {
       height: 32px;
       border-radius: 50%;
       background: var(--color-burgundy);
-      color: #faf7f0;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.88rem;
+      font-weight: 600;
+      font-size: 0.84rem;
     }
 
     .admin-user-meta {
@@ -281,16 +331,16 @@ onMounted(() => {
       text-align: left;
 
       .admin-name {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         font-weight: 600;
         line-height: 1.2;
         color: var(--color-ink);
       }
 
       .admin-role {
-        font-size: 0.7rem;
+        font-size: 0.72rem;
         color: var(--color-burgundy);
-        font-weight: 600;
+        font-weight: 500;
       }
     }
   }
@@ -303,8 +353,9 @@ onMounted(() => {
 }
 
 :deep(.admin-sidebar) {
-  background: linear-gradient(180deg, #1b2423 0%, #161b1b 100%);
-  color: #f4efe6;
+  background: #ffffff;
+  color: var(--color-ink);
+  border-right: 1px solid #ece6dd;
   display: flex;
   flex-direction: column;
 }
@@ -312,76 +363,60 @@ onMounted(() => {
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 20px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 11px;
+  padding: 17px 20px;
+  min-height: 66px;
+  border-bottom: 1px solid #ece6dd;
+  color: var(--color-ink);
 
-  .brand-seal {
-    width: 38px;
-    height: 38px;
-    background: var(--color-burgundy);
-    color: #faf7f0;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
+  .brand-flower-logo {
     flex-shrink: 0;
   }
 
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-
-    .brand-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #faf7f0;
-      line-height: 1.1;
-    }
-
-    .brand-tag {
-      font-size: 0.65rem;
-      letter-spacing: 1.4px;
-      color: #c2b6a4;
-      margin-top: 2px;
-    }
+  .brand-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    line-height: 1.1;
+    white-space: nowrap;
   }
 }
 
 .sidebar-scroll {
   flex: 1;
-  height: calc(100vh - 140px);
+  height: calc(100vh - 134px);
 }
 
 .nav-group {
-  padding: 16px 12px 6px;
+  padding: 18px 12px 4px;
 
   .nav-group-label {
-    font-size: 0.68rem;
-    letter-spacing: 1.5px;
-    color: #9b9284;
-    padding: 0 10px 8px;
-    font-weight: 600;
+    font-size: 0.74rem;
+    color: #9a948a;
+    padding: 0 12px 8px;
+    font-weight: 500;
   }
 }
 
 .side-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 11px;
   padding: 10px 12px;
-  margin-bottom: 4px;
-  border-radius: 4px;
-  color: #dfd8cc;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
+  margin-bottom: 3px;
+  border-radius: 6px;
+  color: #46443e;
+  font-size: 0.88rem;
+  font-weight: 400;
+  transition: background-color 0.18s ease, color 0.18s ease;
 
   .nav-ico {
     width: 18px;
     text-align: center;
-    font-size: 0.92rem;
-    opacity: 0.85;
+    font-size: 0.9rem;
+    color: #857e73;
+    transition: color 0.18s ease;
   }
 
   .nav-txt {
@@ -392,72 +427,88 @@ onMounted(() => {
     min-width: 20px;
     height: 20px;
     padding: 0 6px;
-    border-radius: 12px;
+    border-radius: 99px;
     background: var(--color-burgundy);
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 700;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    &.warn {
-      background: #c87b1a;
+    &.amber {
+      background: #c98a3a;
     }
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    background: #faf7f2;
+    color: var(--color-ink);
+
+    .nav-ico {
+      color: var(--color-burgundy);
+    }
   }
 
   &.active {
-    background: var(--color-burgundy);
-    color: #ffffff;
+    background: #fdf3f3;
+    color: var(--color-burgundy);
     font-weight: 600;
 
-    .nav-badge {
-      background: #faf7f0;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--color-burgundy);
+    }
+
+    .nav-ico {
       color: var(--color-burgundy);
     }
   }
 }
 
 .sidebar-footer {
-  padding: 14px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 14px;
+  border-top: 1px solid #ece6dd;
 
   .sidebar-logout-btn {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    color: #f1dede;
+    padding: 9px 12px;
+    border: 1px solid #e2dbd0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--color-ink-soft);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    font-size: 0.88rem;
-    transition: all 0.2s;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
 
     &:hover {
-      background: rgba(142, 41, 41, 0.45);
       border-color: var(--color-burgundy);
-      color: #fff;
+      color: var(--color-burgundy);
+      background: #fdf3f3;
     }
   }
 }
 
 .admin-page-container {
   min-height: 100vh;
+  background-color: #ffffff;
 }
 
 .admin-content-inner {
   width: 100%;
   max-width: none;
-  padding: 16px 20px 28px;
+  padding: 18px 22px 28px;
 
   @media (max-width: 640px) {
     padding: 14px 12px;

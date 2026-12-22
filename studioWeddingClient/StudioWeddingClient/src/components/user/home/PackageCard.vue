@@ -1,45 +1,45 @@
 <template>
-  <div class="package-card paper-card" :class="{ 'is-featured': isFeatured }" @click="goToDetail">
-    <!-- Featured Badge -->
-    <div v-if="isFeatured" class="featured-badge">
-      Phổ biến
-    </div>
+  <article
+    class="invitation-folio"
+    :class="{ 'is-lacquer': isFeatured }"
+    @click="goToDetail"
+  >
+    <div class="folio-inner">
+      <div class="folio-head">
+        <span v-if="isFeatured" class="folio-note font-serif">Được nhiều cặp đôi chọn</span>
+        <span v-else class="folio-note font-serif">Trọn gói Hỷ Sự</span>
+        <h3 class="folio-name font-serif">{{ pkg?.name }}</h3>
+        <div class="folio-price font-serif">{{ formatCurrency(pkg?.price) }}</div>
+      </div>
 
-    <!-- Top Image -->
-    <div class="package-img-wrapper">
-      <img
-        :src="pkg?.imageUrl || defaultPkgImg"
-        :alt="pkg?.name || 'Package'"
-        class="package-img film-photo"
-        loading="lazy"
-      />
-    </div>
+      <div class="folio-photo-wrap">
+        <img
+          :src="pkg?.imageUrl || defaultPkgImg"
+          :alt="pkg?.name || 'Gói cưới'"
+          class="folio-photo film-photo"
+          loading="lazy"
+        />
+      </div>
 
-    <div class="package-body">
-      <h3 class="package-name font-serif">{{ pkg?.name }}</h3>
-      <div class="package-price font-serif">{{ formatCurrency(pkg?.price) }}</div>
-
-      <!-- Feature List -->
-      <ul class="package-features">
+      <ul class="folio-inclusions">
         <li v-for="(feature, idx) in featuresList" :key="idx">
-          <i class="fa-solid fa-check bullet-icon"></i>
+          <span class="dash" aria-hidden="true">—</span>
           <span>{{ feature }}</span>
         </li>
       </ul>
 
-      <!-- Action Button -->
-      <div class="package-action">
+      <div class="folio-action">
         <button
-          class="package-btn font-serif"
-          :class="isFeatured ? 'btn-vintage' : 'btn-vintage-outline'"
+          type="button"
+          class="folio-btn"
+          :class="isFeatured ? 'btn-on-lacquer' : 'btn-vintage-outline'"
           @click.stop="goToDetail"
         >
-          <span>Xem chi tiết & Đặt ngay</span>
-          <i class="fa-solid fa-arrow-right q-ml-xs"></i>
+          Xem chi tiết gói cưới
         </button>
       </div>
     </div>
-  </div>
+  </article>
 </template>
 
 <script setup lang="ts">
@@ -53,7 +53,8 @@ const props = defineProps<{
 }>()
 
 const router = useRouter()
-const defaultPkgImg = 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop'
+const defaultPkgImg =
+  'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop'
 
 const goToDetail = () => {
   if (props.pkg?.slug) {
@@ -62,7 +63,7 @@ const goToDetail = () => {
 }
 
 const formatCurrency = (val: number | string | undefined) => {
-  if (!val) return '0đ'
+  if (!val) return '0 ₫'
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(val))
 }
 
@@ -77,143 +78,162 @@ const featuresList = computed<string[]>(() => {
     return props.pkg.includedServices
   }
   return [
-    'Chụp ảnh chuyên nghiệp',
-    'Makeup & làm tóc cô dâu',
-    'Trang phục váy cưới & vest cao cấp',
-    'Album ảnh photobook cao cấp'
+    'Chụp ảnh nghệ thuật phong cách phim 35mm',
+    'Trang điểm & làm tóc cô dâu xuyên suốt buổi chụp',
+    'Trang phục áo dài cưới, váy cưới và vest chú rể',
+    'Album photobook in ấn mỹ thuật lưu giữ trọn đời'
   ]
 })
 </script>
 
 <style lang="scss" scoped>
-.package-card {
+.invitation-folio {
   position: relative;
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  padding: 10px;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
-  padding: 0;
-  overflow: hidden;
   height: 100%;
-  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-              box-shadow 0.35s cubic-bezier(0.25, 1, 0.5, 1),
-              border-color 0.3s ease;
+  transition: border-color 0.25s ease;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 32px rgba(36, 36, 33, 0.1);
+    border-color: var(--color-burgundy);
 
-    .package-img {
-      transform: scale(1.05);
-      filter: saturate(0.98) contrast(1.02);
-    }
-
-    .package-name {
-      color: var(--color-burgundy);
+    .folio-photo {
+      transform: scale(1.03);
     }
   }
 
-  &.is-featured {
-    border: 2px solid var(--color-burgundy);
-    background-color: var(--color-paper-light);
-    box-shadow: 0 8px 24px rgba(142, 41, 41, 0.12);
+  &.is-lacquer {
+    background-color: var(--color-burgundy);
+    border-color: var(--color-burgundy-dark);
+    color: #F7F3EB;
 
-    @media (min-width: 900px) {
-      transform: translateY(-8px);
+    .folio-inner {
+      border-color: rgba(247, 243, 235, 0.28);
+    }
 
-      &:hover {
-        transform: translateY(-14px);
-        box-shadow: 0 20px 40px rgba(142, 41, 41, 0.2);
-      }
+    .folio-note {
+      color: #E7C38D;
+    }
+
+    .folio-name,
+    .folio-price {
+      color: #F7F3EB;
+    }
+
+    .folio-photo-wrap {
+      border-color: rgba(247, 243, 235, 0.22);
+    }
+
+    .folio-inclusions li {
+      color: rgba(247, 243, 235, 0.88);
+    }
+
+    .dash {
+      color: #E7C38D;
     }
   }
 }
 
-.featured-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background-color: var(--color-burgundy);
-  color: #F8F4EA;
-  font-size: 0.75rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  padding: 5px 12px;
+.folio-inner {
+  border: 1px solid var(--color-border-light);
+  padding: clamp(22px, 2.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.folio-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.folio-note {
+  display: block;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-burgundy);
+  margin-bottom: 6px;
+}
+
+.folio-name {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.18;
+}
+
+.folio-price {
+  font-size: 1.5rem;
   font-weight: 600;
-  z-index: 2;
-  border-radius: var(--radius-xs);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  color: var(--color-burgundy);
 }
 
-.package-img-wrapper {
+.folio-photo-wrap {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: var(--color-paper-dark);
+  border: 1px solid var(--color-border-light);
+  margin-bottom: 22px;
 }
 
-.package-img {
+.folio-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
 }
 
-.package-body {
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.package-name {
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--color-ink);
-  margin: 0 0 8px;
-  transition: color 0.25s ease;
-}
-
-.package-price {
-  font-size: 1.65rem;
-  font-weight: 600;
-  color: var(--color-burgundy);
-  margin-bottom: 20px;
-  letter-spacing: 0.5px;
-}
-
-.package-features {
+.folio-inclusions {
   list-style: none;
   padding: 0;
-  margin: 0 0 24px;
+  margin: 0 0 26px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 
   li {
-    font-size: 0.92rem;
-    color: var(--color-ink-soft);
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    line-height: 1.45;
+    gap: 10px;
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+    font-weight: 300;
+  }
 
-    .bullet-icon {
-      color: var(--color-burgundy);
-      font-size: 0.8rem;
-      margin-top: 2px;
-    }
+  .dash {
+    color: var(--color-burgundy);
+    flex-shrink: 0;
   }
 }
 
-.package-action {
+.folio-action {
   margin-top: auto;
+}
 
-  .package-btn {
-    width: 100%;
-    padding: 12px 0;
-    cursor: pointer;
-    font-size: 0.98rem;
-    letter-spacing: 0.5px;
+.folio-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-on-lacquer {
+  background-color: #F7F3EB;
+  color: var(--color-burgundy);
+  border: 1px solid #F7F3EB;
+  border-radius: var(--radius-xs);
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: #EFE9DD;
+    color: var(--color-burgundy-dark);
   }
 }
 </style>

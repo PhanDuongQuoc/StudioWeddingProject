@@ -1,30 +1,35 @@
 <template>
   <div class="my-bookings-page">
-    <div class="studio-container">
-      <nav class="breadcrumb-trail font-serif" aria-label="Breadcrumb">
-        <router-link to="/trang-chu">Trang chủ</router-link>
-        <span class="sep">/</span>
-        <span class="current-crumb">Lịch đặt của tôi</span>
-      </nav>
+    <!-- Breadcrumb Bar -->
+    <section class="page-breadcrumb-bar">
+      <div class="studio-container">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <router-link to="/trang-chu">Trang chủ</router-link>
+          <span class="sep">/</span>
+          <span class="current-crumb">Lịch đặt của tôi</span>
+        </nav>
+      </div>
+    </section>
 
-      <div class="header-row">
+    <div class="studio-container page-body">
+      <header class="header-row">
         <div>
-          <span class="sub-tag font-chinese">喜事・我的預約</span>
+          <span class="masthead-kicker">HỒ SƠ LỊCH ĐẶT · 我的預約</span>
           <h1 class="main-title font-serif">Lịch Đặt Cưới Của Tôi</h1>
         </div>
-        <router-link to="/dat-lich" class="btn-vintage new-booking-btn font-serif">
-          <i class="fa-solid fa-plus q-mr-xs"></i>
+        <router-link to="/dat-lich" class="btn-vintage new-booking-btn">
+          <i class="fa-solid fa-plus"></i>
           <span>Đặt Lịch Mới</span>
         </router-link>
-      </div>
+      </header>
 
-      <!-- Status Filter Tabs -->
-      <div class="status-tabs">
+      <!-- Editorial Underline Status Tabs -->
+      <div class="status-tabs" role="tablist">
         <button
           v-for="tab in statusTabs"
           :key="tab.value"
           type="button"
-          class="status-tab font-serif"
+          class="status-tab"
           :class="{ active: activeStatus === tab.value }"
           @click="selectStatus(tab.value)"
         >
@@ -32,23 +37,23 @@
         </button>
       </div>
 
-      <VintageLoading v-if="isLoading" text="Đang tải danh sách lịch đặt..." />
+      <VintageLoading v-if="isLoading" text="Đang mở sổ lịch đặt của bạn..." />
 
-      <div v-else-if="bookings.length === 0" class="empty-box paper-card">
-        <i class="fa-regular fa-calendar-xmark empty-icon"></i>
+      <div v-else-if="bookings.length === 0" class="empty-box">
         <h3 class="font-serif">Chưa có đơn đặt lịch nào</h3>
         <p>Hãy khám phá các gói chụp ảnh và dịch vụ cưới nghệ thuật của Hỷ Sự Studio để lên lịch ngay.</p>
-        <router-link to="/goi-cuoi" class="btn-vintage empty-cta font-serif">Khám Phá Gói Cưới</router-link>
+        <router-link to="/goi-cuoi" class="btn-vintage">Khám Phá Gói Cưới</router-link>
       </div>
 
       <div v-else class="bookings-list">
-        <article v-for="b in bookings" :key="b.bookingId" class="booking-card paper-card">
+        <article v-for="b in bookings" :key="b.bookingId" class="booking-card">
           <div class="card-top">
             <div class="code-group">
               <span class="booking-code font-serif">{{ b.bookingCode }}</span>
-              <span class="booking-date">Đặt ngày: {{ formatDateTime(b.bookingDate) }}</span>
+              <span class="booking-date">Đặt ngày {{ formatDateTime(b.bookingDate) }}</span>
               <span v-if="b.eventDate" class="event-date">
-                <i class="fa-regular fa-calendar q-mr-xs"></i>Ngày sự kiện: <strong>{{ formatDateOnly(b.eventDate) }}</strong>
+                <i class="fa-regular fa-calendar"></i>
+                Ngày sự kiện: <strong>{{ formatDateOnly(b.eventDate) }}</strong>
               </span>
             </div>
             <span class="status-badge" :class="`st-${b.status.toLowerCase()}`">
@@ -56,11 +61,10 @@
             </span>
           </div>
 
-          <!-- Items preview -->
           <div class="items-preview">
             <div v-for="it in b.items" :key="it.bookingItemId" class="item-chip">
-              <span class="chip-type">{{ it.itemType === 'PACKAGE' ? 'Gói' : 'Dịch vụ' }}</span>
-              <span class="chip-name font-serif">{{ it.itemName }}</span>
+              <span class="chip-type">{{ it.itemType === 'PACKAGE' ? 'Gói cưới' : 'Dịch vụ' }}</span>
+              <span class="chip-name">{{ it.itemName }}</span>
               <span class="chip-qty">× {{ it.quantity }}</span>
               <span class="chip-price font-serif">{{ formatCurrency(it.totalPrice) }}</span>
             </div>
@@ -68,44 +72,44 @@
 
           <div class="card-bottom">
             <div class="money-strip">
-              <div>
-                <span class="m-lbl">Tổng tiền:</span>
+              <div class="money-cell">
+                <span class="m-lbl">Tổng tiền</span>
                 <strong class="m-val font-serif">{{ formatCurrency(b.totalAmount) }}</strong>
               </div>
-              <div>
-                <span class="m-lbl">Đã thanh toán:</span>
+              <div class="money-cell">
+                <span class="m-lbl">Đã thanh toán</span>
                 <strong class="m-val paid font-serif">{{ formatCurrency(b.paidAmount) }}</strong>
               </div>
-              <div>
-                <span class="m-lbl">Còn lại:</span>
+              <div class="money-cell">
+                <span class="m-lbl">Còn lại</span>
                 <strong class="m-val remaining font-serif">{{ formatCurrency(b.remainingAmount) }}</strong>
               </div>
             </div>
 
             <div class="actions-row">
-              <router-link :to="`/don-dat-cua-toi/${b.bookingCode}`" class="btn-vintage-outline act-btn font-serif">
-                Xem chi tiết & Thanh toán
+              <router-link :to="`/don-dat-cua-toi/${b.bookingCode}`" class="btn-vintage-outline act-btn">
+                Xem chi tiết &amp; Thanh toán
               </router-link>
 
               <button
                 v-if="b.canReview"
                 type="button"
-                class="btn-vintage act-btn font-serif"
+                class="btn-vintage act-btn"
                 @click="openReviewModal(b)"
               >
-                <i class="fa-regular fa-star q-mr-xs"></i>Viết đánh giá
+                <i class="fa-regular fa-star"></i>
+                <span>Viết đánh giá</span>
               </button>
 
-              <span v-else-if="b.review" class="reviewed-badge font-serif">
+              <span v-else-if="b.review" class="reviewed-badge">
                 <i class="fa-solid fa-star"></i>
-                Đã đánh giá {{ b.review.rating }}/5
-                ({{ b.review.isApproved ? 'Đã hiển thị' : 'Chờ duyệt' }})
+                <span>Đã đánh giá {{ b.review.rating }}/5 ({{ b.review.isApproved ? 'Đã hiển thị' : 'Chờ duyệt' }})</span>
               </span>
 
               <button
                 v-if="b.canCancel"
                 type="button"
-                class="cancel-btn font-serif"
+                class="cancel-btn"
                 @click="confirmCancel(b)"
               >
                 Hủy đơn
@@ -120,7 +124,7 @@
         <button type="button" class="page-btn" :disabled="page <= 1" @click="changePage(page - 1)">
           <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <span class="font-serif">Trang {{ page }} / {{ totalPages }}</span>
+        <span class="page-indicator">{{ String(page).padStart(2, '0') }} / {{ String(totalPages).padStart(2, '0') }}</span>
         <button type="button" class="page-btn" :disabled="page >= totalPages" @click="changePage(page + 1)">
           <i class="fa-solid fa-chevron-right"></i>
         </button>
@@ -263,12 +267,19 @@ onMounted(() => {
 <style scoped lang="scss">
 .my-bookings-page {
   min-height: 82vh;
-  padding: 28px 0 80px;
+  padding-bottom: 88px;
   background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.breadcrumb-trail {
-  margin-bottom: 18px;
+.page-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
+}
+
+.page-body {
+  padding-top: clamp(32px, 5vw, 52px);
 }
 
 .header-row {
@@ -276,77 +287,111 @@ onMounted(() => {
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin-bottom: 28px;
 
-  .sub-tag {
+  .masthead-kicker {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
     color: var(--color-burgundy);
-    font-size: 0.85rem;
-    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 8px;
   }
 
   .main-title {
-    margin: 4px 0 0;
-    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    margin: 0;
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.08;
   }
 
   .new-booking-btn {
-    padding: 9px 18px;
+    padding: 11px 20px;
+    font-size: 0.86rem;
+    gap: 8px;
   }
 }
 
 .status-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--color-border-light);
+  gap: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--color-border);
 
   .status-tab {
-    padding: 7px 16px;
-    border: 1px solid var(--color-border);
-    background: #fff;
-    border-radius: 20px;
-    font-size: 0.9rem;
+    position: relative;
+    padding: 10px 0 13px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
     color: var(--color-ink-soft);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s ease;
 
-    &.active,
-    &:hover {
-      background: var(--color-burgundy);
-      border-color: var(--color-burgundy);
-      color: #faf7f0;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--color-burgundy);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    &:hover,
+    &.active {
+      color: var(--color-burgundy);
+    }
+
+    &.active {
+      font-weight: 600;
+
+      &::after {
+        transform: scaleX(1);
+      }
     }
   }
 }
 
 .empty-box {
   text-align: center;
-  padding: 48px 24px;
-  &:hover { transform: none; }
+  padding: 64px 24px;
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
 
-  .empty-icon {
-    font-size: 2.8rem;
-    color: var(--color-border-dark);
-    margin-bottom: 12px;
+  h3 {
+    margin: 0 0 10px;
+    font-size: 1.7rem;
+    font-weight: 500;
   }
 
-  h3 { margin: 0 0 8px; font-size: 1.6rem; }
-  p { color: var(--color-muted); margin-bottom: 20px; }
-  .empty-cta { padding: 10px 22px; }
+  p {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    margin: 0 0 24px;
+  }
 }
 
 .bookings-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .booking-card {
-  padding: 22px 24px;
-  &:hover { transform: translateY(-2px); }
+  padding: 24px 28px;
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-burgundy);
+  }
 }
 
 .card-top {
@@ -355,75 +400,82 @@ onMounted(() => {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--color-border-light);
 
   .code-group {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
+    align-items: baseline;
+    gap: 10px 18px;
 
     .booking-code {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.5rem;
+      font-weight: 600;
       color: var(--color-burgundy);
     }
 
     .booking-date,
     .event-date {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--color-ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
   }
 }
 
 .status-badge {
   padding: 4px 12px;
-  border-radius: 16px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.76rem;
   font-weight: 600;
 
-  &.st-pending { background: #fdf3e7; color: #9a5b13; }
-  &.st-confirmed { background: #e8f1fb; color: #1e4f8a; }
-  &.st-in_progress { background: #f2ecfa; color: #5b308f; }
-  &.st-completed { background: #ebf5ee; color: #1f6d3b; }
-  &.st-cancelled { background: #fdeaea; color: #a12626; }
+  &.st-pending { background: #FDF3E7; color: #9A5B13; border: 1px solid #EBD0AC; }
+  &.st-confirmed { background: #EDF3F8; color: #1F4E79; border: 1px solid #C5D9EC; }
+  &.st-in_progress { background: #F2EDF8; color: #5B308F; border: 1px solid #D7C6EB; }
+  &.st-completed { background: #EAF4EE; color: #1D4B46; border: 1px solid #BDDAC8; }
+  &.st-cancelled { background: #FDF3F3; color: #9B1D20; border: 1px solid #E5B4B5; }
 }
 
 .items-preview {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--color-border-light);
 
   .item-chip {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 0.92rem;
+    gap: 12px;
+    font-size: 0.9rem;
 
     .chip-type {
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      background: #faf6f0;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      background: var(--color-paper);
       border: 1px solid var(--color-border);
       color: var(--color-burgundy);
-      border-radius: 2px;
+      font-weight: 600;
     }
 
     .chip-name {
       flex: 1;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--color-ink);
     }
 
     .chip-qty {
       color: var(--color-muted);
+      font-size: 0.84rem;
     }
 
     .chip-price {
+      font-size: 1.12rem;
       font-weight: 600;
       color: var(--color-ink);
     }
@@ -435,19 +487,35 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding-top: 14px;
+  gap: 18px;
+  padding-top: 16px;
 
   .money-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    font-size: 0.88rem;
+    gap: 24px;
 
-    .m-lbl { color: var(--color-muted); margin-right: 4px; }
-    .m-val { font-size: 1rem; color: var(--color-ink); }
-    .m-val.paid { color: #1f6d3b; }
-    .m-val.remaining { color: var(--color-burgundy); }
+    .money-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .m-lbl {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+
+      .m-val {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-ink);
+
+        &.paid { color: #1D4B46; }
+        &.remaining { color: var(--color-burgundy); }
+      }
+    }
   }
 
   .actions-row {
@@ -457,31 +525,34 @@ onMounted(() => {
     gap: 10px;
 
     .act-btn {
-      padding: 7px 14px;
-      font-size: 0.9rem;
-      cursor: pointer;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      gap: 6px;
     }
 
     .reviewed-badge {
-      font-size: 0.85rem;
-      color: #b47812;
-      background: #fef8eb;
-      border: 1px solid #eed59e;
-      padding: 5px 12px;
-      border-radius: var(--radius-xs);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #8C5B1A;
+      background: #FEF8EB;
+      border: 1px solid #EBD0AC;
+      padding: 6px 12px;
     }
 
     .cancel-btn {
-      padding: 7px 14px;
-      border: 1px solid rgba(161, 38, 38, 0.35);
-      background: none;
-      color: #a12626;
+      padding: 8px 14px;
+      border: 1px solid rgba(155, 29, 32, 0.35);
+      background: transparent;
+      color: var(--color-burgundy);
       border-radius: var(--radius-xs);
       cursor: pointer;
-      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
 
       &:hover {
-        background: #fdeaea;
+        background: #FDF3F3;
       }
     }
   }
@@ -491,20 +562,32 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
-  margin-top: 28px;
+  gap: 16px;
+  margin-top: 36px;
 
   .page-btn {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border: 1px solid var(--color-border);
-    background: #fff;
+    background: var(--color-paper-light);
+    color: var(--color-ink);
     cursor: pointer;
 
+    &:hover:not(:disabled) {
+      border-color: var(--color-burgundy);
+      color: var(--color-burgundy);
+    }
+
     &:disabled {
-      opacity: 0.45;
+      opacity: 0.35;
       cursor: not-allowed;
     }
+  }
+
+  .page-indicator {
+    font-size: 0.84rem;
+    letter-spacing: 0.14em;
+    color: var(--color-ink-soft);
   }
 }
 </style>

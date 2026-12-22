@@ -1,60 +1,74 @@
 <template>
   <div class="booking-lookup-page">
-    <div class="studio-container">
-      <nav class="breadcrumb-trail font-serif" aria-label="Breadcrumb">
-        <router-link to="/trang-chu">Trang chủ</router-link>
-        <span class="sep">/</span>
-        <span class="current-crumb">Tra cứu lịch đặt</span>
-      </nav>
-
-      <div class="lookup-hero">
-        <span class="sub-tag font-chinese">喜事・訂單查詢</span>
-        <h1 class="main-title font-serif">Tra Cứu Đơn Đặt Lịch Cưới</h1>
-        <p class="subtitle font-serif">
-          Nhập Mã đặt lịch và Số điện thoại đã đăng ký để xem tiến độ xử lý & thông tin thanh toán đặt cọc.
-        </p>
+    <!-- Breadcrumb Bar -->
+    <section class="page-breadcrumb-bar">
+      <div class="studio-container">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <router-link to="/trang-chu">Trang chủ</router-link>
+          <span class="sep">/</span>
+          <span class="current-crumb">Tra cứu đơn</span>
+        </nav>
       </div>
+    </section>
 
-      <form @submit.prevent="handleLookup" class="lookup-form paper-card">
+    <div class="studio-container page-body">
+      <!-- Editorial Masthead -->
+      <header class="page-masthead">
+        <div class="masthead-left">
+          <span class="masthead-kicker">TRA CỨU ĐƠN · 訂單查詢</span>
+          <h1 class="masthead-title font-serif">Tra Cứu Đơn Đặt Lịch Cưới</h1>
+        </div>
+        <p class="masthead-lead">
+          Nhập Mã đặt lịch và Số điện thoại đã đăng ký để kiểm tra tiến độ xử lý, danh sách hạng mục và thông tin thanh toán đặt cọc.
+        </p>
+      </header>
+
+      <!-- Stationery Lookup Bar -->
+      <form @submit.prevent="handleLookup" class="lookup-sheet">
         <div class="lookup-grid">
           <div class="field-group">
-            <label class="field-label font-serif">Mã đặt lịch *</label>
+            <label class="field-label" for="lookup-code">Mã đặt lịch <span class="req">*</span></label>
             <input
+              id="lookup-code"
               v-model="bookingCode"
               type="text"
               required
-              class="vintage-input font-serif"
+              class="editorial-input"
               placeholder="Ví dụ: HS-20261222-1234"
             />
           </div>
 
           <div class="field-group">
-            <label class="field-label font-serif">Số điện thoại *</label>
+            <label class="field-label" for="lookup-phone">Số điện thoại <span class="req">*</span></label>
             <input
+              id="lookup-phone"
               v-model="phone"
               type="tel"
               required
-              class="vintage-input font-serif"
+              class="editorial-input"
               placeholder="0901234567"
             />
           </div>
 
-          <button type="submit" class="btn-vintage lookup-btn font-serif" :disabled="isLoading">
-            <i class="fa-solid fa-magnifying-glass q-mr-xs"></i>
+          <button type="submit" class="btn-vintage lookup-btn" :disabled="isLoading">
+            <i class="fa-solid fa-magnifying-glass"></i>
             <span>{{ isLoading ? 'Đang tra cứu...' : 'Tra Cứu Ngay' }}</span>
           </button>
         </div>
       </form>
 
-      <div v-if="errorMsg" class="lookup-error paper-card font-serif">
-        <i class="fa-solid fa-circle-exclamation q-mr-xs"></i>
+      <!-- Error Banner -->
+      <div v-if="errorMsg" class="lookup-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
         <span>{{ errorMsg }}</span>
       </div>
 
+      <!-- Result Stack -->
       <div v-if="result" class="lookup-result-stack">
-        <section class="result-card paper-card">
+        <section class="result-card">
           <div class="result-head">
             <div>
+              <span class="result-kicker">HỒ SƠ ĐẶT LỊCH</span>
               <h2 class="code-title font-serif">{{ result.bookingCode }}</h2>
               <p class="meta-text">
                 Khách hàng: <strong>{{ result.customerName }}</strong> · SĐT: {{ result.customerPhone }}
@@ -68,7 +82,7 @@
 
           <div class="items-list">
             <div v-for="item in result.items" :key="item.bookingItemId" class="item-row">
-              <span class="item-name font-serif">{{ item.itemName }} × {{ item.quantity }}</span>
+              <span class="item-name">{{ item.itemName }} <em class="item-qty">× {{ item.quantity }}</em></span>
               <strong class="item-price font-serif">{{ formatCurrency(item.totalPrice) }}</strong>
             </div>
           </div>
@@ -141,46 +155,70 @@ async function handleLookup() {
 <style scoped lang="scss">
 .booking-lookup-page {
   min-height: 82vh;
-  padding: 28px 0 80px;
+  padding-bottom: 88px;
   background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.breadcrumb-trail {
-  margin-bottom: 20px;
+.page-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
 }
 
-.lookup-hero {
-  text-align: center;
-  margin-bottom: 28px;
+.page-body {
+  padding-top: clamp(32px, 5vw, 56px);
+}
 
-  .sub-tag {
+.page-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 20px 48px;
+  align-items: end;
+  padding-bottom: 30px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--color-border);
+
+  @media (max-width: 840px) {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead-kicker {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
     color: var(--color-burgundy);
-    font-size: 0.85rem;
-    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 10px;
   }
 
-  .main-title {
-    margin: 6px 0 8px;
-    font-size: clamp(1.8rem, 3vw, 2.35rem);
-  }
-
-  .subtitle {
+  .masthead-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.08;
     margin: 0;
-    color: var(--color-muted);
-    font-size: 1rem;
+  }
+
+  .masthead-lead {
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--color-ink-soft);
+    margin: 0;
   }
 }
 
-.lookup-form {
-  max-width: 820px;
-  margin: 0 auto 24px;
-  padding: 24px 28px;
-  &:hover { transform: none; }
+.lookup-sheet {
+  max-width: 920px;
+  margin: 0 auto 28px;
+  padding: clamp(22px, 3.5vw, 32px);
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-burgundy);
 
   .lookup-grid {
     display: grid;
     grid-template-columns: 1fr 1fr auto;
-    gap: 14px;
+    gap: 16px;
     align-items: end;
 
     @media (max-width: 720px) {
@@ -191,41 +229,55 @@ async function handleLookup() {
   .field-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 
     .field-label {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 500;
+      color: var(--color-ink);
+
+      .req {
+        color: var(--color-burgundy);
+      }
     }
 
-    .vintage-input {
-      padding: 10px 12px;
+    .editorial-input {
+      padding: 11px 14px;
       border: 1px solid var(--color-border);
       border-radius: var(--radius-xs);
-      font-size: 0.95rem;
-      outline: none;
+      background-color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--color-ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
       &:focus {
+        outline: none;
         border-color: var(--color-burgundy);
+        box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.08);
       }
     }
   }
 
   .lookup-btn {
-    padding: 11px 22px;
-    cursor: pointer;
-    height: 43px;
+    padding: 0 24px;
+    height: 44px;
+    font-size: 0.88rem;
+    gap: 8px;
   }
 }
 
 .lookup-error {
-  max-width: 820px;
-  margin: 0 auto 20px;
+  max-width: 920px;
+  margin: 0 auto 24px;
   padding: 14px 20px;
-  background: #fdeaea;
-  border-color: #eab3b3;
-  color: #a12626;
-  &:hover { transform: none; }
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FDF3F3;
+  border: 1px solid #E5B4B5;
+  color: #8C1B1E;
+  font-size: 0.9rem;
 }
 
 .lookup-result-stack {
@@ -233,31 +285,41 @@ async function handleLookup() {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .result-card {
-  padding: 24px 26px;
-  &:hover { transform: none; }
+  padding: 28px 30px;
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
 
   .result-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 12px;
-    padding-bottom: 14px;
+    gap: 14px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--color-border-light);
 
+    .result-kicker {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--color-muted);
+      margin-bottom: 4px;
+    }
+
     .code-title {
-      margin: 0 0 4px;
-      font-size: 1.55rem;
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      font-weight: 600;
       color: var(--color-burgundy);
     }
 
     .meta-text {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--color-ink-soft);
     }
   }
@@ -265,17 +327,30 @@ async function handleLookup() {
   .items-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 14px;
+    margin-top: 8px;
 
     .item-row {
       display: flex;
       justify-content: space-between;
-      padding: 10px 12px;
-      background: #faf8f5;
-      border: 1px solid var(--color-border-light);
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      font-size: 0.92rem;
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .item-qty {
+        font-style: normal;
+        color: var(--color-muted);
+        margin-left: 4px;
+      }
 
       .item-price {
+        font-size: 1.2rem;
         color: var(--color-burgundy);
       }
     }
@@ -284,14 +359,15 @@ async function handleLookup() {
 
 .status-badge {
   padding: 5px 14px;
-  border-radius: 16px;
-  font-size: 0.84rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.03em;
 
-  &.st-pending { background: #fdf3e7; color: #9a5b13; }
-  &.st-confirmed { background: #e8f1fb; color: #1e4f8a; }
-  &.st-in_progress { background: #f2ecfa; color: #5b308f; }
-  &.st-completed { background: #ebf5ee; color: #1f6d3b; }
-  &.st-cancelled { background: #fdeaea; color: #a12626; }
+  &.st-pending { background: #FDF3E7; color: #9A5B13; border: 1px solid #EBD0AC; }
+  &.st-confirmed { background: #EDF3F8; color: #1F4E79; border: 1px solid #C5D9EC; }
+  &.st-in_progress { background: #F2EDF8; color: #5B308F; border: 1px solid #D7C6EB; }
+  &.st-completed { background: #EAF4EE; color: #1D4B46; border: 1px solid #BDDAC8; }
+  &.st-cancelled { background: #FDF3F3; color: #9B1D20; border: 1px solid #E5B4B5; }
 }
 </style>

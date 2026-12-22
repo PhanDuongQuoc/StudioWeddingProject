@@ -1,12 +1,13 @@
 <template>
-  <div class="section-title-wrapper" :class="{ 'text-center': align === 'center' }">
-    <div class="title-inner">
-      <span v-if="tag" class="section-tag">{{ tag }}</span>
+  <header class="editorial-heading" :class="[`align-${align}`, { 'is-dark': dark }]">
+    <div class="heading-main">
       <h2 class="section-title font-serif">{{ title }}</h2>
       <p v-if="subtitle" class="section-subtitle">{{ subtitle }}</p>
     </div>
-    <slot name="action"></slot>
-  </div>
+    <div v-if="$slots.action" class="heading-action">
+      <slot name="action"></slot>
+    </div>
+  </header>
 </template>
 
 <script setup lang="ts">
@@ -26,51 +27,69 @@ defineProps({
   align: {
     type: String,
     default: 'left' // 'left' | 'center'
+  },
+  dark: {
+    type: Boolean,
+    default: false
   }
 })
 </script>
 
 <style lang="scss" scoped>
-.section-title-wrapper {
+.editorial-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 32px;
-  gap: 20px;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
 
-  &.text-center {
+  &.align-center {
     flex-direction: column;
     align-items: center;
     text-align: center;
-  }
-}
 
-.section-tag {
-  display: block;
-  font-size: 0.78rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--color-burgundy);
-  margin-bottom: 6px;
-  font-weight: 600;
+    .section-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media (max-width: 720px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+
+    &.align-center {
+      align-items: center;
+    }
+  }
 }
 
 .section-title {
-  font-size: 2.2rem;
-  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
   color: var(--color-ink);
-  line-height: 1.2;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0;
-
-  @media (max-width: 768px) {
-    font-size: 1.75rem;
-  }
 }
 
 .section-subtitle {
-  font-size: 0.95rem;
-  color: var(--color-muted);
-  margin-top: 6px;
-  margin-bottom: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-ink-soft);
+  margin: 12px 0 0;
+  max-width: 58ch;
+  font-weight: 300;
+}
+
+.editorial-heading.is-dark {
+  .section-title {
+    color: var(--color-ivory-on-dark);
+  }
+
+  .section-subtitle {
+    color: var(--color-muted-on-dark);
+  }
 }
 </style>

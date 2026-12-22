@@ -1,17 +1,22 @@
 <template>
   <div class="profile-page">
-    <div class="studio-container">
-      <nav class="breadcrumb-trail font-serif" aria-label="Breadcrumb">
-        <router-link to="/trang-chu">Trang chủ</router-link>
-        <span class="sep">/</span>
-        <span class="current-crumb">Tài khoản của tôi</span>
-      </nav>
+    <!-- Breadcrumb Bar -->
+    <section class="page-breadcrumb-bar">
+      <div class="studio-container">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <router-link to="/trang-chu">Trang chủ</router-link>
+          <span class="sep">/</span>
+          <span class="current-crumb">Tài khoản của tôi</span>
+        </nav>
+      </div>
+    </section>
 
-      <VintageLoading v-if="isLoading" text="Đang tải hồ sơ cá nhân..." />
+    <div class="studio-container page-body">
+      <VintageLoading v-if="isLoading" text="Đang mở hồ sơ thành viên..." />
 
       <div v-else class="profile-layout">
-        <!-- Left Sidebar Summary -->
-        <aside class="profile-sidebar paper-card">
+        <!-- Left Member Dossier Sidebar -->
+        <aside class="profile-sidebar">
           <div class="avatar-header">
             <div class="big-avatar font-serif">{{ avatarLetter }}</div>
             <h2 class="user-fullname font-serif">{{ profile?.fullName || authStore.currentUser?.username }}</h2>
@@ -22,7 +27,7 @@
           <div class="stats-grid">
             <div class="stat-box">
               <span class="stat-val font-serif">{{ profile?.totalBookings ?? 0 }}</span>
-              <span class="stat-lbl">Đơn đặt lịch</span>
+              <span class="stat-lbl">Đơn đặt</span>
             </div>
             <div class="stat-box">
               <span class="stat-val font-serif">{{ profile?.completedBookings ?? 0 }}</span>
@@ -37,7 +42,7 @@
           <nav class="side-nav">
             <button
               type="button"
-              class="side-nav-item font-serif"
+              class="side-nav-item"
               :class="{ active: activeTab === 'info' }"
               @click="activeTab = 'info'"
             >
@@ -46,66 +51,66 @@
             </button>
             <button
               type="button"
-              class="side-nav-item font-serif"
+              class="side-nav-item"
               :class="{ active: activeTab === 'password' }"
               @click="activeTab = 'password'"
             >
               <i class="fa-solid fa-key"></i>
               <span>Đổi mật khẩu</span>
             </button>
-            <router-link to="/don-dat-cua-toi" class="side-nav-item font-serif">
+            <router-link to="/don-dat-cua-toi" class="side-nav-item">
               <i class="fa-regular fa-calendar-check"></i>
               <span>Lịch đặt của tôi</span>
             </router-link>
-            <router-link to="/dat-lich" class="side-nav-item font-serif">
+            <router-link to="/dat-lich" class="side-nav-item">
               <i class="fa-solid fa-bag-shopping"></i>
               <span>Giỏ đặt lịch cưới</span>
             </router-link>
           </nav>
         </aside>
 
-        <!-- Right Content Panel -->
-        <section class="profile-content paper-card">
+        <!-- Right Stationery Content Panel -->
+        <section class="profile-content">
           <!-- Tab 1: Profile Info -->
           <div v-if="activeTab === 'info'">
             <div class="panel-header">
-              <span class="sub-tag font-chinese">喜事・個人檔案</span>
+              <span class="sub-tag">HỒ SƠ THÀNH VIÊN · 個人檔案</span>
               <h1 class="panel-title font-serif">Thông Tin Khách Hàng</h1>
               <p class="panel-desc">
-                Thông tin này sẽ được tự động điền sẵn mỗi khi bạn đặt lịch gói cưới hoặc dịch vụ tại Hỷ Sự Studio.
+                Thông tin này sẽ được tự động điền sẵn mỗi khi hai bạn đặt lịch gói cưới hoặc dịch vụ tại Hỷ Sự Studio.
               </p>
             </div>
 
             <form @submit.prevent="handleSaveProfile" class="profile-form">
               <div class="form-row-2">
                 <div class="form-field">
-                  <label class="field-label font-serif">Tên đăng nhập</label>
-                  <input :value="profile?.username" type="text" class="vintage-input readonly" disabled />
+                  <label class="field-label">Tên đăng nhập</label>
+                  <input :value="profile?.username" type="text" class="editorial-input readonly" disabled />
                 </div>
                 <div class="form-field">
-                  <label class="field-label font-serif">Email</label>
-                  <input :value="profile?.email" type="email" class="vintage-input readonly" disabled />
+                  <label class="field-label">Email</label>
+                  <input :value="profile?.email" type="email" class="editorial-input readonly" disabled />
                 </div>
               </div>
 
               <div class="form-row-2">
                 <div class="form-field">
-                  <label class="field-label font-serif">Họ và tên *</label>
+                  <label class="field-label">Họ và tên <span class="req">*</span></label>
                   <input
                     v-model="profileForm.fullName"
                     type="text"
                     required
-                    class="vintage-input font-serif"
+                    class="editorial-input"
                     placeholder="Nguyễn Văn A"
                   />
                 </div>
                 <div class="form-field">
-                  <label class="field-label font-serif">Số điện thoại / Zalo *</label>
+                  <label class="field-label">Số điện thoại / Zalo <span class="req">*</span></label>
                   <input
                     v-model="profileForm.phone"
                     type="tel"
                     required
-                    class="vintage-input font-serif"
+                    class="editorial-input"
                     placeholder="0901234567"
                   />
                 </div>
@@ -113,33 +118,33 @@
 
               <div class="form-row-2">
                 <div class="form-field">
-                  <label class="field-label font-serif">Ngày sinh</label>
-                  <input v-model="profileForm.dateOfBirth" type="date" class="vintage-input font-serif" />
+                  <label class="field-label">Ngày sinh</label>
+                  <input v-model="profileForm.dateOfBirth" type="date" class="editorial-input" />
                 </div>
                 <div class="form-field">
-                  <label class="field-label font-serif">Địa chỉ</label>
+                  <label class="field-label">Địa chỉ</label>
                   <input
                     v-model="profileForm.address"
                     type="text"
-                    class="vintage-input font-serif"
+                    class="editorial-input"
                     placeholder="Số nhà, quận/huyện, tỉnh/thành phố"
                   />
                 </div>
               </div>
 
               <div class="form-field">
-                <label class="field-label font-serif">Ghi chú sở thích / phong cách cưới</label>
+                <label class="field-label">Ghi chú sở thích / phong cách cưới</label>
                 <textarea
                   v-model="profileForm.note"
                   rows="3"
-                  class="vintage-textarea font-serif"
+                  class="editorial-textarea"
                   placeholder="Ví dụ: Yêu thích tone màu film Hong Kong cổ điển, chụp ngoại cảnh..."
                 ></textarea>
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn-vintage submit-btn font-serif" :disabled="isSaving">
-                  <i class="fa-regular fa-floppy-disk q-mr-xs"></i>
+                <button type="submit" class="btn-vintage submit-btn" :disabled="isSaving">
+                  <i class="fa-regular fa-floppy-disk"></i>
                   <span>{{ isSaving ? 'Đang lưu...' : 'Lưu Thay Đổi' }}</span>
                 </button>
               </div>
@@ -149,50 +154,50 @@
           <!-- Tab 2: Change Password -->
           <div v-else>
             <div class="panel-header">
-              <span class="sub-tag font-chinese">喜事・帳號安全</span>
+              <span class="sub-tag">BẢO MẬT TÀI KHOẢN · 帳號安全</span>
               <h1 class="panel-title font-serif">Đổi Mật Khẩu</h1>
               <p class="panel-desc">Đặt mật khẩu mạnh tối thiểu 6 ký tự để bảo vệ tài khoản và lịch đặt của bạn.</p>
             </div>
 
             <form @submit.prevent="handleChangePassword" class="profile-form narrow-form">
               <div class="form-field">
-                <label class="field-label font-serif">Mật khẩu hiện tại *</label>
+                <label class="field-label">Mật khẩu hiện tại <span class="req">*</span></label>
                 <input
                   v-model="passwordForm.currentPassword"
                   type="password"
                   required
-                  class="vintage-input"
+                  class="editorial-input"
                   placeholder="Nhập mật khẩu hiện tại"
                 />
               </div>
 
               <div class="form-field">
-                <label class="field-label font-serif">Mật khẩu mới *</label>
+                <label class="field-label">Mật khẩu mới <span class="req">*</span></label>
                 <input
                   v-model="passwordForm.newPassword"
                   type="password"
                   required
                   minlength="6"
-                  class="vintage-input"
+                  class="editorial-input"
                   placeholder="Tối thiểu 6 ký tự"
                 />
               </div>
 
               <div class="form-field">
-                <label class="field-label font-serif">Xác nhận mật khẩu mới *</label>
+                <label class="field-label">Xác nhận mật khẩu mới <span class="req">*</span></label>
                 <input
                   v-model="passwordForm.confirmPassword"
                   type="password"
                   required
                   minlength="6"
-                  class="vintage-input"
+                  class="editorial-input"
                   placeholder="Nhập lại mật khẩu mới"
                 />
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn-vintage submit-btn font-serif" :disabled="isChangingPwd">
-                  <i class="fa-solid fa-shield-halved q-mr-xs"></i>
+                <button type="submit" class="btn-vintage submit-btn" :disabled="isChangingPwd">
+                  <i class="fa-solid fa-shield-halved"></i>
                   <span>{{ isChangingPwd ? 'Đang cập nhật...' : 'Cập Nhật Mật Khẩu' }}</span>
                 </button>
               </div>
@@ -336,91 +341,106 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .profile-page {
-  min-height: 80vh;
-  padding: 28px 0 80px;
+  min-height: 82vh;
+  padding-bottom: 88px;
   background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.breadcrumb-trail {
-  margin-bottom: 24px;
+.page-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
+}
+
+.page-body {
+  padding-top: clamp(28px, 4.5vw, 48px);
 }
 
 .profile-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 28px;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 32px;
   align-items: start;
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     grid-template-columns: 1fr;
   }
 }
 
 .profile-sidebar {
-  padding: 26px 20px;
-
-  &:hover {
-    transform: none;
-  }
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
 
   .avatar-header {
     text-align: center;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--color-border-light);
+    padding: 28px 20px 24px;
+    background-color: var(--color-film-dark);
+    color: var(--color-ivory-on-dark);
 
     .big-avatar {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       margin: 0 auto 12px;
       border-radius: 50%;
       background: var(--color-burgundy);
-      color: #faf7f0;
+      border: 1.5px solid rgba(244, 239, 229, 0.35);
+      color: var(--color-ivory-on-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 600;
+      font-size: 1.85rem;
+      font-weight: 500;
     }
 
     .user-fullname {
       margin: 0 0 4px;
-      font-size: 1.35rem;
-      color: var(--color-ink);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--color-ivory-on-dark);
     }
 
     .user-email {
-      margin: 0 0 6px;
-      font-size: 0.86rem;
-      color: var(--color-muted);
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      color: var(--color-muted-on-dark);
     }
 
     .member-since {
-      font-size: 0.78rem;
-      color: var(--color-ink-soft);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--color-amber);
     }
   }
 
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 16px 0;
     border-bottom: 1px solid var(--color-border-light);
     text-align: center;
 
     .stat-box {
+      padding: 16px 8px;
       display: flex;
       flex-direction: column;
+      border-right: 1px solid var(--color-border-light);
+
+      &:last-child {
+        border-right: none;
+      }
 
       .stat-val {
-        font-size: 1.35rem;
-        font-weight: 700;
+        font-size: 1.55rem;
+        font-weight: 600;
         color: var(--color-burgundy);
+        line-height: 1.1;
       }
 
       .stat-lbl {
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         color: var(--color-muted);
+        margin-top: 4px;
       }
     }
   }
@@ -428,27 +448,28 @@ onMounted(() => {
   .side-nav {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 16px;
+    padding: 14px;
+    gap: 4px;
 
     .side-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-xs);
-      background: none;
+      gap: 11px;
+      padding: 11px 14px;
+      border: none;
+      border-left: 3px solid transparent;
+      background: transparent;
       color: var(--color-ink-soft);
-      font-size: 0.96rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
       cursor: pointer;
       text-align: left;
-      transition: all 0.2s;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
       &:hover,
       &.active {
-        background: #fdf6f6;
-        border-color: rgba(142, 41, 41, 0.25);
+        background-color: #FDF3F3;
+        border-left-color: var(--color-burgundy);
         color: var(--color-burgundy);
         font-weight: 600;
       }
@@ -457,37 +478,37 @@ onMounted(() => {
 }
 
 .profile-content {
-  padding: 32px;
-
-  &:hover {
-    transform: none;
-  }
-
-  @media (max-width: 600px) {
-    padding: 20px;
-  }
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-burgundy);
+  padding: clamp(24px, 4vw, 38px);
 
   .panel-header {
-    margin-bottom: 24px;
-    padding-bottom: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--color-border-light);
 
     .sub-tag {
-      font-size: 0.8rem;
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
       color: var(--color-burgundy);
-      letter-spacing: 1.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .panel-title {
-      margin: 4px 0 6px;
-      font-size: 1.75rem;
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      font-weight: 500;
       color: var(--color-ink);
     }
 
     .panel-desc {
       margin: 0;
-      font-size: 0.92rem;
-      color: var(--color-muted);
+      font-size: 0.9rem;
+      color: var(--color-ink-soft);
+      line-height: 1.65;
     }
   }
 }
@@ -495,7 +516,7 @@ onMounted(() => {
 .profile-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 
   &.narrow-form {
     max-width: 480px;
@@ -504,7 +525,7 @@ onMounted(() => {
   .form-row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 18px;
 
     @media (max-width: 640px) {
       grid-template-columns: 1fr;
@@ -514,30 +535,38 @@ onMounted(() => {
   .form-field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
 
     .field-label {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--color-ink);
+
+      .req {
+        color: var(--color-burgundy);
+      }
     }
 
-    .vintage-input,
-    .vintage-textarea {
+    .editorial-input,
+    .editorial-textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border: 1px solid var(--color-border);
       border-radius: var(--radius-xs);
-      background: #fff;
-      font-size: 0.94rem;
-      outline: none;
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--color-ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
       &:focus {
+        outline: none;
         border-color: var(--color-burgundy);
+        box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.08);
       }
 
       &.readonly {
-        background: #f5f3ef;
+        background: var(--color-paper);
         color: var(--color-muted);
         cursor: not-allowed;
       }
@@ -545,12 +574,12 @@ onMounted(() => {
   }
 
   .form-actions {
-    margin-top: 8px;
+    margin-top: 6px;
 
     .submit-btn {
-      padding: 11px 28px;
-      font-size: 1rem;
-      cursor: pointer;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      gap: 8px;
     }
   }
 }

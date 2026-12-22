@@ -7,27 +7,30 @@
     <div v-else-if="error" class="home-error studio-container">
       <h3 class="font-serif">Không thể kết nối đến máy chủ</h3>
       <p>{{ error }}</p>
-      <button @click="fetchHomeData" class="btn-vintage">Thử lại</button>
+      <button type="button" class="btn-vintage retry-btn" @click="fetchHomeData">Thử lại</button>
     </div>
 
     <!-- Main Content State -->
     <main v-else class="home-main">
-      <!-- 1. Hero Banner Slider -->
+      <!-- 1. Widescreen 35mm Cinemascope Opening Reel -->
       <HeroSection :banners="homeData?.banners || []" />
 
-      <!-- 2. Featured Albums Section -->
+      <!-- 2. Editorial Story Interlude -->
+      <EditorialInterludeSection />
+
+      <!-- 3. Asymmetric Editorial Lookbook Albums -->
       <FeaturedAlbumsSection :albums="homeData?.featuredAlbums || []" />
 
-      <!-- 3. Services Section -->
+      <!-- 4. Midnight Jade Darkroom Services Directory -->
       <ServicesSection :services="homeData?.services || []" />
 
-      <!-- 4. Packages Section -->
+      <!-- 5. 1990s Wedding Invitation Package Folios -->
       <PackagesSection :packages="homeData?.packages || []" />
 
-      <!-- 5. Customer Testimonials / Reviews -->
+      <!-- 6. Couple Love Letters & Screening Notes -->
       <ReviewsSection :reviews="homeData?.reviews || []" />
 
-      <!-- 6. Contact & Consultation Form -->
+      <!-- 7. Tea Appointment & Stationery Consultation Split -->
       <ContactCtaSection />
     </main>
   </div>
@@ -37,9 +40,9 @@
 import { onMounted } from 'vue'
 import { useHome } from '@/composables/useHome'
 
-// Components
 import VintageLoading from '@/components/common/VintageLoading.vue'
 import HeroSection from '@/components/user/home/HeroSection.vue'
+import EditorialInterludeSection from '@/components/user/home/EditorialInterludeSection.vue'
 import FeaturedAlbumsSection from '@/components/user/home/FeaturedAlbumsSection.vue'
 import ServicesSection from '@/components/user/home/ServicesSection.vue'
 import PackagesSection from '@/components/user/home/PackagesSection.vue'
@@ -66,11 +69,17 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 16px;
+  gap: 14px;
 
   p {
-    font-size: 1.1rem;
+    font-size: 0.96rem;
     color: var(--color-muted);
+    max-width: 48ch;
+  }
+
+  .retry-btn {
+    padding: 10px 24px;
+    cursor: pointer;
   }
 }
 </style>

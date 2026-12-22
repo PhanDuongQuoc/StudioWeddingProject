@@ -369,7 +369,7 @@ async function handleRegister() {
 
     &.q-field--focused .q-field__control {
       border-color: var(--color-burgundy) !important;
-      box-shadow: 0 0 0 2px rgba(142, 41, 41, 0.12) !important;
+      box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.1) !important;
     }
 
     .input-icon {

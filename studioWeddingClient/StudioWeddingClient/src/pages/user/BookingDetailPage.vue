@@ -1,31 +1,36 @@
 <template>
   <div class="booking-detail-page">
-    <div class="studio-container">
-      <nav class="breadcrumb-trail font-serif" aria-label="Breadcrumb">
-        <router-link to="/trang-chu">Trang chủ</router-link>
-        <span class="sep">/</span>
-        <router-link to="/don-dat-cua-toi">Lịch đặt của tôi</router-link>
-        <span class="sep">/</span>
-        <span class="current-crumb">{{ booking?.bookingCode || 'Chi tiết đơn' }}</span>
-      </nav>
+    <!-- Breadcrumb Bar -->
+    <section class="page-breadcrumb-bar">
+      <div class="studio-container">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <router-link to="/trang-chu">Trang chủ</router-link>
+          <span class="sep">/</span>
+          <router-link to="/don-dat-cua-toi">Lịch đặt của tôi</router-link>
+          <span class="sep">/</span>
+          <span class="current-crumb">{{ booking?.bookingCode || 'Chi tiết đơn' }}</span>
+        </nav>
+      </div>
+    </section>
 
-      <VintageLoading v-if="isLoading" text="Đang tải chi tiết đơn đặt lịch..." />
+    <div class="studio-container page-body">
+      <VintageLoading v-if="isLoading" text="Đang mở hồ sơ chi tiết đơn đặt..." />
 
-      <div v-else-if="error || !booking" class="error-card paper-card">
+      <div v-else-if="error || !booking" class="error-card">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="font-serif">Không tìm thấy đơn đặt lịch</h2>
         <p>{{ error || 'Mã đơn không tồn tại hoặc không thuộc tài khoản của bạn.' }}</p>
-        <router-link to="/don-dat-cua-toi" class="btn-vintage back-btn font-serif">
+        <router-link to="/don-dat-cua-toi" class="btn-vintage">
           Quay lại Lịch đặt của tôi
         </router-link>
       </div>
 
       <div v-else class="detail-stack">
-        <!-- Header Card + Progress Timeline -->
-        <section class="header-card paper-card">
+        <!-- Header Ledger + Progress Rail -->
+        <section class="header-card">
           <div class="top-row">
             <div>
-              <span class="sub-tag font-chinese">喜事・預約詳情</span>
+              <span class="sub-tag">HỒ SƠ ĐƠN ĐẶT · 預約詳情</span>
               <h1 class="booking-code font-serif">{{ booking.bookingCode }}</h1>
               <p class="meta-line">
                 Ngày tạo: {{ formatDateTime(booking.bookingDate) }}
@@ -40,15 +45,16 @@
               <button
                 v-if="booking.canReview"
                 type="button"
-                class="btn-vintage action-btn font-serif"
+                class="btn-vintage action-btn"
                 @click="isReviewModalOpen = true"
               >
-                <i class="fa-regular fa-star q-mr-xs"></i>Viết đánh giá
+                <i class="fa-regular fa-star"></i>
+                <span>Viết đánh giá</span>
               </button>
               <button
                 v-if="booking.canCancel"
                 type="button"
-                class="cancel-btn font-serif"
+                class="cancel-btn"
                 @click="confirmCancel"
               >
                 Hủy đơn
@@ -64,22 +70,22 @@
               class="step-node"
               :class="{ done: currentStepIndex >= idx, active: currentStepIndex === idx }"
             >
-              <div class="step-dot">{{ idx + 1 }}</div>
-              <span class="step-label font-serif">{{ step.label }}</span>
+              <div class="step-dot">{{ String(idx + 1).padStart(2, '0') }}</div>
+              <span class="step-label">{{ step.label }}</span>
             </div>
           </div>
 
-          <div class="customer-info-grid">
-            <div><strong>Khách hàng:</strong> {{ booking.customerName }}</div>
-            <div><strong>Điện thoại:</strong> {{ booking.customerPhone }}</div>
-            <div v-if="booking.customerEmail"><strong>Email:</strong> {{ booking.customerEmail }}</div>
-            <div v-if="booking.customerAddress"><strong>Địa chỉ:</strong> {{ booking.customerAddress }}</div>
-            <div v-if="booking.note" class="full-span"><strong>Ghi chú:</strong> {{ booking.note }}</div>
-          </div>
+          <dl class="customer-info-grid">
+            <div class="info-cell"><dt>Khách hàng</dt><dd>{{ booking.customerName }}</dd></div>
+            <div class="info-cell"><dt>Điện thoại</dt><dd>{{ booking.customerPhone }}</dd></div>
+            <div v-if="booking.customerEmail" class="info-cell"><dt>Email</dt><dd>{{ booking.customerEmail }}</dd></div>
+            <div v-if="booking.customerAddress" class="info-cell"><dt>Địa chỉ</dt><dd>{{ booking.customerAddress }}</dd></div>
+            <div v-if="booking.note" class="info-cell full-span"><dt>Ghi chú</dt><dd>{{ booking.note }}</dd></div>
+          </dl>
         </section>
 
-        <!-- Booked Items Table -->
-        <section class="items-card paper-card">
+        <!-- Booked Items Breakdown -->
+        <section class="items-card">
           <h3 class="section-heading font-serif">Danh Sách Hạng Mục Đã Đặt</h3>
           <div class="items-list">
             <div v-for="item in booking.items" :key="item.bookingItemId" class="item-row">
@@ -88,11 +94,11 @@
                 <router-link
                   v-if="item.slug"
                   :to="item.itemType === 'PACKAGE' ? `/goi-cuoi/${item.slug}` : `/dich-vu/${item.slug}`"
-                  class="item-link font-serif"
+                  class="item-link"
                 >
                   {{ item.itemName }}
                 </router-link>
-                <span v-else class="item-link font-serif">{{ item.itemName }}</span>
+                <span v-else class="item-link">{{ item.itemName }}</span>
               </div>
               <div class="item-calc">
                 <span>{{ formatCurrency(item.unitPrice) }} × {{ item.quantity }}</span>
@@ -108,8 +114,8 @@
           @updated="fetchDetail"
         />
 
-        <!-- Existing Review Card (if submitted) -->
-        <section v-if="booking.review" class="review-summary-card paper-card">
+        <!-- Existing Review Summary -->
+        <section v-if="booking.review" class="review-summary-card">
           <div class="rev-head">
             <h3 class="section-heading font-serif">Đánh Giá Của Bạn</h3>
             <span class="approval-tag" :class="{ approved: booking.review.isApproved }">
@@ -261,45 +267,55 @@ watch(() => route.params.bookingCode, () => {
 <style scoped lang="scss">
 .booking-detail-page {
   min-height: 82vh;
-  padding: 28px 0 80px;
+  padding-bottom: 88px;
   background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.breadcrumb-trail {
-  margin-bottom: 20px;
+.page-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
+}
+
+.page-body {
+  padding-top: clamp(28px, 4.5vw, 48px);
 }
 
 .error-card {
   max-width: 520px;
-  margin: 40px auto;
-  padding: 40px 28px;
+  margin: 48px auto;
+  padding: 44px 32px;
   text-align: center;
-  &:hover { transform: none; }
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
 
   .error-icon {
-    font-size: 2.6rem;
+    font-size: 2.2rem;
     color: var(--color-burgundy);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
-  .back-btn {
-    padding: 10px 20px;
-    display: inline-block;
-    margin-top: 12px;
-  }
+  h2 { margin: 0 0 10px; font-size: 1.7rem; }
+  p { color: var(--color-ink-soft); margin: 0 0 24px; font-size: 0.92rem; }
 }
 
 .detail-stack {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
 }
 
 .header-card,
 .items-card,
 .review-summary-card {
-  padding: 26px 28px;
-  &:hover { transform: none; }
+  padding: clamp(24px, 3.5vw, 32px);
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+}
+
+.header-card {
+  border-top: 3px solid var(--color-burgundy);
 }
 
 .top-row {
@@ -307,25 +323,29 @@ watch(() => route.params.bookingCode, () => {
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 16px;
+  margin-bottom: 24px;
 
   .sub-tag {
-    font-size: 0.8rem;
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
     color: var(--color-burgundy);
-    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
   }
 
   .booking-code {
-    margin: 4px 0;
-    font-size: 1.8rem;
+    margin: 0 0 6px;
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    font-weight: 600;
     color: var(--color-burgundy);
   }
 
   .meta-line {
     margin: 0;
     color: var(--color-ink-soft);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 
   .top-actions {
@@ -334,40 +354,50 @@ watch(() => route.params.bookingCode, () => {
     flex-wrap: wrap;
     gap: 10px;
 
-    .action-btn { padding: 7px 14px; cursor: pointer; }
+    .action-btn {
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      gap: 6px;
+    }
+
     .cancel-btn {
-      padding: 7px 14px;
-      border: 1px solid rgba(161, 38, 38, 0.35);
-      background: none;
-      color: #a12626;
+      padding: 8px 14px;
+      border: 1px solid rgba(155, 29, 32, 0.35);
+      background: transparent;
+      color: var(--color-burgundy);
       border-radius: var(--radius-xs);
       cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+
+      &:hover {
+        background: #FDF3F3;
+      }
     }
   }
 }
 
 .status-badge {
   padding: 5px 14px;
-  border-radius: 16px;
-  font-size: 0.84rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.78rem;
   font-weight: 600;
 
-  &.st-pending { background: #fdf3e7; color: #9a5b13; }
-  &.st-confirmed { background: #e8f1fb; color: #1e4f8a; }
-  &.st-in_progress { background: #f2ecfa; color: #5b308f; }
-  &.st-completed { background: #ebf5ee; color: #1f6d3b; }
-  &.st-cancelled { background: #fdeaea; color: #a12626; }
+  &.st-pending { background: #FDF3E7; color: #9A5B13; border: 1px solid #EBD0AC; }
+  &.st-confirmed { background: #EDF3F8; color: #1F4E79; border: 1px solid #C5D9EC; }
+  &.st-in_progress { background: #F2EDF8; color: #5B308F; border: 1px solid #D7C6EB; }
+  &.st-completed { background: #EAF4EE; color: #1D4B46; border: 1px solid #BDDAC8; }
+  &.st-cancelled { background: #FDF3F3; color: #9B1D20; border: 1px solid #E5B4B5; }
 }
 
 .progress-stepper {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  padding: 18px;
-  background: #faf8f5;
+  padding: 18px 20px;
+  background-color: var(--color-paper);
   border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-xs);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 
   @media (max-width: 640px) {
     grid-template-columns: repeat(2, 1fr);
@@ -378,16 +408,17 @@ watch(() => route.params.bookingCode, () => {
     align-items: center;
     gap: 10px;
     color: var(--color-muted);
+    font-size: 0.86rem;
 
     .step-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+      width: 30px;
+      height: 30px;
       border: 1px solid var(--color-border-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       font-weight: 600;
       flex-shrink: 0;
     }
@@ -398,12 +429,12 @@ watch(() => route.params.bookingCode, () => {
       .step-dot {
         background: var(--color-burgundy);
         border-color: var(--color-burgundy);
-        color: #faf7f0;
+        color: var(--color-ivory-on-dark);
       }
     }
 
     &.active {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--color-burgundy);
     }
   }
@@ -412,69 +443,105 @@ watch(() => route.params.bookingCode, () => {
 .customer-info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px 20px;
-  font-size: 0.92rem;
-  color: var(--color-ink-soft);
-
-  .full-span {
-    grid-column: 1 / -1;
-  }
+  gap: 14px 28px;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-light);
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
   }
+
+  .info-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    &.full-span {
+      grid-column: 1 / -1;
+    }
+
+    dt {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--color-ink);
+    }
+  }
 }
 
 .section-heading {
-  margin: 0 0 16px;
-  font-size: 1.35rem;
+  margin: 0 0 18px;
+  font-size: 1.55rem;
+  font-weight: 500;
   color: var(--color-ink);
 }
 
 .items-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 
   .item-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    padding: 12px 14px;
-    background: #faf8f5;
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-xs);
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border-light);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
 
     .item-main {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
 
       .type-pill {
-        font-size: 0.72rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         padding: 2px 8px;
-        background: #fff;
+        background: var(--color-paper);
         border: 1px solid var(--color-border);
         color: var(--color-burgundy);
+        font-weight: 600;
       }
 
       .item-link {
-        font-size: 1.05rem;
-        font-weight: 600;
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--color-ink);
+
+        &:hover {
+          color: var(--color-burgundy);
+        }
       }
     }
 
     .item-calc {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.88rem;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 0.84rem;
       color: var(--color-muted);
 
       .line-total {
-        font-size: 1.08rem;
+        font-size: 1.25rem;
+        font-weight: 600;
         color: var(--color-burgundy);
       }
     }
@@ -488,36 +555,48 @@ watch(() => route.params.bookingCode, () => {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+    margin-bottom: 12px;
+
+    .section-heading {
+      margin: 0;
+    }
   }
 
   .approval-tag {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     padding: 4px 10px;
-    border-radius: 14px;
-    background: #fdf3e7;
-    color: #9a5b13;
+    background: #FDF3E7;
+    border: 1px solid #EBD0AC;
+    color: #9A5B13;
 
     &.approved {
-      background: #ebf5ee;
-      color: #1f6d3b;
+      background: #EAF4EE;
+      border-color: #BDDAC8;
+      color: #1D4B46;
     }
   }
 
   .rev-stars {
-    color: #ded6c9;
-    margin-bottom: 8px;
-    .filled { color: #d49428; }
+    color: #DED6C9;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 4px;
+    font-size: 0.9rem;
+
+    .filled { color: var(--color-amber); }
   }
 
   .rev-title {
-    margin: 0 0 6px;
-    font-size: 1.1rem;
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-style: italic;
   }
 
   .rev-comment {
     margin: 0;
     color: var(--color-ink-soft);
-    line-height: 1.6;
+    font-size: 0.92rem;
+    line-height: 1.7;
   }
 }
 </style>

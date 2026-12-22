@@ -1,20 +1,39 @@
 <template>
-  <section class="reviews-section" v-if="reviews && reviews.length > 0">
+  <section v-if="reviewList.length > 0" class="reviews-section">
     <div class="studio-container">
       <SectionTitle
-        title="Khách hàng nói về chúng tôi"
-        subtitle="Những tình cảm và sự tin tưởng là món quà quý giá nhất dành cho Studio"
-        tag="Testimonials"
+        title="Lời nhắn từ những cặp đôi"
+        subtitle="Những chia sẻ chân thành sau ngày nhận cuốn album đầu tiên của gia đình nhỏ."
         align="center"
       />
 
-      <div class="reviews-grid">
+      <!-- Lead Highlighted Love Letter -->
+      <figure v-if="leadReview" class="lead-letter">
+        <div class="lead-stars" :aria-label="`Đánh giá ${leadReview.rating} trên 5 sao`">
+          <i
+            v-for="star in 5"
+            :key="star"
+            class="star"
+            :class="star <= (leadReview.rating || 5) ? 'fa-solid fa-star active' : 'fa-regular fa-star'"
+          ></i>
+        </div>
+
+        <blockquote class="lead-quote font-serif">
+          “{{ leadReview.comment }}”
+        </blockquote>
+
+        <figcaption class="lead-attribution">
+          <span class="lead-author font-serif">{{ leadReview.customerName }}</span>
+          <span v-if="leadReview.title" class="lead-title">{{ leadReview.title }}</span>
+        </figcaption>
+      </figure>
+
+      <!-- Secondary Hairline-Divided Couple Notes -->
+      <div v-if="secondaryReviews.length > 0" class="secondary-letters">
         <ReviewCard
-          v-for="(review, idx) in reviews"
+          v-for="review in secondaryReviews"
           :key="review.reviewId"
           :review="review"
-          class="animate-fade-in-up"
-          :class="`stagger-${(idx % 3) + 1}`"
         />
       </div>
     </div>
@@ -22,34 +41,86 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { HomeReview } from '@/types/home'
 import SectionTitle from '@/components/common/SectionTitle.vue'
 import ReviewCard from '@/components/user/home/ReviewCard.vue'
 
-defineProps<{
+const props = defineProps<{
   reviews?: HomeReview[]
 }>()
+
+const reviewList = computed(() => props.reviews || [])
+const leadReview = computed(() => reviewList.value[0] || null)
+const secondaryReviews = computed(() => reviewList.value.slice(1))
 </script>
 
 <style lang="scss" scoped>
 .reviews-section {
-  padding: 70px 0;
-  background-color: var(--color-paper-light);
-  border-top: 1px solid var(--color-border);
+  padding: clamp(72px, 9vw, 120px) 0;
+  background-color: var(--color-paper);
 }
 
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 36px;
+.lead-letter {
+  max-width: 780px;
+  margin: 0 auto clamp(44px, 6vw, 68px);
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
 
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, 1fr);
+.lead-stars {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 20px;
+
+  .star {
+    font-size: 0.9rem;
+    color: var(--color-border);
+
+    &.active {
+      color: var(--color-amber);
+    }
+  }
+}
+
+.lead-quote {
+  margin: 0 0 22px;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.lead-attribution {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  .lead-author {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-burgundy);
   }
 
-  @media (max-width: 600px) {
+  .lead-title {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    font-weight: 300;
+  }
+}
+
+.secondary-letters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+
+  @media (max-width: 768px) {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 </style>
