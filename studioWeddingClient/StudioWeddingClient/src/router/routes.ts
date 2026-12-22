@@ -29,6 +29,23 @@ const routes: RouteRecordRaw[] = [
       { path: 'goi-cuoi', component: () => import('@/pages/user/PackagePage.vue') },
       { path: 'goi-cuoi/:slug', component: () => import('@/pages/user/PackageDetailPage.vue') },
       { path: 'lien-he', component: () => import('@/pages/user/ContactPage.vue') },
+      { path: 'dat-lich', component: () => import('@/pages/user/BookingCheckoutPage.vue') },
+      { path: 'tra-cuu', component: () => import('@/pages/user/BookingLookupPage.vue') },
+      {
+        path: 'tai-khoan',
+        component: () => import('@/pages/user/ProfilePage.vue'),
+        meta: { requiresAuth: true }
+      },
+      {
+        path: 'don-dat-cua-toi',
+        component: () => import('@/pages/user/MyBookingsPage.vue'),
+        meta: { requiresAuth: true }
+      },
+      {
+        path: 'don-dat-cua-toi/:bookingCode',
+        component: () => import('@/pages/user/BookingDetailPage.vue'),
+        meta: { requiresAuth: true }
+      },
       { path: 'second', component: () => import('@/pages/SecondPage.vue') },
     ]
   },

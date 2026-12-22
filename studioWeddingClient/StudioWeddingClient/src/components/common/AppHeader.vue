@@ -25,15 +25,17 @@
         <router-link to="/album" class="nav-link" active-class="active">Album</router-link>
         <router-link to="/dich-vu" class="nav-link" active-class="active">Dịch vụ</router-link>
         <router-link to="/goi-cuoi" class="nav-link" active-class="active">Gói cưới</router-link>
+        <router-link to="/tra-cuu" class="nav-link" active-class="active">Tra cứu đơn</router-link>
         <router-link to="/lien-he" class="nav-link" active-class="active">Liên hệ</router-link>
       </nav>
 
       <!-- Right Utility Actions -->
       <div class="header-right">
-        <!-- Search icon (Desktop only) -->
-        <button class="icon-btn desktop-only" aria-label="Tìm kiếm" title="Tìm kiếm">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
+        <!-- Booking Cart Button -->
+        <router-link to="/dat-lich" class="cart-icon-btn" aria-label="Giỏ đặt lịch" title="Giỏ đặt lịch cưới">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span v-if="cartStore.totalQuantity > 0" class="cart-badge">{{ cartStore.totalQuantity }}</span>
+        </router-link>
 
         <!-- Language Switcher (Desktop only) -->
         <div class="lang-switcher desktop-only">
@@ -58,12 +60,25 @@
               </div>
             </template>
             <q-list class="user-menu-list">
+              <q-item clickable v-close-popup to="/tai-khoan">
+                <q-item-section avatar>
+                  <q-icon name="fa-regular fa-id-card" size="16px" />
+                </q-item-section>
+                <q-item-section>Tài khoản của tôi</q-item-section>
+              </q-item>
+              <q-item clickable v-close-popup to="/don-dat-cua-toi">
+                <q-item-section avatar>
+                  <q-icon name="fa-regular fa-calendar-check" size="16px" />
+                </q-item-section>
+                <q-item-section>Lịch đặt của tôi</q-item-section>
+              </q-item>
               <q-item clickable v-close-popup v-if="authStore.userRoles.includes('Admin')" to="/quan-tri-hy-su-studio">
                 <q-item-section avatar>
                   <q-icon name="fa-solid fa-gauge" size="16px" />
                 </q-item-section>
                 <q-item-section>Trang Quản Trị</q-item-section>
               </q-item>
+              <q-separator />
               <q-item clickable v-close-popup @click="handleLogout">
                 <q-item-section avatar>
                   <q-icon name="fa-solid fa-right-from-bracket" color="negative" size="16px" />
@@ -111,6 +126,14 @@
             <span>Gói cưới</span>
             <i class="fa-solid fa-chevron-right"></i>
           </router-link>
+          <router-link to="/dat-lich" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
+            <span>Giỏ đặt lịch ({{ cartStore.totalQuantity }})</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </router-link>
+          <router-link to="/tra-cuu" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
+            <span>Tra cứu đơn đặt</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </router-link>
           <router-link to="/lien-he" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
             <span>Liên hệ tư vấn</span>
             <i class="fa-solid fa-chevron-right"></i>
@@ -151,6 +174,24 @@
               </div>
 
               <router-link
+                to="/tai-khoan"
+                class="btn-vintage-outline full-width font-serif"
+                @click="mobileMenuOpen = false"
+              >
+                <i class="fa-regular fa-id-card"></i>
+                <span>Tài khoản của tôi</span>
+              </router-link>
+
+              <router-link
+                to="/don-dat-cua-toi"
+                class="btn-vintage-outline full-width font-serif"
+                @click="mobileMenuOpen = false"
+              >
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>Lịch đặt của tôi</span>
+              </router-link>
+
+              <router-link
                 v-if="authStore.userRoles.includes('Admin')"
                 to="/quan-tri-hy-su-studio"
                 class="btn-vintage-outline full-width font-serif q-mb-sm"
@@ -176,11 +217,13 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
+import { useBookingCartStore } from '@/stores/bookingCartStore'
 import { useQuasar } from 'quasar'
 
 const router = useRouter()
 const $q = useQuasar()
 const authStore = useAuthStore()
+const cartStore = useBookingCartStore()
 const mobileMenuOpen = ref(false)
 
 const userInitials = computed(() => {
@@ -292,6 +335,37 @@ async function handleLogout() {
   .desktop-only {
     @media (max-width: 900px) {
       display: none !important;
+    }
+  }
+
+  .cart-icon-btn {
+    position: relative;
+    color: var(--color-ink-soft);
+    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.05rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--color-burgundy);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 10px;
+      background-color: var(--color-burgundy);
+      color: #faf7f0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 

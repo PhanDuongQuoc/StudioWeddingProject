@@ -21,7 +21,7 @@ public class LoginService : ILoginService
         {
             return new LoginResponse
             {
-                Success = true,
+                Success = false,
                 Message = "Vui lòng nhập tên đăng nhập và mật khẩu"
             };
         }

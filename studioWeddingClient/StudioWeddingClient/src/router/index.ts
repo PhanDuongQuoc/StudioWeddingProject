@@ -34,5 +34,18 @@ export default defineRouter((/* { store, ssrContext } */) => {
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE),
   });
 
+  Router.beforeEach((to) => {
+    if (to.meta?.requiresAuth) {
+      const token = localStorage.getItem('access_token');
+      if (!token) {
+        return {
+          path: '/dang-nhap',
+          query: { redirect: to.fullPath },
+        };
+      }
+    }
+    return true;
+  });
+
   return Router;
 });

@@ -155,8 +155,11 @@ async function handleLogin() {
         icon: 'fa-solid fa-circle-check'
       })
 
-      // Redirect to home or admin dashboard depending on roles
-      if (authStore.userRoles.includes('Admin')) {
+      // Redirect back if requested, otherwise home or admin dashboard
+      const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
+      if (redirect && redirect.startsWith('/')) {
+        await router.push(redirect)
+      } else if (authStore.userRoles.includes('Admin')) {
         await router.push('/quan-tri-hy-su-studio')
       } else {
         await router.push('/trang-chu')

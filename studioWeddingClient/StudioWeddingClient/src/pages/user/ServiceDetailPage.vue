@@ -106,22 +106,24 @@
               <!-- Action Buttons -->
               <div class="hero-actions-row">
                 <q-btn
-                  @click="openBookingModal"
+                  @click="bookServiceNow"
                   class="btn-vintage btn-booking-cta font-serif"
                   unelevated
                   no-caps
                 >
                   <i class="fa-regular fa-calendar-check q-mr-sm"></i>
-                  <span>Đặt Lịch Tư Vấn Ngay</span>
+                  <span>Đặt Lịch Dịch Vụ Này</span>
                 </q-btn>
 
-                <a
-                  href="tel:0901234567"
+                <q-btn
+                  @click="addServiceToCart"
                   class="btn-vintage-outline btn-contact-cta font-serif"
+                  unelevated
+                  no-caps
                 >
-                  <i class="fa-solid fa-phone q-mr-sm"></i>
-                  <span>Hotline: 0901 234 567</span>
-                </a>
+                  <i class="fa-solid fa-bag-shopping q-mr-sm"></i>
+                  <span>Thêm Vào Giỏ Đặt Lịch</span>
+                </q-btn>
               </div>
 
               <div class="consultation-note font-serif">
@@ -222,6 +224,12 @@
           </div>
         </div>
       </section>
+
+      <!-- Verified Customer Reviews for this Service -->
+      <ItemReviewsSection
+        :service-id="service.serviceId"
+        heading="Đánh Giá Từ Khách Hàng Đã Trải Nghiệm Dịch Vụ"
+      />
 
       <!-- Related / Other Services Section with Mini Pagination -->
       <section class="other-services-section" v-if="service.otherServices && service.otherServices.length > 0">
@@ -412,12 +420,15 @@ import { ref, computed, watch, onMounted, reactive } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import VintageLoading from '@/components/common/VintageLoading.vue'
+import ItemReviewsSection from '@/components/user/common/ItemReviewsSection.vue'
+import { useBookingCartStore } from '@/stores/bookingCartStore'
 import serviceService from '@/services/serviceService'
 import type { ServiceDetailResponse } from '@/types/service'
 
 const route = useRoute()
 const router = useRouter()
 const $q = useQuasar()
+const cartStore = useBookingCartStore()
 
 // State
 const service = ref<ServiceDetailResponse | null>(null)
@@ -532,29 +543,48 @@ const copyShareLink = async () => {
   }
 }
 
-// Booking Modal Actions
-const openBookingModal = () => {
-  isBookingModalOpen.value = true
+// Real Booking & Cart Actions
+const addServiceToCart = () => {
+  if (!service.value) return
+  cartStore.addService({
+    serviceId: service.value.serviceId,
+    name: service.value.name,
+    slug: service.value.slug,
+    price: service.value.price,
+    imageUrl: service.value.imageUrl
+  })
+  $q.notify({
+    type: 'positive',
+    message: `Đã thêm "${service.value.name}" vào giỏ đặt lịch!`,
+    position: 'top',
+    timeout: 3000,
+    actions: [
+      {
+        label: 'Đặt lịch ngay',
+        color: 'white',
+        handler: () => {
+          void router.push('/dat-lich')
+        }
+      }
+    ]
+  })
 }
 
+const bookServiceNow = async () => {
+  if (!service.value) return
+  cartStore.addService({
+    serviceId: service.value.serviceId,
+    name: service.value.name,
+    slug: service.value.slug,
+    price: service.value.price,
+    imageUrl: service.value.imageUrl
+  })
+  await router.push('/dat-lich')
+}
+
+// Booking Modal Actions (kept for backward compatibility)
 const handleBookingSubmit = () => {
-  isSubmittingBooking.value = true
-  setTimeout(() => {
-    isSubmittingBooking.value = false
-    isBookingModalOpen.value = false
-    $q.notify({
-      type: 'positive',
-      message: 'Gửi yêu cầu tư vấn thành công! Hỷ Sự Studio sẽ liên hệ quý khách trong vòng 24h.',
-      position: 'top',
-      timeout: 4000,
-      icon: 'fa-solid fa-circle-check'
-    })
-    bookingForm.fullName = ''
-    bookingForm.phone = ''
-    bookingForm.email = ''
-    bookingForm.weddingDate = ''
-    bookingForm.note = ''
-  }, 900)
+  isBookingModalOpen.value = false
 }
 
 // Lifecycle & Watchers

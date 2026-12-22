@@ -11,9 +11,13 @@ using StudioWeddingServer.Services.EmailServices;
 using StudioWeddingServer.Services.ForgotServices;
 using StudioWeddingServer.Services.UserPageServices.AboutServices;
 using StudioWeddingServer.Services.UserPageServices.AlbumServices;
+using StudioWeddingServer.Services.UserPageServices.BookingServices;
 using StudioWeddingServer.Services.UserPageServices.EmailServices;
 using StudioWeddingServer.Services.UserPageServices.HomeServices;
 using StudioWeddingServer.Services.UserPageServices.PackageServices;
+using StudioWeddingServer.Services.UserPageServices.PaymentServices;
+using StudioWeddingServer.Services.UserPageServices.ProfileServices;
+using StudioWeddingServer.Services.UserPageServices.ReviewServices;
 using StudioWeddingServer.Services.UserPageServices.SendEmailServices;
 using StudioWeddingServer.Services.UserPageServices.ServiceServices;
 
@@ -44,6 +48,10 @@ builder.Services.AddScoped<IServiceService, ServiceService>();
 // Sign in  PackageService
 builder.Services.AddScoped<IPackageService, StudioWeddingServer.Services.UserPageServices.PackageServices.PackageService>();
 builder.Services.AddScoped<IAboutService, AboutService>();
+builder.Services.AddScoped<IProfileService, ProfileService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<JwtService>();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
@@ -128,9 +136,9 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseCors("AllowFrontend");
 app.MapControllers();
 app.MapGet("/", () => Results.Redirect("/swagger"));
 app.Run();

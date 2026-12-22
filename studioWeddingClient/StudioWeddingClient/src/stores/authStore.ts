@@ -81,6 +81,13 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
+    updateUserFullName(fullName: string) {
+      if (this.user) {
+        this.user = { ...this.user, fullName }
+        localStorage.setItem('auth_user', JSON.stringify(this.user))
+      }
+    },
+
     logout() {
       this.token = null
       this.user = null
