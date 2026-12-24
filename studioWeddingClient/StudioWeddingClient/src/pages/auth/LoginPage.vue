@@ -1,114 +1,69 @@
 <template>
-  <div class="auth-page-form">
-    <!-- Form Header -->
-    <div class="form-header">
-      <span class="sub-badge font-chinese">喜事・登入</span>
-      <h1 class="form-title font-serif">Đăng Nhập</h1>
-      <p class="form-subtitle">
-        Chào mừng quý khách quay trở lại với không gian lưu giữ hạnh phúc của Hỷ Sự Studio.
+  <div class="guestbook-login">
+    <div class="login-intro">
+      <h1 class="login-heading font-serif">Đăng nhập</h1>
+      <p class="login-lead">
+        Theo dõi lịch chụp cưới, thông tin đặt cọc và xem lại bộ ảnh của hai bạn.
       </p>
     </div>
 
-    <!-- Alert Banner for Errors -->
-    <transition name="fade">
-      <div v-if="errorMessage" class="error-banner">
-        <i class="fa-solid fa-circle-exclamation"></i>
-        <span>{{ errorMessage }}</span>
-      </div>
-    </transition>
+    <div v-if="errorMessage" class="login-error" role="alert">
+      {{ errorMessage }}
+    </div>
 
-    <!-- Login Form -->
-    <q-form @submit.prevent="handleLogin" class="auth-form">
-      <!-- Email / Username Input -->
-      <div class="form-group">
-        <label class="form-label" for="email-input">Email hoặc Tên đăng nhập <span class="req">*</span></label>
-        <q-input
-          id="email-input"
+    <form @submit.prevent="handleLogin" class="guestbook-form">
+      <div class="field-row">
+        <label class="field-label" for="guest-email">Email hoặc tên đăng nhập</label>
+        <input
+          id="guest-email"
           v-model="form.email"
-          outlined
-          dense
-          placeholder="Nhập email của bạn..."
-          class="vintage-input"
-          :rules="[val => !!val || 'Vui lòng nhập Email hoặc tên đăng nhập']"
-          lazy-rules
-        >
-          <template #prepend>
-            <q-icon name="fa-regular fa-envelope" size="16px" class="input-icon" />
-          </template>
-        </q-input>
-      </div>
-
-      <!-- Password Input -->
-      <div class="form-group">
-        <div class="label-row">
-          <label class="form-label" for="password-input">Mật khẩu <span class="req">*</span></label>
-          <router-link to="/quen-mat-khau" class="forgot-link">Quên mật khẩu?</router-link>
-        </div>
-        <q-input
-          id="password-input"
-          v-model="form.password"
-          :type="isPwdVisible ? 'text' : 'password'"
-          outlined
-          dense
-          placeholder="Nhập mật khẩu..."
-          class="vintage-input"
-          :rules="[val => !!val || 'Vui lòng nhập mật khẩu']"
-          lazy-rules
-        >
-          <template #prepend>
-            <q-icon name="fa-solid fa-lock" size="16px" class="input-icon" />
-          </template>
-          <template #append>
-            <q-icon
-              :name="isPwdVisible ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'"
-              class="cursor-pointer input-icon toggle-pwd"
-              size="16px"
-              @click="isPwdVisible = !isPwdVisible"
-            />
-          </template>
-        </q-input>
-      </div>
-
-      <!-- Remember Me -->
-      <div class="form-options">
-        <q-checkbox
-          v-model="rememberMe"
-          label="Ghi nhớ đăng nhập"
-          dense
-          class="vintage-checkbox"
-          color="brown-8"
+          type="text"
+          required
+          autocomplete="username"
+          class="underline-input"
+          placeholder="nhapemail@example.com"
         />
       </div>
 
-      <!-- Submit Button -->
-      <div class="form-actions">
-        <q-btn
-          type="submit"
-          :loading="authStore.isLoading"
-          class="btn-vintage full-width auth-submit-btn"
-          unelevated
-          no-caps
-        >
-          <template #loading>
-            <q-spinner-dots size="20px" />
-          </template>
-          <span class="btn-text">Đăng Nhập</span>
-        </q-btn>
+      <div class="field-row">
+        <div class="label-split">
+          <label class="field-label" for="guest-password">Mật khẩu</label>
+          <router-link to="/quen-mat-khau" class="inline-text-link">Quên mật khẩu?</router-link>
+        </div>
+        <div class="password-wrap">
+          <input
+            id="guest-password"
+            v-model="form.password"
+            :type="isPwdVisible ? 'text' : 'password'"
+            required
+            autocomplete="current-password"
+            class="underline-input has-action"
+            placeholder="Nhập mật khẩu"
+          />
+          <button
+            type="button"
+            class="toggle-visibility-btn"
+            @click="isPwdVisible = !isPwdVisible"
+          >
+            {{ isPwdVisible ? 'Ẩn' : 'Hiện' }}
+          </button>
+        </div>
       </div>
-    </q-form>
 
-    <!-- Form Footer Divider -->
-    <div class="form-footer-divider">
-      <span class="divider-text">hoặc</span>
-    </div>
+      <label class="remember-toggle">
+        <input v-model="rememberMe" type="checkbox" />
+        <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+      </label>
 
-    <!-- Switch to Register -->
-    <div class="switch-auth">
-      <span class="switch-prompt">Chưa có tài khoản thành viên?</span>
-      <router-link to="/dang-ky" class="switch-link">
-        Đăng ký tài khoản mới →
-      </router-link>
-    </div>
+      <button type="submit" class="btn-sign-in" :disabled="authStore.isLoading">
+        {{ authStore.isLoading ? 'Đang đăng nhập...' : 'Đăng nhập' }}
+      </button>
+    </form>
+
+    <p class="register-prompt">
+      Chưa có tài khoản?
+      <router-link to="/dang-ky" class="register-link">Tạo tài khoản mới</router-link>
+    </p>
   </div>
 </template>
 
@@ -129,7 +84,7 @@ const errorMessage = ref('')
 
 const form = reactive({
   email: '',
-  password: '',
+  password: ''
 })
 
 onMounted(() => {
@@ -139,23 +94,26 @@ onMounted(() => {
 })
 
 async function handleLogin() {
+  if (!form.email.trim() || !form.password) {
+    errorMessage.value = 'Nhập email hoặc tên đăng nhập và mật khẩu để tiếp tục.'
+    return
+  }
+
   errorMessage.value = ''
   try {
     const res = await authStore.login({
-      email: form.email,
-      password: form.password,
+      email: form.email.trim(),
+      password: form.password
     })
 
     if (res.success) {
       $q.notify({
         type: 'positive',
-        message: res.message || 'Đăng nhập thành công!',
+        message: res.message || 'Đăng nhập thành công.',
         position: 'top',
-        timeout: 2500,
-        icon: 'fa-solid fa-circle-check'
+        timeout: 2400
       })
 
-      // Redirect back if requested, otherwise home or admin dashboard
       const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
       if (redirect && redirect.startsWith('/')) {
         await router.push(redirect)
@@ -167,195 +125,206 @@ async function handleLogin() {
     }
   } catch (err: unknown) {
     const errorObj = err as { response?: { data?: { message?: string } }; message?: string }
-    const msg = errorObj.response?.data?.message || errorObj.message || 'Đăng nhập không thành công. Vui lòng thử lại!'
+    const msg = errorObj.response?.data?.message || errorObj.message || 'Thông tin đăng nhập chưa chính xác. Kiểm tra lại email và mật khẩu.'
     errorMessage.value = msg
     $q.notify({
       type: 'negative',
       message: msg,
       position: 'top',
-      timeout: 3000,
-      icon: 'fa-solid fa-circle-exclamation'
+      timeout: 3000
     })
   }
 }
 </script>
 
 <style scoped lang="scss">
-.auth-page-form {
+.guestbook-login {
   width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
+  max-width: 380px;
+}
 
-  .form-header {
-    margin-bottom: 26px;
+.login-intro {
+  margin-bottom: 34px;
 
-    .sub-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 2px;
-      color: var(--color-burgundy);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .form-title {
-      font-size: 2rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.2;
-      margin: 0 0 8px 0;
-    }
-
-    .form-subtitle {
-      font-size: 0.92rem;
-      color: var(--color-ink-soft);
-      line-height: 1.5;
-      margin: 0;
-    }
-  }
-
-  .error-banner {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #FDF2F2;
-    border: 1px solid #F8B4B4;
-    color: #9B1C1C;
-    padding: 10px 14px;
-    border-radius: var(--radius-xs);
-    font-size: 0.86rem;
-    margin-bottom: 20px;
-  }
-
-  .form-group {
-    margin-bottom: 18px;
-
-    .form-label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--color-ink);
-      margin-bottom: 6px;
-
-      .req {
-        color: var(--color-burgundy);
-      }
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-
-      .forgot-link {
-        font-size: 0.82rem;
-        color: var(--color-ink-soft);
-        text-decoration: none;
-        transition: color 0.2s ease;
-
-        &:hover {
-          color: var(--color-burgundy);
-          text-decoration: underline;
-        }
-      }
-    }
-  }
-
-  :deep(.vintage-input) {
-    .q-field__control {
-      border-radius: var(--radius-xs) !important;
-      background-color: var(--color-paper) !important;
-      border-color: var(--color-border) !important;
-      height: 44px;
-      transition: all 0.25s ease;
-
-      &:hover {
-        border-color: var(--color-border-dark) !important;
-      }
-    }
-
-    &.q-field--focused .q-field__control {
-      border-color: var(--color-burgundy) !important;
-      box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.1) !important;
-    }
-
-    .input-icon {
-      color: var(--color-muted);
-      transition: color 0.2s;
-    }
-
-    .toggle-pwd:hover {
-      color: var(--color-ink);
-    }
-  }
-
-  .form-options {
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-
-    :deep(.vintage-checkbox) {
-      .q-checkbox__label {
-        font-size: 0.86rem;
-        color: var(--color-ink-soft);
-      }
-    }
-  }
-
-  .auth-submit-btn {
-    height: 44px;
-    font-size: 0.98rem;
-    letter-spacing: 0.5px;
+  .login-heading {
+    margin: 0 0 10px;
+    font-size: clamp(2.3rem, 3.6vw, 2.95rem);
     font-weight: 500;
+    line-height: 1.05;
+    color: #1C1B18;
+    letter-spacing: -0.015em;
   }
 
-  .form-footer-divider {
-    position: relative;
-    text-align: center;
-    margin: 24px 0 20px 0;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background-color: var(--color-border-light);
-    }
-
-    .divider-text {
-      position: relative;
-      background-color: var(--color-paper-light);
-      padding: 0 12px;
-      font-size: 0.8rem;
-      color: var(--color-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-  }
-
-  .switch-auth {
-    text-align: center;
+  .login-lead {
+    margin: 0;
     font-size: 0.9rem;
+    line-height: 1.65;
+    color: #5E594F;
+    max-width: 36ch;
+  }
+}
 
-    .switch-prompt {
-      color: var(--color-ink-soft);
-      margin-right: 6px;
+.login-error {
+  margin-bottom: 24px;
+  padding: 11px 14px;
+  background-color: #FDF2F2;
+  border-left: 2.5px solid #9B1D20;
+  color: #8C1B1E;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.guestbook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .label-split {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .field-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #3D3A34;
+  }
+
+  .inline-text-link {
+    font-size: 0.8rem;
+    color: #7C766B;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #9B1D20;
     }
+  }
+}
 
-    .switch-link {
-      color: var(--color-burgundy);
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s ease;
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
 
-      &:hover {
-        color: var(--color-burgundy-dark);
-        text-decoration: underline;
-      }
+.underline-input {
+  width: 100%;
+  padding: 10px 0 11px;
+  border: none;
+  border-bottom: 1px solid #CFC6B7;
+  border-radius: 0;
+  background: transparent;
+  color: #1C1B18;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.22s ease;
+
+  &.has-action {
+    padding-right: 44px;
+  }
+
+  &::placeholder {
+    color: #A69E91;
+  }
+
+  &:hover {
+    border-bottom-color: #998F7F;
+  }
+
+  &:focus {
+    border-bottom-color: #9B1D20;
+    box-shadow: 0 1px 0 0 #9B1D20;
+  }
+}
+
+.toggle-visibility-btn {
+  position: absolute;
+  right: 0;
+  bottom: 9px;
+  border: none;
+  background: transparent;
+  color: #7C766B;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 4px 2px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #9B1D20;
+  }
+}
+
+.remember-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  color: #5E594F;
+  cursor: pointer;
+  margin-top: -6px;
+
+  input {
+    width: 15px;
+    height: 15px;
+    accent-color: #9B1D20;
+    cursor: pointer;
+  }
+}
+
+.btn-sign-in {
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 2px;
+  background-color: #9B1D20;
+  color: #FAF7F2;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.22s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #7A1417;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.register-prompt {
+  margin: 26px 0 0;
+  font-size: 0.86rem;
+  color: #5E594F;
+
+  .register-link {
+    margin-left: 6px;
+    color: #9B1D20;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(155, 29, 32, 0.35);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: #7A1417;
+      border-bottom-color: #7A1417;
     }
   }
 }
