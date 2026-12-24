@@ -32,7 +32,8 @@
           </nav>
 
           <span class="frame-counter" v-if="allPhotos.length > 0">
-            KHUNG HÌNH {{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{ String(allPhotos.length).padStart(2, '0') }}
+            KHUNG HÌNH {{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{ String(allPhotos.length).padStart(2,
+            '0') }}
           </span>
         </div>
       </section>
@@ -44,11 +45,8 @@
             <!-- Left: Main Framed Photo -->
             <div class="main-photo-wrap">
               <div class="main-photo-frame" @click="openLightbox(currentPhotoIndex)">
-                <img
-                  :src="currentMainPhotoUrl"
-                  :alt="currentMainPhotoCaption || album.title"
-                  class="main-img film-photo"
-                />
+                <img :src="currentMainPhotoUrl" :alt="currentMainPhotoCaption || album.title"
+                  class="main-img film-photo" />
                 <button type="button" class="expand-hint" aria-label="Xem toàn màn hình">
                   <i class="fa-solid fa-expand"></i>
                   <span>Phóng to</span>
@@ -63,19 +61,11 @@
             <!-- Right: Vertical Film Strip Thumbnails -->
             <div v-if="allPhotos.length > 1" class="side-thumbnails-col">
               <div class="thumbnails-stack">
-                <button
-                  v-for="(photo, idx) in visibleSideThumbnails"
-                  :key="photo.photoId || idx"
-                  type="button"
-                  class="thumb-box"
-                  :class="{ active: currentPhotoIndex === photo.originalIndex }"
-                  @click="setMainPhoto(photo.originalIndex)"
-                >
-                  <img
-                    :src="photo.thumbnailUrl || photo.imageUrl"
-                    :alt="photo.caption || `${album.title} thumbnail ${idx + 1}`"
-                    class="thumb-img film-photo"
-                  />
+                <button v-for="(photo, idx) in visibleSideThumbnails" :key="photo.photoId || idx" type="button"
+                  class="thumb-box" :class="{ active: currentPhotoIndex === photo.originalIndex }"
+                  @click="setMainPhoto(photo.originalIndex)">
+                  <img :src="photo.thumbnailUrl || photo.imageUrl"
+                    :alt="photo.caption || `${album.title} thumbnail ${idx + 1}`" class="thumb-img film-photo" />
                   <span class="thumb-num">{{ String(photo.originalIndex + 1).padStart(2, '0') }}</span>
                 </button>
               </div>
@@ -84,7 +74,8 @@
                 <button type="button" class="thumb-arrow-btn" @click="prevThumbnail" title="Ảnh trước">
                   <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <span class="nav-pos">{{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{ String(allPhotos.length).padStart(2, '0') }}</span>
+                <span class="nav-pos">{{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{
+                  String(allPhotos.length).padStart(2, '0') }}</span>
                 <button type="button" class="thumb-arrow-btn" @click="nextThumbnail" title="Ảnh tiếp theo">
                   <i class="fa-solid fa-chevron-right"></i>
                 </button>
@@ -138,20 +129,10 @@
           </div>
 
           <div class="bottom-photos-grid">
-            <button
-              v-for="(photo, index) in allPhotos"
-              :key="photo.photoId || index"
-              type="button"
-              class="gallery-photo-item"
-              :class="{ active: currentPhotoIndex === index }"
-              @click="setMainPhoto(index)"
-            >
-              <img
-                :src="photo.thumbnailUrl || photo.imageUrl"
-                :alt="photo.caption || `${album.title} ${index + 1}`"
-                class="gallery-thumb-img film-photo"
-                loading="lazy"
-              />
+            <button v-for="(photo, index) in allPhotos" :key="photo.photoId || index" type="button"
+              class="gallery-photo-item" :class="{ active: currentPhotoIndex === index }" @click="setMainPhoto(index)">
+              <img :src="photo.thumbnailUrl || photo.imageUrl" :alt="photo.caption || `${album.title} ${index + 1}`"
+                class="gallery-thumb-img film-photo" loading="lazy" />
               <span class="sheet-index">{{ String(index + 1).padStart(2, '0') }}</span>
             </button>
           </div>
@@ -163,7 +144,8 @@
     <q-dialog v-model="lightboxOpen" maximized transition-show="fade" transition-hide="fade">
       <div class="lightbox-container" @click="lightboxOpen = false">
         <div class="lightbox-topbar" @click.stop>
-          <span class="lb-counter">{{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{ String(allPhotos.length).padStart(2, '0') }}</span>
+          <span class="lb-counter">{{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{
+            String(allPhotos.length).padStart(2, '0') }}</span>
           <span class="lb-title font-serif">{{ album?.title }}</span>
           <button type="button" class="lightbox-close-btn" @click="lightboxOpen = false" aria-label="Đóng">
             <i class="fa-solid fa-xmark"></i>
@@ -176,11 +158,7 @@
           </button>
 
           <div class="lightbox-figure">
-            <img
-              :src="currentMainPhotoUrl"
-              :alt="currentMainPhotoCaption || album?.title"
-              class="lightbox-img"
-            />
+            <img :src="currentMainPhotoUrl" :alt="currentMainPhotoCaption || album?.title" class="lightbox-img" />
             <p v-if="currentMainPhotoCaption" class="lightbox-caption font-serif">
               {{ currentMainPhotoCaption }}
             </p>
@@ -200,7 +178,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAlbumDetail } from '@/composables/useAlbumDetail'
 import VintageLoading from '@/components/common/VintageLoading.vue'
-import VintageLightbox from '@/components/common/VintageLightbox.vue'
+// import VintageLightbox from '@/components/common/VintageLightbox.vue'
 
 const route = useRoute()
 const { album, isLoading, error, fetchAlbumDetail } = useAlbumDetail()
