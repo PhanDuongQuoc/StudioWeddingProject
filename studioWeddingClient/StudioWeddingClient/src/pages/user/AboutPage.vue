@@ -1,248 +1,168 @@
 <template>
   <div class="about-page">
-    <!-- 1. Unified Vintage Loading State -->
+    <!-- 1. Loading State -->
     <VintageLoading v-if="isLoading" text="Đang mở cuốn biên niên sử Hỷ Sự Studio..." />
 
     <!-- 2. Error State -->
     <div v-else-if="error || !aboutData" class="about-error-state studio-container">
-      <div class="error-box paper-card">
+      <div class="error-box">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="error-title font-serif">Không thể tải thông tin Giới thiệu</h2>
         <p class="error-desc">{{ error || 'Đã có lỗi xảy ra trong quá trình kết nối đến máy chủ.' }}</p>
         <div class="error-actions">
-          <button @click="fetchAboutData(1)" class="btn-vintage font-serif">
-            <i class="fa-solid fa-rotate-right q-mr-xs"></i>
+          <button type="button" @click="fetchAboutData(1)" class="btn-vintage">
+            <i class="fa-solid fa-rotate-right"></i>
             <span>Thử lại</span>
           </button>
-          <router-link to="/trang-chu" class="btn-vintage-outline font-serif">
-            <i class="fa-solid fa-arrow-left q-mr-xs"></i>
+          <router-link to="/trang-chu" class="btn-vintage-outline">
+            <i class="fa-solid fa-arrow-left"></i>
             <span>Về trang chủ</span>
           </router-link>
         </div>
       </div>
     </div>
 
-    <!-- 3. Main Content State -->
+    <!-- 3. Main Content -->
     <main v-else class="about-main-content">
-      <!-- Breadcrumb Bar -->
+      <!-- Top Editorial Breadcrumb Bar -->
       <section class="about-breadcrumb-bar">
         <div class="studio-container breadcrumb-inner">
           <nav class="breadcrumb-trail" aria-label="Breadcrumb">
             <router-link to="/trang-chu">Trang chủ</router-link>
             <span class="sep">/</span>
-            <span class="current-crumb">Về Hỷ Sự Studio</span>
+            <span class="current-crumb">Giới thiệu</span>
           </nav>
 
-          <button @click="copyShareLink" class="share-link-btn" title="Sao chép liên kết">
+          <button type="button" @click="copyShareLink" class="share-link-btn" title="Sao chép liên kết">
             <i class="fa-solid" :class="isCopied ? 'fa-check' : 'fa-arrow-up-right-from-square'"></i>
-            <span>{{ isCopied ? 'Đã sao chép link' : 'Chia sẻ' }}</span>
+            <span>{{ isCopied ? 'Đã sao chép liên kết' : 'Chia sẻ' }}</span>
           </button>
         </div>
       </section>
 
-      <!-- Section 1: Cinematic Full-Width Hero Banner Showcase -->
-      <section class="about-hero-section">
-        <div class="cinematic-hero-banner">
-          <!-- Background Image with Gradient Overlay & Grain -->
-          <div class="banner-bg-wrapper">
-            <img
-              :src="aboutData.heroImageUrl || defaultHeroImg"
-              alt="Hỷ Sự Wedding Studio Heritage"
-              class="banner-bg-img"
-            />
-            <div class="banner-overlay"></div>
-            <div class="banner-grain-layer"></div>
+      <!-- Section 1: Cinema Letterbox Heritage Hero -->
+      <section class="about-hero">
+        <div class="hero-media">
+          <img
+            :src="aboutData.heroImageUrl || defaultHeroImg"
+            alt="Hỷ Sự Wedding Studio Heritage"
+            class="hero-img film-photo"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="studio-container hero-foreground">
+          <div class="hero-meta-top">
+            <span class="hero-colophon">HỶ SỰ ARCHIVE · SÀI GÒN 1998 — 2026</span>
+            <span class="hero-hanzi font-chinese">喜事 · 百年好合</span>
           </div>
 
-          <!-- Top Film Perforation Strip / Sprocket Holes & Timecode -->
-          <div class="banner-film-strip-top">
-            <div class="sprocket-holes-row">
-              <span v-for="i in 28" :key="'sprocket-top-' + i" class="sprocket-hole"></span>
-            </div>
-            <div class="studio-container">
-              <div class="banner-timecode-bar">
-                <div class="timecode-left">
-                  <span class="rec-dot"></span>
-                  <span class="rec-label font-serif">REC [●] 1998 — 2026</span>
-                  <span class="film-sep">·</span>
-                  <span class="film-stock font-chinese">喜事 · 百年好合</span>
-                </div>
-                <div class="timecode-right">
-                  <span class="archive-tag font-serif">HỶ SỰ HERITAGE ARCHIVE · 35MM KODAK GOLD</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="hero-copy">
+            <p class="hero-kicker">PHÒNG ẢNH CƯỚI ĐIỆN ẢNH THẬP NIÊN 90</p>
+            <h1 class="hero-title font-serif">
+              {{ aboutData.heroTitle || 'Nơi Lưu Giữ Tình Yêu Bằng Nước Màu Ký Ức' }}
+            </h1>
+            <p class="hero-subtitle">
+              {{ aboutData.heroSubtitle || 'Hành trình gần ba thập kỷ gìn giữ nghệ thuật ảnh cưới mang đậm sắc phim hoài niệm Sài Gòn và điện ảnh lãng mạn Hong Kong.' }}
+            </p>
 
-          <!-- Central Hero Banner Content -->
-          <div class="studio-container banner-content-container">
-            <div class="banner-content-inner">
-              <!-- Seal Badge -->
-              <div class="hero-seal-badge">
-                <span class="seal-icon font-chinese">囍</span>
-                <span class="seal-text font-serif">KÝ ỨC ĐIỆN ẢNH HONG KONG 90S</span>
-              </div>
-
-              <!-- Main Title -->
-              <h1 class="hero-main-title font-serif">
-                {{ aboutData.heroTitle || 'Nơi Lưu Giữ Tình Yêu Bằng Nước Màu Ký Ức' }}
-              </h1>
-
-              <!-- Subtitle -->
-              <p class="hero-subtitle font-serif">
-                {{ aboutData.heroSubtitle || 'Hỷ Sự Studio — Hành trình 28 năm gìn giữ nghệ thuật ảnh cưới mang đậm chất hoài niệm điện ảnh Hong Kong thập niên 90.' }}
-              </p>
-
-              <!-- Action CTAs -->
-              <div class="banner-actions">
-                <button @click="scrollToSection('brand-story')" class="btn-banner-primary font-serif">
-                  <i class="fa-solid fa-book-open q-mr-xs"></i>
-                  <span>Khám phá câu chuyện</span>
-                </button>
-                <router-link to="/album" class="btn-banner-outline font-serif">
-                  <i class="fa-solid fa-images q-mr-xs"></i>
-                  <span>Xem album ảnh cưới</span>
-                </router-link>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Film Metadata Bar & Sprockets -->
-          <div class="banner-film-strip-bottom">
-            <div class="studio-container">
-              <div class="banner-meta-row font-serif">
-                <div class="meta-item">
-                  <i class="fa-solid fa-film q-mr-xs"></i>
-                  <span>ISO 400 · 35MM ANALOGUE FILM</span>
-                </div>
-                <div class="meta-item-center font-chinese">
-                  良緣夙締 · 佳偶天成
-                </div>
-                <div class="meta-item">
-                  <i class="fa-solid fa-location-dot q-mr-xs"></i>
-                  <span>SÀI GÒN 1998 — 2026</span>
-                </div>
-              </div>
-            </div>
-            <div class="sprocket-holes-row">
-              <span v-for="i in 28" :key="'sprocket-bot-' + i" class="sprocket-hole"></span>
+            <div class="hero-actions">
+              <button type="button" @click="scrollToSection('brand-story')" class="btn-hero-primary">
+                <span>Đọc câu chuyện thương hiệu</span>
+                <i class="fa-solid fa-arrow-down-long"></i>
+              </button>
+              <router-link to="/album" class="btn-hero-ghost">
+                <span>Xem kho lưu trữ Album</span>
+              </router-link>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Milestone Statistics Strip -->
-      <section class="milestone-stats-section" v-reveal>
+      <!-- Section 2: Hairline Typographic Milestones -->
+      <section class="milestones-band">
         <div class="studio-container">
-          <div class="stats-grid stagger-grid">
-            <!-- Stat 1: Years -->
-            <div class="stat-card paper-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-              </div>
-              <div class="stat-value font-serif">{{ aboutData.yearsExperience }}+</div>
-              <div class="stat-label font-serif">Năm Di Sản Nghệ Thuật</div>
-              <p class="stat-desc">Tiên phong bảo tồn phong cách ảnh cưới film Hong Kong 90s</p>
+          <div class="milestones-grid">
+            <div class="milestone-cell">
+              <span class="milestone-index">01</span>
+              <div class="milestone-num font-serif">{{ aboutData.yearsExperience }}+</div>
+              <div class="milestone-label">Năm Di Sản Nghệ Thuật</div>
+              <p class="milestone-desc">Bền bỉ bảo tồn sắc màu phim cưới Sài Gòn – Hong Kong thập niên 90.</p>
             </div>
 
-            <!-- Stat 2: Happy Couples -->
-            <div class="stat-card paper-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-heart"></i>
-              </div>
-              <div class="stat-value font-serif">{{ formatNumber(aboutData.happyCouples) }}+</div>
-              <div class="stat-label font-serif">Cặp Đôi Đồng Hành</div>
-              <p class="stat-desc">Được các thế hệ dâu rể Sài Gòn & cả nước gửi gắm ngày trọng đại</p>
+            <div class="milestone-cell">
+              <span class="milestone-index">02</span>
+              <div class="milestone-num font-serif">{{ formatNumber(aboutData.happyCouples) }}+</div>
+              <div class="milestone-label">Cặp Đôi Đồng Hành</div>
+              <p class="milestone-desc">Được nhiều thế hệ dâu rể tin chọn gửi gắm ngày trọng đại.</p>
             </div>
 
-            <!-- Stat 3: Satisfaction -->
-            <div class="stat-card paper-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-award"></i>
-              </div>
-              <div class="stat-value font-serif">{{ aboutData.satisfactionRate || '99.8%' }}</div>
-              <div class="stat-label font-serif">Mức Độ Hài Lòng</div>
-              <p class="stat-desc">Đánh giá 5 sao về sự chỉn chu, màu ảnh hoài niệm và dịch vụ tận tâm</p>
+            <div class="milestone-cell">
+              <span class="milestone-index">03</span>
+              <div class="milestone-num font-serif">{{ aboutData.satisfactionRate || '99.8%' }}</div>
+              <div class="milestone-label">Mức Độ Hài Lòng</div>
+              <p class="milestone-desc">Đánh giá cao về chất ảnh hoài niệm, sự tinh tế và thái độ tận tâm.</p>
             </div>
 
-            <!-- Stat 4: Authentic Tone -->
-            <div class="stat-card paper-card">
-              <div class="stat-icon-wrap">
-                <i class="fa-solid fa-camera-retro"></i>
-              </div>
-              <div class="stat-value font-serif">100%</div>
-              <div class="stat-label font-serif">Chất Phim Độc Bản</div>
-              <p class="stat-desc">Xử lý quang học & màu ảnh thủ công giữ nguyên xúc cảm tự nhiên</p>
+            <div class="milestone-cell">
+              <span class="milestone-index">04</span>
+              <div class="milestone-num font-serif">100%</div>
+              <div class="milestone-label">Màu Phim Thủ Công</div>
+              <p class="milestone-desc">Cân chỉnh quang học và in ấn mỹ thuật giữ nguyên xúc cảm tự nhiên.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: Brand Story (Editorial 2-Column Split) -->
-      <section id="brand-story" class="brand-story-section" v-reveal>
+      <!-- Section 3: Asymmetric Editorial Brand Story -->
+      <section id="brand-story" class="brand-story-section">
         <div class="studio-container">
-          <div class="story-grid">
-            <!-- Left: Darkroom & Vintage Photo Showcase -->
-            <div class="story-visual-column">
-              <div class="polaroid-stack-wrapper">
-                <div class="vintage-polaroid-plate paper-card">
-                  <div class="polaroid-tape"></div>
-                  <div class="polaroid-img-box">
-                    <img
-                      :src="aboutData.storyImageUrl || defaultStoryImg"
-                      alt="Câu chuyện thương hiệu Hỷ Sự"
-                      class="story-img"
-                    />
-                    <div class="red-wax-stamp font-chinese">
-                      <span>囍</span>
-                      <small>喜事</small>
-                    </div>
-                  </div>
-                  <div class="polaroid-meta-caption">
-                    <span class="story-label font-serif">DARKROOM ARCHIVE · SÀI GÒN 1998</span>
-                    <span class="story-sub font-serif">"Từng khuôn hình tráng bạc - Một đời chung đôi"</span>
-                  </div>
+          <div class="story-layout">
+            <!-- Left: Gallery-Matted Portrait -->
+            <div class="story-visual">
+              <figure class="matted-portrait">
+                <div class="portrait-frame">
+                  <img
+                    :src="aboutData.storyImageUrl || defaultStoryImg"
+                    alt="Câu chuyện thương hiệu Hỷ Sự"
+                    class="portrait-img film-photo"
+                    loading="lazy"
+                  />
+                  <span class="chop-seal font-chinese" aria-hidden="true">囍</span>
                 </div>
-
-                <!-- Floating Decorative Note -->
-                <div class="floating-vintage-tag font-serif">
-                  <i class="fa-solid fa-fingerprint q-mr-xs"></i>
-                  <span>Màu Phim Hoài Niệm Bất Hủ</span>
-                </div>
-              </div>
+                <figcaption class="portrait-caption">
+                  <span class="cap-meta">SÀI GÒN · 1998</span>
+                  <span class="cap-quote font-serif">“Từng khuôn hình tráng bạc — một đời chung đôi.”</span>
+                </figcaption>
+              </figure>
             </div>
 
-            <!-- Right: Editorial Story Content -->
-            <div class="story-text-column">
-              <div class="section-tag-row">
-                <span class="chinese-ornament font-chinese">喜事・品牌故事</span>
-                <span class="tag-title font-serif">CÂU CHUYỆN THƯƠNG HIỆU</span>
+            <!-- Right: Narrative Prose -->
+            <div class="story-editorial">
+              <div class="editorial-kicker">
+                <span class="kicker-text">CÂU CHUYỆN THƯƠNG HIỆU</span>
+                <span class="kicker-rule"></span>
+                <span class="kicker-hanzi font-chinese">喜事源流</span>
               </div>
 
-              <h2 class="story-title font-serif">
-                {{ aboutData.storyTitle || 'Từ Tiệm Chụp Ảnh Nhỏ Góc Phố Đến Di Sản Nghệ Thuật Cưới 90s' }}
+              <h2 class="story-heading font-serif">
+                {{ aboutData.storyTitle || 'Từ Tiệm Ảnh Nhỏ Góc Phố Đến Di Sản Nghệ Thuật Cưới 90s' }}
               </h2>
 
-              <div class="story-paragraphs">
-                <!-- Drop Cap Editorial Story Content -->
-                <div class="story-content-text" v-html="formattedStoryContent"></div>
-              </div>
+              <div class="story-body" v-html="formattedStoryContent"></div>
 
-              <!-- Brand Values Bulleted Highlight -->
-              <div class="story-highlights-grid">
-                <div class="highlight-item">
-                  <div class="item-dot"></div>
-                  <div class="item-info">
-                    <h4 class="font-serif">Tôn Trọng Sự Tự Nhiên</h4>
-                    <p>Không tạo dáng công nghiệp rập khuôn, nắm bắt khoảnh khắc cảm xúc thăng hoa chân thật nhất.</p>
-                  </div>
+              <div class="story-pillars">
+                <div class="pillar-item">
+                  <h3 class="pillar-title font-serif">Tôn Trọng Cảm Xúc Tự Nhiên</h3>
+                  <p class="pillar-text">
+                    Không tạo dáng công nghiệp rập khuôn — chúng tôi chờ đợi ánh nhìn e ấp và nhịp thở thật nhất của hai người.
+                  </p>
                 </div>
-                <div class="highlight-item">
-                  <div class="item-dot"></div>
-                  <div class="item-info">
-                    <h4 class="font-serif">Chế Bản In Ấn Mỹ Thuật</h4>
-                    <p>100% Album photobook được in trên giấy mỹ thuật nhập khẩu lưu giữ màu sắc qua nhiều thế hệ.</p>
-                  </div>
+                <div class="pillar-item">
+                  <h3 class="pillar-title font-serif">Chế Bản In Ấn Mỹ Thuật</h3>
+                  <p class="pillar-text">
+                    Mỗi cuốn photobook được in trên giấy mỹ thuật nhập khẩu, bền màu qua nhiều thế hệ như một kỷ vật gia đình.
+                  </p>
                 </div>
               </div>
             </div>
@@ -250,170 +170,153 @@
         </div>
       </section>
 
-      <!-- Section 4: 4 Core Principles / Nghệ Thuật & Triết Lý Hỷ Sự -->
-      <section class="core-philosophy-section" v-reveal>
+      <!-- Section 4: Four Core Principles (Editorial Ledger) -->
+      <section class="philosophy-section">
         <div class="studio-container">
-          <div class="section-header-center">
-            <div class="center-seal font-chinese">囍</div>
-            <h2 class="center-title font-serif">Bốn Giá Trị Cốt Lõi Tạo Nên Di Sản Hỷ Sự</h2>
-            <p class="center-subtitle font-serif">
-              Từng thước ảnh cưới trao tay khách hàng là kết tinh của đam mê, sự tỉ mỉ và lòng tôn kính dành cho tình yêu đôi lứa.
+          <div class="section-head">
+            <span class="section-kicker">TRIẾT LÝ NGHỆ THUẬT · 四大堅持</span>
+            <h2 class="section-title font-serif">Bốn Giá Trị Tạo Nên Di Sản Hỷ Sự</h2>
+            <p class="section-lead">
+              Từng thước ảnh cưới trao tay là kết tinh của đam mê phòng tối, sự tỉ mỉ thủ công và lòng trân trọng dành cho tình yêu đôi lứa.
             </p>
           </div>
 
-          <div class="philosophy-grid stagger-grid">
-            <!-- Item 1 -->
-            <div class="philosophy-card paper-card">
-              <div class="card-num font-serif">01</div>
-              <div class="card-icon"><i class="fa-solid fa-face-smile"></i></div>
-              <h3 class="card-title font-serif">Chân Thực Trong Từng Cảm Xúc</h3>
-              <p class="card-desc">
-                Chúng tôi không tìm kiếm sự hoàn hảo không tì vết, mà trân trọng từng ánh nhìn e ấp, cái nắm tay siết nhẹ hay nụ cười rạng rỡ của cô dâu chú rể.
-              </p>
-              <div class="card-seal-bg font-chinese">真</div>
-            </div>
-
-            <!-- Item 2 -->
-            <div class="philosophy-card paper-card">
-              <div class="card-num font-serif">02</div>
-              <div class="card-icon"><i class="fa-solid fa-film"></i></div>
-              <h3 class="card-title font-serif">Màu Sắc Điện Ảnh Hong Kong</h3>
-              <p class="card-desc">
-                Gam màu ấm áp hoài niệm, độ tương phản mượt mà và hạt grain analog đặc trưng lấy cảm hứng từ các tác phẩm điện ảnh kinh điển thập niên 90.
-              </p>
-              <div class="card-seal-bg font-chinese">影</div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="philosophy-card paper-card">
-              <div class="card-num font-serif">03</div>
-              <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-              <h3 class="card-title font-serif">Y Phục & Tạo Hình Độc Bản</h3>
-              <p class="card-desc">
-                Bộ sưu tập áo khỏa thêu tay rồng phượng, sườn xám thượng hải, comple cổ điển và váy ren vintage được phục dựng theo đúng tỷ lệ mỹ thuật xưa.
-              </p>
-              <div class="card-seal-bg font-chinese">藝</div>
-            </div>
-
-            <!-- Item 4 -->
-            <div class="philosophy-card paper-card">
-              <div class="card-num font-serif">04</div>
-              <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
-              <h3 class="card-title font-serif">Kỷ Vật Truyền Đời Lưu Giữ</h3>
-              <p class="card-desc">
-                Từ bìa bọc nhung lụa đỏ đến giấy in mỹ thuật tráng phủ chống ẩm, mỗi cuốn album tại Hỷ Sự là một bảo vật gia đình sống mãi với thời gian.
-              </p>
-              <div class="card-seal-bg font-chinese">傳</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 5: Founder / Master Artist Statement -->
-      <section class="founder-statement-section" v-if="aboutData.founderQuote">
-        <div class="studio-container">
-          <div class="founder-banner paper-card">
-            <div class="banner-inner">
-              <div class="quote-sign font-serif">“</div>
-              <blockquote class="founder-quote-text font-serif">
-                {{ aboutData.founderQuote }}
-              </blockquote>
-              <div class="founder-signature-box">
-                <div class="founder-identity">
-                  <div class="founder-name font-serif">{{ aboutData.founderName || 'Nhiếp ảnh gia Trần Hỷ' }}</div>
-                  <div class="founder-role">Người Sáng Lập & Giám Đốc Nghệ Thuật Hỷ Sự Studio</div>
-                </div>
-                <!-- Traditional Vermilion Seal Stamp -->
-                <div class="vermilion-seal font-chinese">
-                  <span>喜事之印</span>
-                </div>
+          <div class="philosophy-ledger">
+            <article class="ledger-card">
+              <div class="ledger-top">
+                <span class="ledger-num font-serif">01</span>
+                <span class="ledger-hanzi font-chinese">真</span>
               </div>
+              <h3 class="ledger-title font-serif">Chân Thực Trong Từng Cảm Xúc</h3>
+              <p class="ledger-desc">
+                Chúng tôi không đi tìm sự hoàn hảo lạnh lẽo, mà trân trọng ánh nhìn dịu dàng, cái nắm tay siết nhẹ và nụ cười rạng rỡ tự nhiên của dâu rể.
+              </p>
+            </article>
+
+            <article class="ledger-card">
+              <div class="ledger-top">
+                <span class="ledger-num font-serif">02</span>
+                <span class="ledger-hanzi font-chinese">影</span>
+              </div>
+              <h3 class="ledger-title font-serif">Nước Màu Điện Ảnh Hong Kong</h3>
+              <p class="ledger-desc">
+                Gam màu ấm áp hoài niệm, chiều sâu ánh sáng mượt mà cùng lớp hạt phim 35mm lấy cảm hứng từ điện ảnh kinh điển thập niên 90.
+              </p>
+            </article>
+
+            <article class="ledger-card">
+              <div class="ledger-top">
+                <span class="ledger-num font-serif">03</span>
+                <span class="ledger-hanzi font-chinese">藝</span>
+              </div>
+              <h3 class="ledger-title font-serif">Y Phục & Tạo Hình Độc Bản</h3>
+              <p class="ledger-desc">
+                Bộ sưu tập áo dài truyền thống, khỏa thêu tay, sườn xám cổ điển, comple và váy ren vintage được tuyển chọn đúng tỷ lệ mỹ thuật xưa.
+              </p>
+            </article>
+
+            <article class="ledger-card">
+              <div class="ledger-top">
+                <span class="ledger-num font-serif">04</span>
+                <span class="ledger-hanzi font-chinese">傳</span>
+              </div>
+              <h3 class="ledger-title font-serif">Kỷ Vật Truyền Đời Lưu Giữ</h3>
+              <p class="ledger-desc">
+                Từ bìa bọc vải lanh, nhung đỏ đến giấy mỹ thuật chống ẩm, mỗi cuốn album tại Hỷ Sự là một bảo vật gia đình sống mãi cùng năm tháng.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Founder Darkroom Statement -->
+      <section v-if="aboutData.founderQuote" class="founder-interlude">
+        <div class="studio-container founder-inner">
+          <div class="quote-mark font-serif" aria-hidden="true">“</div>
+          <blockquote class="founder-quote font-serif">
+            {{ aboutData.founderQuote }}
+          </blockquote>
+          <div class="founder-signoff">
+            <div class="founder-meta">
+              <div class="founder-name font-serif">{{ aboutData.founderName || 'Nhiếp ảnh gia Trần Hỷ' }}</div>
+              <div class="founder-role">Người Sáng Lập & Giám Đốc Nghệ Thuật · Hỷ Sự Studio</div>
+            </div>
+            <div class="vermilion-chop font-chinese" aria-hidden="true">
+              <span>喜事</span>
+              <span>之印</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 6: Historical Chronological Timeline (Biên Niên Sử Hành Trình) -->
-      <section class="historical-timeline-section" v-if="aboutData.timelines && aboutData.timelines.length > 0">
+      <!-- Section 6: Chronological Archive Timeline -->
+      <section v-if="aboutData.timelines && aboutData.timelines.length > 0" class="timeline-section">
         <div class="studio-container">
-          <div class="section-header-center">
-            <div class="center-seal font-chinese">歷</div>
-            <h2 class="center-title font-serif">Hành Trình 28 Năm Gìn Giữ & Sáng Tạo</h2>
-            <p class="center-subtitle font-serif">
-              Từng cột mốc là minh chứng cho sự kiên định với nghệ thuật nhiếp ảnh truyền thống và tình cảm yêu mến của quý khách hàng.
+          <div class="section-head">
+            <span class="section-kicker">BIÊN NIÊN SỬ · 歲月留痕</span>
+            <h2 class="section-title font-serif">Hành Trình Gìn Giữ & Sáng Tạo</h2>
+            <p class="section-lead">
+              Mỗi cột mốc là một chương ký ức cùng sự kiên định với nghệ thuật nhiếp ảnh cưới truyền thống.
             </p>
           </div>
 
-          <div class="timeline-container">
-            <div class="timeline-axis-line"></div>
-
-            <div
+          <ol class="archive-timeline">
+            <li
               v-for="(item, index) in aboutData.timelines"
               :key="item.timelineId || index"
-              class="timeline-item-row"
-              :class="{ 'row-reverse': index % 2 !== 0 }"
+              class="timeline-row"
             >
-              <!-- Timeline Marker Node -->
-              <div class="timeline-node">
-                <div class="node-dot">
-                  <span class="font-chinese">囍</span>
-                </div>
+              <div class="timeline-year-col">
+                <span class="timeline-year font-serif">{{ item.year }}</span>
+                <span class="timeline-dot" aria-hidden="true"></span>
               </div>
-
-              <!-- Content Card -->
-              <div class="timeline-content-card paper-card">
-                <div class="card-year-badge font-serif">
-                  <i class="fa-solid fa-calendar-check q-mr-xs"></i>
-                  <span>NĂM {{ item.year }}</span>
-                </div>
-                <h3 class="timeline-card-title font-serif">{{ item.title }}</h3>
-                <p class="timeline-card-desc">{{ item.description }}</p>
-                <div class="card-bracket-corner"></div>
+              <div class="timeline-body-col">
+                <h3 class="timeline-title font-serif">{{ item.title }}</h3>
+                <p class="timeline-desc">{{ item.description }}</p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <!-- Section 7: Studio Experience & Heritage Darkroom Showcase -->
-      <section class="studio-space-section">
+      <!-- Section 7: Atelier Visit & Consultation CTA -->
+      <section class="atelier-visit-section">
         <div class="studio-container">
-          <div class="space-showcase-box paper-card">
-            <div class="space-text-part">
-              <span class="space-badge font-serif">KHÔNG GIAN TRẢI NGHIỆM</span>
-              <h2 class="space-title font-serif">Ghé Thăm Studio Cổ Điển Góc Phố Sài Gòn</h2>
-              <p class="space-desc">
-                Không gian Hỷ Sự Studio được bài trí đậm chất hoài niệm với góc phòng tối tráng phim, tủ trưng bày máy ảnh cổ Hasselblad, Leica, Mamiya cùng phòng thử y phục cưới truyền thống riêng tư, sang trọng.
+          <div class="atelier-split">
+            <div class="atelier-info">
+              <span class="section-kicker">PHÒNG ẢNH SÀI GÒN</span>
+              <h2 class="atelier-title font-serif">Ghé Thăm Không Gian Cưới Cổ Điển</h2>
+              <p class="atelier-desc">
+                Mời hai bạn ghé qua tiệm ảnh nhỏ góc phố Nguyễn Văn Cừ để thưởng trà ấm, xem trực tiếp các ấn bản album giấy mỹ thuật và thử những mẫu áo dài, váy cưới vintage tinh tuyển.
               </p>
-              <div class="space-features-list">
-                <div class="feature-line">
-                  <i class="fa-solid fa-location-dot"></i>
-                  <span><strong>Địa chỉ:</strong> 123 Nguyễn Văn Cừ, Phường 2, Quận 5, TP. Hồ Chí Minh</span>
+
+              <dl class="atelier-details">
+                <div class="detail-row">
+                  <dt>Địa chỉ</dt>
+                  <dd>123 Nguyễn Văn Cừ, Phường 2, Quận 5, TP. Hồ Chí Minh</dd>
                 </div>
-                <div class="feature-line">
-                  <i class="fa-solid fa-phone"></i>
-                  <span><strong>Hotline tư vấn:</strong> +84 912 345 678 (Hỗ trợ 24/7)</span>
+                <div class="detail-row">
+                  <dt>Hotline</dt>
+                  <dd>+84 912 345 678 (Tư vấn trực tiếp 08:30 — 21:00)</dd>
                 </div>
-                <div class="feature-line">
-                  <i class="fa-solid fa-door-open"></i>
-                  <span><strong>Giờ đón khách:</strong> 08:30 — 21:00 (Tất cả các ngày trong tuần)</span>
+                <div class="detail-row">
+                  <dt>Giờ mở cửa</dt>
+                  <dd>08:30 — 21:00 · Tất cả các ngày trong tuần</dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
-            <div class="space-cta-part">
-              <div class="invitation-seal font-chinese">囍</div>
-              <h3 class="invitation-heading font-serif">Cùng Kể Câu Chuyện Tình Của Bạn</h3>
-              <p class="invitation-text">
-                Hãy để tách trà ấm và những thước phim cưới tại Hỷ Sự đưa bạn về một miền ký ức ngọt ngào nhất.
+            <div class="atelier-card">
+              <div class="atelier-seal font-chinese" aria-hidden="true">囍</div>
+              <h3 class="card-heading font-serif">Cùng Kể Câu Chuyện Tình Của Bạn</h3>
+              <p class="card-copy">
+                Đặt lịch hẹn riêng để đội ngũ nghệ sĩ hình ảnh tư vấn concept, trang phục và lịch trình chụp trọn vẹn nhất.
               </p>
-              <div class="invitation-actions">
-                <router-link to="/trang-chu#lien-he" class="btn-vintage font-serif">
-                  <i class="fa-solid fa-calendar-plus q-mr-xs"></i>
+              <div class="card-actions">
+                <router-link to="/lien-he" class="btn-vintage">
                   <span>Đặt lịch tư vấn & thử váy</span>
                 </router-link>
-                <router-link to="/trang-chu#goi-cuoi" class="btn-vintage-outline font-serif">
-                  <i class="fa-solid fa-box-archive q-mr-xs"></i>
+                <router-link to="/goi-cuoi" class="btn-vintage-outline">
                   <span>Xem các gói cưới</span>
                 </router-link>
               </div>
@@ -436,18 +339,15 @@ const { aboutData, isLoading, error, fetchAboutData } = useAbout()
 
 const isCopied = ref(false)
 
-// High Quality Curated Fallback Images for Retro 90s Wedding Aesthetics
 const defaultHeroImg = 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=80'
 const defaultStoryImg = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
 
-// Format formatted story content with drop-cap and linebreaks if plain text
 const formattedStoryContent = computed(() => {
   if (!aboutData.value?.storyContent) {
     return `<p class="story-p"><span class="drop-cap font-serif">H</span>ỷ Sự Studio ra đời từ niềm say mê sâu sắc với vẻ đẹp kinh điển của nghệ thuật nhiếp ảnh cưới phong cách Hong Kong và Sài Gòn thập niên 90. Trải qua gần ba thập kỷ bền bỉ gìn giữ từng giá trị truyền thống, chúng tôi tin rằng tình yêu đích thực luôn mang một vẻ đẹp dung dị, tự nhiên và trường tồn cùng thời gian.</p><p class="story-p">Chúng tôi không chỉ chụp ảnh, mà cùng bạn chắt chiu từng khoảnh khắc son rỗi, viết nên khúc tình ca bằng những gam màu phim hoài niệm độc bản.</p>`
   }
 
   const raw = aboutData.value.storyContent
-  // Split paragraphs if not HTML
   if (!raw.includes('<p>')) {
     const paragraphs = raw.split('\n\n').filter(p => p.trim().length > 0)
     return paragraphs.map((p, idx) => {
@@ -506,1167 +406,792 @@ onMounted(async () => {
   min-height: 100vh;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  padding-bottom: 80px;
 }
 
-// Breadcrumb Bar
-.about-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border);
-  padding: 14px 0;
-  margin-bottom: 0;
-
-  .breadcrumb-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .breadcrumb-trail {
-    // Inherits standardized typography & color from global app.scss
-  }
-
-  .share-link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    padding: 6px 14px;
-    font-size: 0.85rem;
-    color: var(--color-ink);
-    cursor: pointer;
-    transition: all 0.2s;
-
-    &:hover {
-      background-color: var(--color-paper);
-      color: var(--color-burgundy);
-      border-color: var(--color-burgundy);
-    }
-  }
-}
-
-// Section 1: Cinematic Full-Width Hero Banner
-.about-hero-section {
-  width: 100%;
-  margin-bottom: 70px;
-
-  .cinematic-hero-banner {
-    position: relative;
-    width: 100%;
-    border-radius: 0;
-    overflow: hidden;
-    min-height: 560px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 18px 0;
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: 0 16px 40px rgba(36, 36, 33, 0.16);
-    background-color: var(--color-film-dark);
-
-    @media (max-width: 768px) {
-      min-height: 500px;
-      padding: 14px 0;
-    }
-  }
-
-  .banner-bg-wrapper {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-
-    .banner-bg-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transform: scale(1.02);
-      transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .banner-overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(142, 41, 41, 0.22) 0%, transparent 65%),
-        linear-gradient(180deg, rgba(20, 26, 26, 0.65) 0%, rgba(20, 26, 26, 0.5) 40%, rgba(20, 26, 26, 0.92) 100%);
-    }
-
-    .banner-grain-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0.2;
-      background-image: radial-gradient(#FAF7F0 0.75px, transparent 0.75px);
-      background-size: 8px 8px;
-      pointer-events: none;
-    }
-  }
-
-  .cinematic-hero-banner:hover .banner-bg-img {
-    transform: scale(1.06);
-  }
-
-  // Sprocket Holes Film Effect
-  .sprocket-holes-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    padding: 0 16px;
-
-    .sprocket-hole {
-      width: 14px;
-      height: 8px;
-      background: rgba(250, 247, 240, 0.25);
-      border-radius: 2px;
-      border: 1px solid rgba(250, 247, 240, 0.12);
-
-      @media (max-width: 768px) {
-        width: 8px;
-        height: 5px;
-      }
-    }
-  }
-
-  .banner-film-strip-top {
-    position: relative;
-    z-index: 2;
-
-    .banner-timecode-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(250, 247, 240, 0.2);
-      font-size: 0.82rem;
-      color: rgba(250, 247, 240, 0.8);
-
-      @media (max-width: 600px) {
-        flex-direction: column;
-        gap: 6px;
-        align-items: flex-start;
-      }
-
-      .timecode-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        .rec-dot {
-          width: 9px;
-          height: 9px;
-          border-radius: 50%;
-          background-color: #d32f2f;
-          box-shadow: 0 0 8px rgba(211, 47, 47, 0.8);
-          animation: recBlink 1.4s infinite;
-        }
-
-        .rec-label {
-          font-weight: 600;
-          letter-spacing: 0.5px;
-        }
-
-        .film-sep {
-          color: rgba(250, 247, 240, 0.4);
-        }
-
-        .film-stock {
-          color: #E2B878;
-          font-weight: 600;
-        }
-      }
-
-      .archive-tag {
-        font-size: 0.78rem;
-        letter-spacing: 1px;
-        color: rgba(250, 247, 240, 0.7);
-      }
-    }
-  }
-
-  // Central Banner Content
-  .banner-content-inner {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 860px;
-    margin: 40px auto;
-    padding: 0 16px;
-
-    .hero-seal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: rgba(142, 41, 41, 0.85);
-      border: 1px solid rgba(226, 184, 120, 0.6);
-      padding: 6px 20px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-
-      .seal-icon {
-        color: #FAF7F0;
-        font-size: 1.15rem;
-        font-weight: bold;
-      }
-
-      .seal-text {
-        color: #FAF7F0;
-        font-size: 0.82rem;
-        font-weight: 600;
-        letter-spacing: 1.5px;
-      }
-    }
-
-    .hero-main-title {
-      font-size: clamp(1.85rem, 4.2vw, 3rem);
-      line-height: 1.28;
-      color: #FAF7F0;
-      margin-bottom: 18px;
-      font-weight: 700;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
-      letter-spacing: -0.2px;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 1.8vw, 1.18rem);
-      line-height: 1.7;
-      color: #E2D9C8;
-      font-style: italic;
-      margin-bottom: 28px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .banner-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-
-      .btn-banner-primary {
-        background-color: var(--color-burgundy);
-        color: #FAF7F0;
-        border: 1px solid rgba(250, 247, 240, 0.4);
-        padding: 11px 26px;
-        border-radius: var(--radius-xs);
-        font-size: 0.95rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 14px rgba(142, 41, 41, 0.5);
-
-        &:hover {
-          background-color: #A33333;
-          border-color: #FAF7F0;
-          transform: translateY(-2px);
-          box-shadow: 0 6px 18px rgba(142, 41, 41, 0.7);
-        }
-      }
-
-      .btn-banner-outline {
-        background-color: rgba(250, 247, 240, 0.1);
-        color: #FAF7F0;
-        border: 1px solid rgba(250, 247, 240, 0.5);
-        padding: 11px 26px;
-        border-radius: var(--radius-xs);
-        font-size: 0.95rem;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(4px);
-
-        &:hover {
-          background-color: rgba(250, 247, 240, 0.22);
-          border-color: #FAF7F0;
-          transform: translateY(-2px);
-        }
-      }
-    }
-  }
-
-  // Bottom Film Metadata Strip
-  .banner-film-strip-bottom {
-    position: relative;
-    z-index: 2;
-
-    .banner-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: rgba(250, 247, 240, 0.75);
-      padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(250, 247, 240, 0.2);
-      margin-bottom: 14px;
-
-      @media (max-width: 600px) {
-        flex-direction: column;
-        gap: 6px;
-        text-align: center;
-      }
-
-      .meta-item-center {
-        color: #E2B878;
-        font-weight: 600;
-        letter-spacing: 2px;
-        font-size: 0.95rem;
-      }
-    }
-  }
-}
-
-@keyframes recBlink {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(0.85); }
-}
-
-// Section 2: Milestone Statistics Strip
-.milestone-stats-section {
-  margin-bottom: 70px;
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-
-    @media (max-width: 1024px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .stat-card {
-    padding: 28px 20px;
-    text-align: center;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    transition: all 0.3s ease;
-
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(36, 36, 33, 0.08);
-      border-color: var(--color-burgundy);
-    }
-
-    .stat-icon-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background-color: rgba(142, 41, 41, 0.08);
-      color: var(--color-burgundy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-      font-size: 1.2rem;
-    }
-
-    .stat-value {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--color-burgundy);
-      line-height: 1.1;
-      margin-bottom: 8px;
-    }
-
-    .stat-label {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      margin-bottom: 8px;
-    }
-
-    .stat-desc {
-      font-size: 0.85rem;
-      color: var(--color-muted);
-      line-height: 1.5;
-      margin: 0;
-    }
-  }
-}
-
-// Section 3: Brand Story (Editorial 2-Column Split)
-.brand-story-section {
-  margin-bottom: 80px;
-
-  .story-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 50px;
-    align-items: center;
-
-    @media (max-width: 960px) {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-  }
-
-  .story-visual-column {
-    position: relative;
-
-    .polaroid-stack-wrapper {
-      position: relative;
-      padding-top: 15px;
-    }
-
-    .vintage-polaroid-plate {
-      padding: 16px 16px 24px;
-      background-color: #FCFAF5;
-      border: 1px solid var(--color-border);
-      box-shadow: 0 12px 32px rgba(36, 36, 33, 0.1);
-      position: relative;
-      transform: rotate(-1.5deg);
-      transition: transform 0.4s ease;
-
-      &:hover {
-        transform: rotate(0deg) scale(1.01);
-      }
-
-      .polaroid-tape {
-        position: absolute;
-        top: -12px;
-        left: 40%;
-        width: 80px;
-        height: 24px;
-        background-color: rgba(229, 223, 211, 0.6);
-        backdrop-filter: blur(2px);
-        transform: rotate(3deg);
-        border: 1px dashed rgba(142, 41, 41, 0.2);
-        z-index: 2;
-      }
-
-      .polaroid-img-box {
-        position: relative;
-        overflow: hidden;
-        border-radius: 2px;
-        aspect-ratio: 4/5;
-
-        .story-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-
-        .red-wax-stamp {
-          position: absolute;
-          bottom: 14px;
-          right: 14px;
-          width: 52px;
-          height: 52px;
-          border: 2px solid #8E2929;
-          border-radius: 50%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          background-color: rgba(250, 247, 240, 0.9);
-          color: #8E2929;
-          box-shadow: 0 4px 12px rgba(142, 41, 41, 0.2);
-          transform: rotate(-12deg);
-
-          span {
-            font-size: 1.3rem;
-            font-weight: bold;
-            line-height: 1;
-          }
-
-          small {
-            font-size: 0.6rem;
-            font-weight: bold;
-          }
-        }
-      }
-
-      .polaroid-meta-caption {
-        margin-top: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        text-align: center;
-
-        .story-label {
-          font-size: 0.78rem;
-          color: var(--color-muted);
-          letter-spacing: 1px;
-        }
-
-        .story-sub {
-          font-size: 0.95rem;
-          color: var(--color-burgundy);
-          font-style: italic;
-        }
-      }
-    }
-
-    .floating-vintage-tag {
-      position: absolute;
-      bottom: -15px;
-      right: 10px;
-      background-color: var(--color-film-dark);
-      color: var(--color-gold);
-      padding: 8px 16px;
-      font-size: 0.82rem;
-      border-radius: var(--radius-xs);
-      border: 1px solid var(--color-gold);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-    }
-  }
-
-  .story-text-column {
-    .section-tag-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-
-      .chinese-ornament {
-        color: var(--color-burgundy);
-        font-size: 0.95rem;
-        font-weight: 600;
-      }
-
-      .tag-title {
-        font-size: 0.82rem;
-        font-weight: 600;
-        color: var(--color-muted);
-        letter-spacing: 1.5px;
-      }
-    }
-
-    .story-title {
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      line-height: 1.35;
-      color: var(--color-ink);
-      margin-bottom: 24px;
-    }
-
-    .story-paragraphs {
-      margin-bottom: 28px;
-
-      :deep(.story-p) {
-        font-size: 1.05rem;
-        line-height: 1.8;
-        color: var(--color-ink-soft);
-        margin-bottom: 16px;
-      }
-
-      :deep(.drop-cap) {
-        float: left;
-        font-size: 3.4rem;
-        line-height: 0.8;
-        padding-top: 4px;
-        padding-right: 12px;
-        padding-bottom: 2px;
-        color: var(--color-burgundy);
-        font-weight: 700;
-      }
-    }
-
-    .story-highlights-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--color-border);
-
-      @media (max-width: 600px) {
-        grid-template-columns: 1fr;
-      }
-
-      .highlight-item {
-        display: flex;
-        gap: 12px;
-
-        .item-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background-color: var(--color-burgundy);
-          margin-top: 6px;
-          flex-shrink: 0;
-        }
-
-        .item-info {
-          h4 {
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: var(--color-ink);
-            margin: 0 0 4px;
-          }
-
-          p {
-            font-size: 0.85rem;
-            color: var(--color-muted);
-            line-height: 1.5;
-            margin: 0;
-          }
-        }
-      }
-    }
-  }
-}
-
-// Section 4: 4 Core Principles / Nghệ Thuật & Triết Lý Hỷ Sự
-.core-philosophy-section {
-  margin-bottom: 80px;
-
-  .section-header-center {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 46px;
-
-    .center-seal {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: var(--color-burgundy);
-      color: #FAF7F0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      margin: 0 auto 16px;
-      box-shadow: 0 4px 12px rgba(142, 41, 41, 0.3);
-    }
-
-    .center-title {
-      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-      color: var(--color-ink);
-      margin-bottom: 14px;
-    }
-
-    .center-subtitle {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--color-ink-soft);
-      font-style: italic;
-    }
-  }
-
-  .philosophy-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-
-    @media (max-width: 1024px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .philosophy-card {
-    padding: 32px 24px;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-
-    &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 28px rgba(36, 36, 33, 0.08);
-      border-color: var(--color-burgundy);
-
-      .card-seal-bg {
-        transform: rotate(0deg) scale(1.1);
-        opacity: 0.12;
-      }
-    }
-
-    .card-num {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--color-burgundy);
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-
-    .card-icon {
-      font-size: 1.6rem;
-      color: var(--color-burgundy);
-      margin-bottom: 18px;
-    }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--color-ink);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .card-desc {
-      font-size: 0.92rem;
-      line-height: 1.65;
-      color: var(--color-ink-soft);
-      margin: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-seal-bg {
-      position: absolute;
-      bottom: -15px;
-      right: -10px;
-      font-size: 6.5rem;
-      color: var(--color-burgundy);
-      opacity: 0.05;
-      transform: rotate(-10deg);
-      transition: all 0.4s ease;
-      user-select: none;
-      pointer-events: none;
-      line-height: 1;
-    }
-  }
-}
-
-// Section 5: Founder / Master Artist Statement
-.founder-statement-section {
-  margin-bottom: 80px;
-
-  .founder-banner {
-    background: linear-gradient(135deg, #FCFAF5 0%, #F5EFEB 100%);
-    border: 1px solid var(--color-border);
-    border-left: 5px solid var(--color-burgundy);
-    padding: 46px 40px;
-    position: relative;
-
-    @media (max-width: 768px) {
-      padding: 30px 20px;
-    }
-  }
-
-  .banner-inner {
-    max-width: 860px;
-    margin: 0 auto;
-    position: relative;
-
-    .quote-sign {
-      position: absolute;
-      top: -25px;
-      left: -20px;
-      font-size: 5rem;
-      color: rgba(142, 41, 41, 0.15);
-      line-height: 1;
-      user-select: none;
-    }
-
-    .founder-quote-text {
-      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-      line-height: 1.7;
-      color: var(--color-ink);
-      font-style: italic;
-      margin: 0 0 28px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .founder-signature-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-top: 20px;
-      border-top: 1px dashed var(--color-border);
-
-      .founder-identity {
-        .founder-name {
-          font-size: 1.2rem;
-          font-weight: 700;
-          color: var(--color-burgundy);
-          margin-bottom: 4px;
-        }
-
-        .founder-role {
-          font-size: 0.85rem;
-          color: var(--color-muted);
-        }
-      }
-
-      .vermilion-seal {
-        width: 72px;
-        height: 72px;
-        border: 2px solid #8E2929;
-        border-radius: 4px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(142, 41, 41, 0.06);
-        color: #8E2929;
-        font-size: 1.15rem;
-        font-weight: bold;
-        letter-spacing: 2px;
-        transform: rotate(-3deg);
-        box-shadow: 0 4px 12px rgba(142, 41, 41, 0.15);
-      }
-    }
-  }
-}
-
-// Section 6: Historical Chronological Timeline (Biên Niên Sử Hành Trình)
-.historical-timeline-section {
-  margin-bottom: 80px;
-
-  .section-header-center {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 50px;
-
-    .center-seal {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: var(--color-burgundy);
-      color: #FAF7F0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      margin: 0 auto 16px;
-      box-shadow: 0 4px 12px rgba(142, 41, 41, 0.3);
-    }
-
-    .center-title {
-      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-      color: var(--color-ink);
-      margin-bottom: 14px;
-    }
-
-    .center-subtitle {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--color-ink-soft);
-      font-style: italic;
-    }
-  }
-
-  .timeline-container {
-    position: relative;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px 0;
-
-    .timeline-axis-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: linear-gradient(180deg, var(--color-burgundy) 0%, rgba(142, 41, 41, 0.2) 100%);
-      transform: translateX(-50%);
-
-      @media (max-width: 768px) {
-        left: 24px;
-      }
-    }
-  }
-
-  .timeline-item-row {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    width: 50%;
-    margin-bottom: 40px;
-    position: relative;
-    padding-right: 40px;
-
-    &.row-reverse {
-      margin-left: 50%;
-      justify-content: flex-start;
-      padding-right: 0;
-      padding-left: 40px;
-
-      .timeline-node {
-        right: auto;
-        left: -19px;
-      }
-
-      .card-bracket-corner {
-        right: auto;
-        left: -6px;
-        border-right: none;
-        border-left: 2px solid var(--color-burgundy);
-      }
-    }
-
-    @media (max-width: 768px) {
-      width: 100% !important;
-      margin-left: 0 !important;
-      padding-right: 0 !important;
-      padding-left: 60px !important;
-      justify-content: flex-start !important;
-
-      .timeline-node {
-        right: auto !important;
-        left: 6px !important;
-      }
-    }
-
-    .timeline-node {
-      position: absolute;
-      right: -19px;
-      top: 24px;
-      z-index: 2;
-
-      .node-dot {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background-color: var(--color-paper-light);
-        border: 2px solid var(--color-burgundy);
-        color: var(--color-burgundy);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        font-weight: bold;
-        box-shadow: 0 4px 10px rgba(142, 41, 41, 0.2);
-        transition: all 0.3s ease;
-      }
-    }
-
-    &:hover {
-      .node-dot {
-        background-color: var(--color-burgundy);
-        color: #FAF7F0;
-        transform: scale(1.15);
-      }
-
-      .timeline-content-card {
-        border-color: var(--color-burgundy);
-        box-shadow: 0 10px 24px rgba(36, 36, 33, 0.08);
-      }
-    }
-
-    .timeline-content-card {
-      width: 100%;
-      padding: 24px 22px;
-      background-color: var(--color-paper-light);
-      border: 1px solid var(--color-border);
-      position: relative;
-      transition: all 0.3s ease;
-
-      .card-year-badge {
-        display: inline-flex;
-        align-items: center;
-        background-color: rgba(142, 41, 41, 0.08);
-        color: var(--color-burgundy);
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        margin-bottom: 12px;
-      }
-
-      .timeline-card-title {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--color-ink);
-        margin-bottom: 10px;
-        line-height: 1.35;
-      }
-
-      .timeline-card-desc {
-        font-size: 0.92rem;
-        line-height: 1.65;
-        color: var(--color-ink-soft);
-        margin: 0;
-      }
-
-      .card-bracket-corner {
-        position: absolute;
-        top: 20px;
-        right: -6px;
-        width: 12px;
-        height: 12px;
-        border-top: 2px solid var(--color-burgundy);
-        border-right: 2px solid var(--color-burgundy);
-      }
-    }
-  }
-}
-
-// Section 7: Studio Experience & Heritage Space
-.studio-space-section {
-  .space-showcase-box {
-    background: linear-gradient(135deg, #FAF7F0 0%, #F5ECE1 100%);
-    border: 1px solid var(--color-border);
-    padding: 46px 40px;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 48px;
-    align-items: center;
-
-    @media (max-width: 900px) {
-      grid-template-columns: 1fr;
-      padding: 30px 20px;
-      gap: 36px;
-    }
-  }
-
-  .space-text-part {
-    .space-badge {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-burgundy);
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    .space-title {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      color: var(--color-ink);
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-
-    .space-desc {
-      font-size: 0.98rem;
-      line-height: 1.75;
-      color: var(--color-ink-soft);
-      margin-bottom: 24px;
-    }
-
-    .space-features-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-
-      .feature-line {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        font-size: 0.92rem;
-        color: var(--color-ink);
-
-        i {
-          color: var(--color-burgundy);
-          margin-top: 4px;
-          flex-shrink: 0;
-        }
-
-        strong {
-          color: var(--color-burgundy);
-        }
-      }
-    }
-  }
-
-  .space-cta-part {
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    padding: 32px 28px;
-    text-align: center;
-    box-shadow: 0 10px 28px rgba(36, 36, 33, 0.06);
-
-    .invitation-seal {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: var(--color-burgundy);
-      color: #FAF7F0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin: 0 auto 16px;
-      box-shadow: 0 4px 12px rgba(142, 41, 41, 0.25);
-    }
-
-    .invitation-heading {
-      font-size: 1.3rem;
-      color: var(--color-ink);
-      margin-bottom: 10px;
-    }
-
-    .invitation-text {
-      font-size: 0.9rem;
-      color: var(--color-muted);
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .invitation-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-
-      .btn-vintage,
-      .btn-vintage-outline {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px;
-        font-size: 0.95rem;
-        text-decoration: none;
-      }
-    }
-  }
-}
-
-// Error State Box
+// Error State
 .about-error-state {
-  min-height: 50vh;
+  padding: 96px 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 60px 0;
 
   .error-box {
+    max-width: 520px;
+    width: 100%;
     text-align: center;
-    padding: 40px;
-    max-width: 540px;
+    padding: 48px 36px;
     background-color: var(--color-paper-light);
+    border: 1px solid var(--color-border);
 
     .error-icon {
-      font-size: 3rem;
+      font-size: 2rem;
       color: var(--color-burgundy);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .error-title {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
+      margin: 0 0 10px;
       color: var(--color-ink);
-      margin-bottom: 12px;
     }
 
     .error-desc {
-      font-size: 1rem;
-      color: var(--color-muted);
-      margin-bottom: 24px;
+      font-size: 0.92rem;
+      color: var(--color-ink-soft);
+      margin: 0 0 28px;
     }
 
     .error-actions {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
   }
 }
 
-@keyframes recBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
+// Breadcrumb Bar
+.about-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
+
+  .breadcrumb-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .share-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    padding: 6px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: var(--color-burgundy);
+      border-color: var(--color-burgundy);
+      background-color: var(--color-paper);
+    }
+  }
+}
+
+// Section 1: Cinema Letterbox Hero
+.about-hero {
+  position: relative;
+  min-height: clamp(500px, 68vh, 680px);
+  background-color: var(--color-film-dark);
+  display: flex;
+  overflow: hidden;
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(17, 34, 32, 0.9) 0%, rgba(17, 34, 32, 0.62) 55%, rgba(17, 34, 32, 0.28) 100%),
+        linear-gradient(180deg, rgba(17, 34, 32, 0.45) 0%, transparent 35%, rgba(17, 34, 32, 0.82) 100%);
+    }
+  }
+
+  .hero-foreground {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 32px;
+    padding-bottom: clamp(44px, 7vh, 72px);
+    min-height: inherit;
+  }
+
+  .hero-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(244, 239, 229, 0.16);
+    flex-wrap: wrap;
+
+    .hero-colophon {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: rgba(244, 239, 229, 0.74);
+      font-weight: 500;
+    }
+
+    .hero-hanzi {
+      font-size: 0.88rem;
+      letter-spacing: 0.22em;
+      color: var(--color-amber);
+    }
+  }
+
+  .hero-copy {
+    max-width: 680px;
+    margin-top: auto;
+    padding-top: 48px;
+
+    .hero-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      color: var(--color-amber);
+      margin: 0 0 14px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--color-ivory-on-dark);
+      margin: 0 0 18px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+      line-height: 1.75;
+      color: rgba(244, 239, 229, 0.84);
+      margin: 0 0 32px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background-color: var(--color-burgundy);
+      color: var(--color-ivory-on-dark);
+      border: 1px solid var(--color-burgundy);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+
+      &:hover {
+        background-color: var(--color-burgundy-dark);
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 24px;
+      background-color: transparent;
+      color: var(--color-ivory-on-dark);
+      border: 1px solid rgba(244, 239, 229, 0.45);
+      border-radius: var(--radius-xs);
+      font-size: 0.88rem;
+      font-weight: 400;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+
+      &:hover {
+        background-color: rgba(244, 239, 229, 0.12);
+        border-color: var(--color-ivory-on-dark);
+      }
+    }
+  }
+}
+
+// Section 2: Milestones Hairline Band
+.milestones-band {
+  background-color: var(--color-paper-silk);
+  border-bottom: 1px solid var(--color-border-light);
+
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    @media (max-width: 960px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .milestone-cell {
+    padding: 36px 28px 34px;
+    border-right: 1px solid var(--color-border);
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    @media (max-width: 960px) {
+      padding: 28px 20px;
+      border-bottom: 1px solid var(--color-border);
+
+      &:first-child {
+        padding-left: 20px;
+      }
+
+      &:nth-child(2n) {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      border-right: none;
+      padding: 24px 0;
+
+      &:first-child {
+        padding-left: 0;
+      }
+    }
+
+    .milestone-index {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--color-muted);
+      margin-bottom: 10px;
+    }
+
+    .milestone-num {
+      font-size: clamp(2.2rem, 3.6vw, 3rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--color-burgundy);
+      margin-bottom: 10px;
+    }
+
+    .milestone-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-bottom: 6px;
+    }
+
+    .milestone-desc {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--color-ink-soft);
+      margin: 0;
+    }
+  }
+}
+
+// Section 3: Asymmetric Editorial Brand Story
+.brand-story-section {
+  padding: clamp(64px, 8vw, 108px) 0;
+  background-color: var(--color-paper);
+
+  .story-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(36px, 6vw, 84px);
+    align-items: start;
+
+    @media (max-width: 960px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .matted-portrait {
+    margin: 0;
+    padding: 16px;
+    background-color: var(--color-paper-light);
+    border: 1px solid var(--color-border);
+
+    .portrait-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--color-paper-dark);
+
+      .portrait-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .chop-seal {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+        background-color: var(--color-burgundy);
+        color: var(--color-ivory-on-dark);
+        border: 1px solid rgba(244, 239, 229, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+      }
+    }
+
+    .portrait-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 4px 4px;
+
+      .cap-meta {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        color: var(--color-muted);
+      }
+
+      .cap-quote {
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--color-ink-soft);
+      }
+    }
+  }
+
+  .editorial-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+
+    .kicker-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--color-burgundy);
+      font-weight: 600;
+    }
+
+    .kicker-rule {
+      flex: 1;
+      max-width: 64px;
+      height: 1px;
+      background-color: var(--color-border-dark);
+    }
+
+    .kicker-hanzi {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+    }
+  }
+
+  .story-heading {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.16;
+    color: var(--color-ink);
+    margin: 0 0 26px;
+  }
+
+  .story-body {
+    font-size: 0.96rem;
+    line-height: 1.85;
+    color: var(--color-ink-soft);
+    margin-bottom: 34px;
+
+    :deep(.story-p) {
+      margin: 0 0 18px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    :deep(.drop-cap) {
+      float: left;
+      font-size: 3.4rem;
+      line-height: 0.85;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--color-burgundy);
+      font-weight: 500;
+    }
+  }
+
+  .story-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding-top: 26px;
+    border-top: 1px solid var(--color-border);
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+
+    .pillar-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      margin: 0 0 8px;
+    }
+
+    .pillar-text {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--color-ink-soft);
+      margin: 0;
+    }
+  }
+}
+
+// Shared Section Header
+.section-head {
+  max-width: 680px;
+  margin-bottom: clamp(36px, 5vw, 54px);
+
+  .section-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--color-burgundy);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.14;
+    color: var(--color-ink);
+    margin: 0 0 14px;
+  }
+
+  .section-lead {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+}
+
+// Section 4: Philosophy Ledger
+.philosophy-section {
+  padding: clamp(64px, 8vw, 100px) 0;
+  background-color: var(--color-paper-silk);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+
+  .philosophy-ledger {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ledger-card {
+    padding: clamp(28px, 4vw, 44px);
+    background-color: var(--color-paper-light);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.25s ease;
+
+    &:hover {
+      background-color: #FFFFFF;
+    }
+
+    .ledger-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+
+      .ledger-num {
+        font-size: 2.1rem;
+        font-weight: 500;
+        color: var(--color-burgundy);
+        line-height: 1;
+      }
+
+      .ledger-hanzi {
+        font-size: 1.65rem;
+        color: rgba(28, 27, 24, 0.16);
+      }
+    }
+
+    .ledger-title {
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .ledger-desc {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--color-ink-soft);
+      margin: 0;
+    }
+  }
+}
+
+// Section 5: Founder Darkroom Interlude
+.founder-interlude {
+  background-color: var(--color-film-dark);
+  color: var(--color-ivory-on-dark);
+  padding: clamp(64px, 8vw, 104px) 0;
+
+  .founder-inner {
+    max-width: 860px;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-size: 4.5rem;
+    line-height: 0.6;
+    color: var(--color-amber);
+    margin-bottom: 14px;
+  }
+
+  .founder-quote {
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-ivory-on-dark);
+    margin: 0 0 36px;
+  }
+
+  .founder-signoff {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(244, 239, 229, 0.18);
+    text-align: left;
+
+    .founder-name {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--color-ivory-on-dark);
+    }
+
+    .founder-role {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--color-muted-on-dark);
+      margin-top: 2px;
+    }
+
+    .vermilion-chop {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--color-burgundy-soft);
+      background-color: rgba(155, 29, 32, 0.22);
+      color: #F4EFE5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Section 6: Archive Timeline
+.timeline-section {
+  padding: clamp(64px, 8vw, 100px) 0;
+  background-color: var(--color-paper);
+
+  .archive-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    align-items: baseline;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 22px 0;
+    }
+
+    .timeline-year-col {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .timeline-year {
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--color-burgundy);
+        line-height: 1;
+      }
+
+      .timeline-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: var(--color-amber);
+
+        @media (max-width: 640px) {
+          display: none;
+        }
+      }
+    }
+
+    .timeline-title {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      margin: 0 0 8px;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--color-ink-soft);
+      margin: 0;
+      max-width: 680px;
+    }
+  }
+}
+
+// Section 7: Atelier Visit Split
+.atelier-visit-section {
+  padding: clamp(56px, 7vw, 96px) 0;
+  background-color: var(--color-paper-silk);
+  border-top: 1px solid var(--color-border-light);
+
+  .atelier-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 68px);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .atelier-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    font-weight: 500;
+    color: var(--color-ink);
+    margin: 0 0 16px;
+    line-height: 1.15;
+  }
+
+  .atelier-desc {
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+    margin: 0 0 28px;
+  }
+
+  .atelier-details {
+    margin: 0;
+    border-top: 1px solid var(--color-border);
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      font-size: 0.88rem;
+
+      dt {
+        font-weight: 600;
+        color: var(--color-ink);
+      }
+
+      dd {
+        margin: 0;
+        color: var(--color-ink-soft);
+      }
+    }
+  }
+
+  .atelier-card {
+    background-color: var(--color-paper-light);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-burgundy);
+    padding: clamp(28px, 4vw, 44px);
+    text-align: center;
+
+    .atelier-seal {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 18px;
+      background-color: var(--color-burgundy);
+      color: var(--color-ivory-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .card-heading {
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .card-copy {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--color-ink-soft);
+      margin: 0 0 26px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
 }
 </style>

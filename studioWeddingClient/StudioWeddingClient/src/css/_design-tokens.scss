@@ -1,42 +1,47 @@
 // ============================================================
-// Wedding Studio Design Tokens - Hong Kong / VN 90s Aesthetic
+// Hỷ Sự Studio Design Tokens
+// 1990s Saigon Wedding × Hong Kong Romantic Cinema
 // ============================================================
 
 :root {
-  // Paper & Backgrounds
-  --color-paper: #FFFFFF;
-  --color-paper-light: #FFFFFF;
-  --color-paper-dark: #FFFFFF;
-  --color-paper-card: #FFFFFF;
+  // Archival Paper & Silk Surfaces
+  --color-paper: #F7F3EB;
+  --color-paper-light: #FBF9F4;
+  --color-paper-silk: #EFE9DD;
+  --color-paper-dark: #E6DEC9;
+  --color-paper-card: #FBF9F4;
 
-  // Inks & Typography
-  --color-ink: #242421;
-  --color-ink-soft: #55534B;
-  --color-muted: #77736A;
+  // Inks & Editorial Typography
+  --color-ink: #1C1B18;
+  --color-ink-soft: #565249;
+  --color-muted: #7C766B;
 
-  // Vintage Accents
-  --color-burgundy: #8E2929;
-  --color-burgundy-dark: #6E2020;
-  --color-burgundy-soft: #A8443E;
+  // Saigon Wedding Lacquer Red
+  --color-burgundy: #9B1D20;
+  --color-burgundy-dark: #7A1417;
+  --color-burgundy-soft: #B53B3E;
 
-  // Film / Dark Teal Accents
-  --color-film-teal: #314C4B;
-  --color-film-blue: #405A5B;
-  --color-film-dark: #182322;
+  // Wong Kar-wai Midnight Jade & Film Amber
+  --color-film-dark: #112220;
+  --color-film-teal: #1D3532;
+  --color-film-blue: #2C4845;
+  --color-amber: #C98A3A;
+  --color-ivory-on-dark: #F4EFE5;
+  --color-muted-on-dark: #B5AFA3;
 
-  // Borders & Lines
-  --color-border: #C9C0B2;
-  --color-border-light: #E2DBD0;
-  --color-border-dark: #9E9588;
+  // Borders & Hairline Rules
+  --color-border: #D8CFC0;
+  --color-border-light: #E8E1D5;
+  --color-border-dark: #B6AA97;
 
-  // Fonts
+  // Typography (Vietnamese-native sans paired with optical display serif)
   --font-serif: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
-  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-chinese: 'Noto Serif TC', 'Cormorant Garamond', serif;
 
-  // Spacing & Layout
-  --header-height: 68px;
-  --container-max-width: 1440px;
+  // Layout & Rhythm
+  --header-height: 74px;
+  --container-max-width: 1380px;
   --radius-xs: 2px;
   --radius-sm: 4px;
 }
@@ -58,6 +63,7 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -69,7 +75,13 @@ body {
   overflow-x: hidden;
 }
 
-// Typography Classes
+// Keyboard Accessibility Focus Ring
+:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 3px;
+}
+
+// Typography Helpers
 .font-serif {
   font-family: var(--font-serif);
 }
@@ -82,31 +94,43 @@ body {
   font-family: var(--font-chinese);
 }
 
-// Vintage Film Photo Style
+// Analog 35mm Film Photo Tone
 .film-photo {
-  filter: saturate(0.9) contrast(0.98);
-  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: saturate(0.88) contrast(1.02) sepia(0.06);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
 
   &:hover {
-    filter: saturate(0.96) contrast(1);
+    filter: saturate(0.96) contrast(1.04) sepia(0.02);
   }
 }
 
-// Editorial Container (Fluid Full-Width Responsive)
+// Editorial Container
 .studio-container {
   width: 100%;
   max-width: var(--container-max-width);
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(16px, 4vw, 56px);
-  padding-right: clamp(16px, 4vw, 56px);
+  padding-left: clamp(20px, 4.5vw, 64px);
+  padding-right: clamp(20px, 4.5vw, 64px);
 }
 
-// Section Divider Lines
+// Subtle Hairline Divider
 .editorial-divider {
   width: 100%;
   height: 1px;
-  background-color: var(--color-border);
+  background-color: var(--color-border-light);
   margin: 0;
   border: none;
+}
+
+// Respect User Reduced Motion Preferences
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

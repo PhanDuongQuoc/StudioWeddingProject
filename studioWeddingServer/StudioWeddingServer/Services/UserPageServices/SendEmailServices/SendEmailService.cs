@@ -1,3 +1,4 @@
+using StudioWeddingServer.Models;
 using StudioWeddingServer.Services.EmailServices;
 using StudioWeddingServer.Services.UserPageServices.EmailServices;
 
@@ -7,26 +8,54 @@ public class SendEmailService : ISendEmailService
 {
     private readonly IEmailService _emailService;
     private readonly IConfiguration _configuration;
+    private readonly StudioWeddingDbContext _context;
 
-    public SendEmailService(IEmailService emailService, IConfiguration configuration)
+    public SendEmailService(IEmailService emailService, IConfiguration configuration, StudioWeddingDbContext context)
     {
         _emailService = emailService;
         _configuration = configuration;
+        _context = context;
     }
 
     public async Task<ContactRespone> SendEmailAsync(ContactRequest request)
     {
+        var weddingDateStr = request.DataWedding != default
+            ? request.DataWedding.ToString("dd/MM/yyyy")
+            : "Chưa xác định";
+
+        // Lưu yêu cầu tư vấn vào bảng contact_requests để Admin quản lý
+        _context.ContactRequests.Add(new StudioWeddingServer.Models.ContactRequest
+        {
+            Name = string.IsNullOrWhiteSpace(request.NameCutomer) ? "Khách hàng" : request.NameCutomer.Trim(),
+            Phone = request.PhoneNumber?.Trim(),
+            Email = request.EmailCustomer?.Trim(),
+            Subject = $"Yêu cầu tư vấn cưới (Ngày dự kiến: {weddingDateStr})",
+            Message = string.IsNullOrWhiteSpace(request.Note)
+                ? $"Khách hàng yêu cầu tư vấn. Ngày cưới dự kiến: {weddingDateStr}"
+                : request.Note.Trim(),
+            Status = "NEW",
+            CreatedAt = DateTime.UtcNow
+        });
+        await _context.SaveChangesAsync();
+
         var toEmail = _configuration["EmailSettings:SenderEmail"] ?? "contact@hysustudio.vn";
         var customerEmail = request.EmailCustomer;
         var subject = $"[HỶ SỰ STUDIO] Khách hàng {request.NameCutomer} gửi yêu cầu tư vấn";
         var body = getBody(request);
 
-        await _emailService.SendEmailAsync(toEmail, customerEmail, subject, body);
+        try
+        {
+            await _emailService.SendEmailAsync(toEmail, customerEmail, subject, body);
+        }
+        catch
+        {
+            // Yêu cầu đã được lưu vào CSDL nên không làm lỗi trải nghiệm khách hàng nếu SMTP tạm gián đoạn
+        }
 
         return new ContactRespone
         {
             Status = true,
-            Message = "Email đã được gửi thành công"
+            Message = "Yêu cầu tư vấn đã được ghi nhận thành công"
         };
     }
 

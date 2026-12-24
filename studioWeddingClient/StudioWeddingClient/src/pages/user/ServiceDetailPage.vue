@@ -1,25 +1,25 @@
 <template>
   <div class="service-detail-page">
-    <!-- Unified Loading State -->
+    <!-- 1. Loading State -->
     <VintageLoading v-if="isLoading" text="Đang tải thông tin dịch vụ..." />
 
-    <!-- 2. Error / Not Found State -->
+    <!-- 2. Error State -->
     <div v-else-if="error || !service" class="service-error-state studio-container">
-      <div class="error-box paper-card">
+      <div class="error-box">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="error-title font-serif">Không tìm thấy Dịch Vụ</h2>
         <p class="error-desc">{{ error || 'Dịch vụ bạn đang tìm kiếm không tồn tại hoặc đã ngừng hoạt động.' }}</p>
-        <router-link to="/dich-vu" class="btn-vintage back-btn font-serif">
+        <router-link to="/dich-vu" class="btn-vintage">
           <i class="fa-solid fa-arrow-left"></i>
           <span>Quay lại trang Dịch vụ</span>
         </router-link>
       </div>
     </div>
 
-    <!-- 3. Main Content State -->
+    <!-- 3. Main Content -->
     <main v-else class="service-main-content">
       <!-- Breadcrumb Bar -->
-      <section class="service-breadcrumb-bar">
+      <section class="page-breadcrumb-bar">
         <div class="studio-container breadcrumb-inner">
           <nav class="breadcrumb-trail" aria-label="Breadcrumb">
             <router-link to="/trang-chu">Trang chủ</router-link>
@@ -29,212 +29,188 @@
             <span class="current-crumb">{{ service.name }}</span>
           </nav>
 
-          <button @click="copyShareLink" class="share-link-btn" title="Sao chép liên kết">
+          <button type="button" @click="copyShareLink" class="share-link-btn" title="Sao chép liên kết">
             <i class="fa-solid" :class="isCopied ? 'fa-check' : 'fa-arrow-up-right-from-square'"></i>
-            <span>{{ isCopied ? 'Đã sao chép link' : 'Chia sẻ' }}</span>
+            <span>{{ isCopied ? 'Đã sao chép liên kết' : 'Chia sẻ' }}</span>
           </button>
         </div>
       </section>
 
-      <!-- Hero Showcase Section (Editorial Split) -->
+      <!-- Hero Editorial Split -->
       <section class="service-hero-section">
         <div class="studio-container">
           <div class="service-hero-grid">
-            <!-- Left: Visual Poster with Film Borders -->
-            <div class="hero-poster-wrapper">
-              <div class="poster-frame paper-card">
-                <div class="film-stamp-badge">
-                  <span class="stamp-chinese font-chinese">喜事・特選服務</span>
-                  <span class="stamp-meta">EST. 1998</span>
-                </div>
-                <div class="poster-image-box">
-                  <img
-                    :src="service.imageUrl || defaultServiceImg"
-                    :alt="service.name"
-                    class="poster-img film-photo"
-                  />
-                </div>
-                <div class="poster-footer-caption font-serif">
-                  <span>HỶ SỰ WEDDING STUDIO ARCHIVE</span>
-                  <span class="dot">·</span>
-                  <span>ANALOG FILM CONCEPT</span>
-                </div>
+            <!-- Left: Matted Gallery Poster -->
+            <figure class="hero-poster">
+              <div class="poster-image-box">
+                <img
+                  :src="service.imageUrl || defaultServiceImg"
+                  :alt="service.name"
+                  class="poster-img film-photo"
+                />
+                <span class="poster-seal font-chinese" aria-hidden="true">囍</span>
               </div>
-            </div>
+              <figcaption class="poster-caption">
+                <span>HỶ SỰ STUDIO ARCHIVE</span>
+                <span class="cap-hanzi font-chinese">特選服務</span>
+              </figcaption>
+            </figure>
 
-            <!-- Right: Service Details & Meta -->
-            <div class="hero-info-wrapper">
-              <div class="service-top-badge">
-                <span class="chinese-seal font-chinese">囍</span>
-                <span class="badge-text font-serif">DỊCH VỤ CƯỚI NGHỆ THUẬT</span>
-              </div>
-
+            <!-- Right: Service Specification & Booking Actions -->
+            <div class="hero-info">
+              <span class="service-kicker">DỊCH VỤ PHÒNG ẢNH · 服務項目</span>
               <h1 class="service-main-title font-serif">{{ service.name }}</h1>
 
-              <!-- Meta Pricing & Duration Bar -->
-              <div class="service-meta-strip paper-card">
-                <div class="meta-strip-item">
-                  <span class="meta-strip-label">Mức giá niêm yết</span>
-                  <span class="meta-strip-value price font-serif">{{ formatCurrency(service.price) }}</span>
+              <!-- Spec Hairline Strip -->
+              <div class="spec-strip">
+                <div class="spec-cell">
+                  <span class="spec-label">Mức giá niêm yết</span>
+                  <span class="spec-val spec-price font-serif">{{ formatCurrency(service.price) }}</span>
                 </div>
-                <div class="meta-strip-divider"></div>
-                <div class="meta-strip-item" v-if="service.durationMinutes">
-                  <span class="meta-strip-label">Thời lượng trải nghiệm</span>
-                  <span class="meta-strip-value">
-                    <i class="fa-regular fa-clock q-mr-xs"></i>
-                    {{ formatDuration(service.durationMinutes) }}
-                  </span>
+                <div v-if="service.durationMinutes" class="spec-cell">
+                  <span class="spec-label">Thời lượng</span>
+                  <span class="spec-val">{{ formatDuration(service.durationMinutes) }}</span>
                 </div>
-                <div class="meta-strip-divider" v-if="service.durationMinutes"></div>
-                <div class="meta-strip-item">
-                  <span class="meta-strip-label">Mức độ tin chọn</span>
-                  <span class="meta-strip-value booking-highlight">
-                    <i class="fa-solid fa-heart q-mr-xs"></i>
+                <div class="spec-cell">
+                  <span class="spec-label">Mức độ tin chọn</span>
+                  <span class="spec-val">
                     {{ service.countBooking > 0 ? `${service.countBooking}+ cặp đôi` : 'Dịch vụ nổi bật' }}
                   </span>
                 </div>
               </div>
 
-              <!-- Service Description -->
-              <div class="service-desc-box">
-                <div class="quote-mark font-serif">“</div>
-                <p class="service-desc-text font-serif">
-                  {{ service.description || 'Gói dịch vụ được thiết kế tỉ mỉ, mang phong cách ảnh film Hong Kong thập niên 90 kết hợp nét truyền thống trang trọng, lưu giữ khoảnh khắc thanh xuân trọn vẹn nhất cho ngày vui trọng đại của đôi bạn.' }}
-                </p>
-              </div>
+              <!-- Editorial Description -->
+              <p class="service-desc-text">
+                {{ service.description || 'Gói dịch vụ được thiết kế tỉ mỉ mang phong cách ảnh film Sài Gòn và điện ảnh Hong Kong thập niên 90, lưu giữ trọn vẹn cảm xúc ngày trọng đại của đôi bạn.' }}
+              </p>
 
-              <!-- Action Buttons -->
+              <!-- Primary & Cart Actions -->
               <div class="hero-actions-row">
                 <q-btn
-                  @click="openBookingModal"
-                  class="btn-vintage btn-booking-cta font-serif"
+                  @click="bookServiceNow"
+                  class="btn-vintage btn-booking-cta"
                   unelevated
                   no-caps
                 >
                   <i class="fa-regular fa-calendar-check q-mr-sm"></i>
-                  <span>Đặt Lịch Tư Vấn Ngay</span>
+                  <span>Đặt Lịch Dịch Vụ Này</span>
                 </q-btn>
 
-                <a
-                  href="tel:0901234567"
-                  class="btn-vintage-outline btn-contact-cta font-serif"
+                <q-btn
+                  @click="addServiceToCart"
+                  class="btn-vintage-outline btn-cart-cta"
+                  unelevated
+                  no-caps
                 >
-                  <i class="fa-solid fa-phone q-mr-sm"></i>
-                  <span>Hotline: 0901 234 567</span>
-                </a>
+                  <i class="fa-solid fa-bag-shopping q-mr-sm"></i>
+                  <span>Thêm Vào Giỏ Đặt Lịch</span>
+                </q-btn>
               </div>
 
-              <div class="consultation-note font-serif">
-                <span class="diamond-icon">✦</span>
-                <span>Tư vấn concept & thử trang phục miễn phí tại Studio trước khi ký hợp đồng.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Highlights / Included Services (4 Đặc Quyền) -->
-      <section class="service-highlights-section">
-        <div class="studio-container">
-          <div class="section-title-wrap">
-            <span class="sub-title font-chinese">喜事・承諾</span>
-            <h2 class="main-title font-serif">Đặc Quyền & Cam Kết Chất Lượng</h2>
-            <div class="title-divider"><span class="diamond">✦</span></div>
-          </div>
-
-          <div class="highlights-grid">
-            <div class="highlight-card paper-card animate-fade-in-up stagger-1">
-              <div class="highlight-icon font-chinese">衣</div>
-              <h3 class="highlight-title font-serif">Trang Phục Cao Cấp</h3>
-              <p class="highlight-desc">
-                Trọn gói áo dài cưới truyền thống, váy cưới phong cách cổ điển và vest chú rể nhập khẩu tinh tế.
-              </p>
-            </div>
-
-            <div class="highlight-card paper-card animate-fade-in-up stagger-2">
-              <div class="highlight-icon font-chinese">美</div>
-              <h3 class="highlight-title font-serif">Stylist & Trang Điểm</h3>
-              <p class="highlight-desc">
-                Chuyên viên trang điểm và làm tóc đồng hành suốt buổi chụp, thay đổi phong cách linh hoạt theo từng bối cảnh.
-              </p>
-            </div>
-
-            <div class="highlight-card paper-card animate-fade-in-up stagger-3">
-              <div class="highlight-icon font-chinese">影</div>
-              <h3 class="highlight-title font-serif">Màu Film Độc Quyền</h3>
-              <p class="highlight-desc">
-                Công thức hậu kỳ nước màu analog hoài niệm đậm chất điện ảnh Hong Kong, tinh chỉnh tỉ mỉ từng khung hình.
-              </p>
-            </div>
-
-            <div class="highlight-card paper-card animate-fade-in-up stagger-4">
-              <div class="highlight-icon font-chinese">冊</div>
-              <h3 class="highlight-title font-serif">Ấn Phẩm Mỹ Thuật</h3>
-              <p class="highlight-desc">
-                Album photobook bìa vải/ép gỗ cao cấp kèm ảnh cổng lớn in mực sắc nét, bảo hành lưu giữ bền lâu theo năm tháng.
+              <p class="consultation-note">
+                <i class="fa-solid fa-sparkles note-icon"></i>
+                <span>Tư vấn concept và thử trang phục miễn phí tại Studio trước khi ký hợp đồng.</span>
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Experience Workflow / Journey (Quy Trình 4 Bước) -->
-      <section class="service-workflow-section">
+      <!-- 4 Commitments Ledger -->
+      <section class="commitments-section">
         <div class="studio-container">
-          <div class="section-title-wrap">
-            <span class="sub-title font-chinese">喜事・流程</span>
-            <h2 class="main-title font-serif">Quy Trình Trải Nghiệm Dịch Vụ</h2>
-            <div class="title-divider"><span class="diamond">✦</span></div>
+          <div class="section-head">
+            <span class="section-kicker">CAM KẾT CHẤT LƯỢNG · 喜事承諾</span>
+            <h2 class="section-title font-serif">Đặc Quyền Dành Riêng Cho Đôi Bạn</h2>
           </div>
 
-          <div class="timeline-steps-grid">
-            <div class="timeline-step-item animate-fade-in-up stagger-1">
-              <div class="step-badge font-serif">01</div>
-              <h4 class="step-title font-serif">Lên Ý Tưởng & Thử Đồ</h4>
-              <p class="step-desc">
-                Gặp gỡ đạo diễn hình ảnh, chọn concept hoài niệm và thử trang phục phù hợp với vóc dáng của hai bạn.
+          <div class="commitments-grid">
+            <article class="commitment-cell">
+              <span class="cell-hanzi font-chinese">衣</span>
+              <h3 class="cell-title font-serif">Trang Phục Cao Cấp</h3>
+              <p class="cell-desc">
+                Áo dài cưới truyền thống, váy cưới cổ điển và âu phục chú rể được tuyển chọn tỉ mỉ.
               </p>
-            </div>
+            </article>
 
-            <div class="timeline-step-item animate-fade-in-up stagger-2">
-              <div class="step-badge font-serif">02</div>
-              <h4 class="step-title font-serif">Buổi Chụp Thực Tế</h4>
-              <p class="step-desc">
-                Ekip chuyên nghiệp hướng dẫn tạo dáng tự nhiên, bắt trọn từng khoảnh khắc cảm xúc chân thành nhất.
+            <article class="commitment-cell">
+              <span class="cell-hanzi font-chinese">美</span>
+              <h3 class="cell-title font-serif">Stylist &amp; Trang Điểm</h3>
+              <p class="cell-desc">
+                Chuyên viên trang điểm và làm tóc đồng hành suốt buổi chụp, linh hoạt theo từng bối cảnh.
               </p>
-            </div>
+            </article>
 
-            <div class="timeline-step-item animate-fade-in-up stagger-3">
-              <div class="step-badge font-serif">03</div>
-              <h4 class="step-title font-serif">Chọn Ảnh & Hậu Kỳ</h4>
-              <p class="step-desc">
-                Khách hàng tự do duyệt chọn những tấm ảnh ưng ý nhất để chuyên viên bắt đầu xử lý màu film tỉ mỉ.
+            <article class="commitment-cell">
+              <span class="cell-hanzi font-chinese">影</span>
+              <h3 class="cell-title font-serif">Nước Màu Film Độc Quyền</h3>
+              <p class="cell-desc">
+                Hậu kỳ thủ công mang sắc màu hoài niệm điện ảnh Hong Kong, giữ trọn cảm xúc tự nhiên.
               </p>
-            </div>
+            </article>
 
-            <div class="timeline-step-item animate-fade-in-up stagger-4">
-              <div class="step-badge font-serif">04</div>
-              <h4 class="step-title font-serif">Bàn Giao Tác Phẩm</h4>
-              <p class="step-desc">
-                Kiểm tra sản phẩm in ấn, bàn giao toàn bộ file gốc và album đóng gói trang trọng gửi đến tận nhà.
+            <article class="commitment-cell">
+              <span class="cell-hanzi font-chinese">冊</span>
+              <h3 class="cell-title font-serif">Ấn Phẩm Mỹ Thuật</h3>
+              <p class="cell-desc">
+                Photobook giấy mỹ thuật nhập khẩu và ảnh cổng sắc nét, bền màu lưu giữ nhiều thế hệ.
               </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Darkroom 4-Step Workflow -->
+      <section class="workflow-dark-section">
+        <div class="studio-container">
+          <div class="section-head dark">
+            <span class="section-kicker dark">QUY TRÌNH THỰC HIỆN · 服務流程</span>
+            <h2 class="section-title dark font-serif">Hành Trình Trải Nghiệm Dịch Vụ</h2>
+          </div>
+
+          <div class="workflow-grid">
+            <div class="workflow-step">
+              <span class="step-num font-serif">01</span>
+              <h3 class="step-title font-serif">Lên Ý Tưởng &amp; Thử Đồ</h3>
+              <p class="step-desc">Gặp gỡ đạo diễn hình ảnh, định hình concept hoài niệm và thử trang phục trực tiếp.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num font-serif">02</span>
+              <h3 class="step-title font-serif">Buổi Chụp Thực Tế</h3>
+              <p class="step-desc">Ekip hướng dẫn tạo dáng tự nhiên, nắm bắt trọn vẹn khoảnh khắc chân thành của hai bạn.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num font-serif">03</span>
+              <h3 class="step-title font-serif">Chọn Ảnh &amp; Hậu Kỳ</h3>
+              <p class="step-desc">Tự tay duyệt những khung hình yêu thích để chuyên viên tráng màu film thủ công.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-num font-serif">04</span>
+              <h3 class="step-title font-serif">Bàn Giao Tác Phẩm</h3>
+              <p class="step-desc">Kiểm tra ấn phẩm in ấn, bàn giao toàn bộ file gốc và album đóng gói trang trọng.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Related / Other Services Section with Mini Pagination -->
-      <section class="other-services-section" v-if="service.otherServices && service.otherServices.length > 0">
+      <!-- Verified Customer Reviews -->
+      <ItemReviewsSection
+        :service-id="service.serviceId"
+        heading="Đánh Giá Từ Khách Hàng Đã Trải Nghiệm Dịch Vụ"
+      />
+
+      <!-- Related / Other Services -->
+      <section v-if="service.otherServices && service.otherServices.length > 0" class="other-services-section">
         <div class="studio-container">
-          <div class="section-header-row">
+          <div class="other-head-row">
             <div>
-              <span class="sub-title font-chinese">喜事・其他服務</span>
-              <h2 class="main-title font-serif">Dịch Vụ Gợi Ý Khác</h2>
+              <span class="section-kicker">GỢI Ý THÊM · 其他服務</span>
+              <h2 class="section-title font-serif">Dịch Vụ Khác Tại Phòng Ảnh</h2>
             </div>
 
-            <!-- Mini Pagination Controls -->
-            <div class="other-pagination-controls" v-if="totalOtherPages > 1">
+            <div v-if="totalOtherPages > 1" class="other-pagination-controls">
               <button
+                type="button"
                 @click="changeOtherPage(service.otherPage - 1)"
                 :disabled="service.otherPage <= 1 || isOtherLoading"
                 class="btn-nav-arrow"
@@ -242,10 +218,11 @@
               >
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
-              <span class="pagination-indicator font-serif">
-                Trang {{ service.otherPage }} / {{ totalOtherPages }}
+              <span class="pagination-indicator">
+                {{ String(service.otherPage).padStart(2, '0') }} / {{ String(totalOtherPages).padStart(2, '0') }}
               </span>
               <button
+                type="button"
                 @click="changeOtherPage(service.otherPage + 1)"
                 :disabled="service.otherPage >= totalOtherPages || isOtherLoading"
                 class="btn-nav-arrow"
@@ -257,12 +234,11 @@
           </div>
 
           <div class="other-services-grid" :class="{ 'loading-dim': isOtherLoading }">
-            <div
-              v-for="(other, oIdx) in service.otherServices"
+            <article
+              v-for="other in service.otherServices"
               :key="other.serviceId"
+              class="other-card"
               @click="navigateToService(other.slug)"
-              class="other-service-card paper-card animate-fade-in-up"
-              :class="`stagger-${(oIdx % 3) + 1}`"
             >
               <div class="other-img-box">
                 <img
@@ -277,175 +253,46 @@
                 <div class="other-footer">
                   <span class="other-price font-serif">{{ formatCurrency(other.price) }}</span>
                   <span class="other-link">
-                    Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                    Xem chi tiết <i class="fa-solid fa-arrow-right-long"></i>
                   </span>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
     </main>
-
-    <!-- 4. Quick Consultation Booking Modal -->
-    <q-dialog v-model="isBookingModalOpen">
-      <q-card class="booking-dialog-card paper-card">
-        <div class="dialog-header">
-          <div class="dialog-title-wrap">
-            <span class="sub-badge font-chinese">喜事・預約諮詢</span>
-            <h3 class="dialog-title font-serif">Đăng Ký Tư Vấn Dịch Vụ</h3>
-            <p class="dialog-subtitle font-serif">
-              {{ service?.name }}
-            </p>
-          </div>
-          <q-btn icon="fa-solid fa-xmark" flat round dense v-close-popup class="close-btn" />
-        </div>
-
-        <q-form @submit.prevent="handleBookingSubmit" class="booking-form">
-          <div class="form-group">
-            <label class="form-label" for="book-name">Họ và tên quý khách <span class="req">*</span></label>
-            <q-input
-              id="book-name"
-              v-model="bookingForm.fullName"
-              outlined
-              dense
-              placeholder="Ví dụ: Nguyễn Văn A & Trần Thị B"
-              class="vintage-input"
-              :rules="[val => !!val || 'Vui lòng nhập họ và tên']"
-              lazy-rules
-            >
-              <template #prepend>
-                <q-icon name="fa-regular fa-user" size="16px" class="input-icon" />
-              </template>
-            </q-input>
-          </div>
-
-          <div class="form-row-grid">
-            <div class="form-group">
-              <label class="form-label" for="book-phone">Số điện thoại / Zalo <span class="req">*</span></label>
-              <q-input
-                id="book-phone"
-                v-model="bookingForm.phone"
-                type="tel"
-                outlined
-                dense
-                placeholder="0901234567"
-                class="vintage-input"
-                :rules="[val => !!val || 'Vui lòng nhập số điện thoại']"
-                lazy-rules
-              >
-                <template #prepend>
-                  <q-icon name="fa-solid fa-phone" size="16px" class="input-icon" />
-                </template>
-              </q-input>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="book-date">Ngày dự kiến chụp / cưới</label>
-              <q-input
-                id="book-date"
-                v-model="bookingForm.weddingDate"
-                type="date"
-                outlined
-                dense
-                class="vintage-input"
-              >
-                <template #prepend>
-                  <q-icon name="fa-regular fa-calendar" size="16px" class="input-icon" />
-                </template>
-              </q-input>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="book-email">Địa chỉ Email</label>
-            <q-input
-              id="book-email"
-              v-model="bookingForm.email"
-              type="email"
-              outlined
-              dense
-              placeholder="contact@example.com"
-              class="vintage-input"
-            >
-              <template #prepend>
-                <q-icon name="fa-regular fa-envelope" size="16px" class="input-icon" />
-              </template>
-            </q-input>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="book-note">Ghi chú hoặc yêu cầu đặc biệt</label>
-            <q-input
-              id="book-note"
-              v-model="bookingForm.note"
-              type="textarea"
-              outlined
-              rows="3"
-              placeholder="Ví dụ: Muốn chụp ngoại cảnh tone màu film Hong Kong 90s, thuê thêm 1 váy dạ hội..."
-              class="vintage-input textarea-input"
-            />
-          </div>
-
-          <div class="dialog-actions">
-            <q-btn
-              type="submit"
-              :loading="isSubmittingBooking"
-              class="btn-vintage full-width font-serif btn-dialog-submit"
-              unelevated
-              no-caps
-            >
-              <template #loading>
-                <q-spinner-dots size="20px" />
-              </template>
-              <span>Gửi Yêu Cầu Tư Vấn</span>
-            </q-btn>
-          </div>
-        </q-form>
-      </q-card>
-    </q-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, reactive } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import VintageLoading from '@/components/common/VintageLoading.vue'
+import ItemReviewsSection from '@/components/user/common/ItemReviewsSection.vue'
+import { useBookingCartStore } from '@/stores/bookingCartStore'
 import serviceService from '@/services/serviceService'
 import type { ServiceDetailResponse } from '@/types/service'
 
 const route = useRoute()
 const router = useRouter()
 const $q = useQuasar()
+const cartStore = useBookingCartStore()
 
-// State
 const service = ref<ServiceDetailResponse | null>(null)
 const isLoading = ref(true)
 const isOtherLoading = ref(false)
 const error = ref('')
 const isCopied = ref(false)
 
-// Booking Modal State
-const isBookingModalOpen = ref(false)
-const isSubmittingBooking = ref(false)
-const bookingForm = reactive({
-  fullName: '',
-  phone: '',
-  email: '',
-  weddingDate: '',
-  note: ''
-})
-
 const defaultServiceImg = 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1200&auto=format&fit=crop'
 
-// Computed Pagination
 const totalOtherPages = computed(() => {
   if (!service.value || !service.value.otherPageSize) return 1
   return Math.ceil(service.value.otherTotal / service.value.otherPageSize) || 1
 })
 
-// Format helpers
 const formatCurrency = (val: number | undefined) => {
   if (!val) return '0 ₫'
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val)
@@ -463,7 +310,6 @@ const formatDuration = (minutes: number | undefined | null) => {
   return `${minutes} phút`
 }
 
-// Fetch Main Service Details
 const fetchService = async (slug: string, page = 1) => {
   isLoading.value = true
   error.value = ''
@@ -482,7 +328,6 @@ const fetchService = async (slug: string, page = 1) => {
   }
 }
 
-// Mini Pagination for Other Services
 const changeOtherPage = async (page: number) => {
   if (!service.value || isOtherLoading.value) return
   if (page < 1 || page > totalOtherPages.value) return
@@ -502,12 +347,10 @@ const changeOtherPage = async (page: number) => {
   }
 }
 
-// Navigation
 const navigateToService = async (targetSlug: string) => {
   await router.push(`/dich-vu/${targetSlug}`)
 }
 
-// Share Link
 const copyShareLink = async () => {
   try {
     await navigator.clipboard.writeText(window.location.href)
@@ -532,32 +375,44 @@ const copyShareLink = async () => {
   }
 }
 
-// Booking Modal Actions
-const openBookingModal = () => {
-  isBookingModalOpen.value = true
+const addServiceToCart = () => {
+  if (!service.value) return
+  cartStore.addService({
+    serviceId: service.value.serviceId,
+    name: service.value.name,
+    slug: service.value.slug,
+    price: service.value.price,
+    imageUrl: service.value.imageUrl
+  })
+  $q.notify({
+    type: 'positive',
+    message: `Đã thêm "${service.value.name}" vào giỏ đặt lịch!`,
+    position: 'top',
+    timeout: 3000,
+    actions: [
+      {
+        label: 'Đặt lịch ngay',
+        color: 'white',
+        handler: () => {
+          void router.push('/dat-lich')
+        }
+      }
+    ]
+  })
 }
 
-const handleBookingSubmit = () => {
-  isSubmittingBooking.value = true
-  setTimeout(() => {
-    isSubmittingBooking.value = false
-    isBookingModalOpen.value = false
-    $q.notify({
-      type: 'positive',
-      message: 'Gửi yêu cầu tư vấn thành công! Hỷ Sự Studio sẽ liên hệ quý khách trong vòng 24h.',
-      position: 'top',
-      timeout: 4000,
-      icon: 'fa-solid fa-circle-check'
-    })
-    bookingForm.fullName = ''
-    bookingForm.phone = ''
-    bookingForm.email = ''
-    bookingForm.weddingDate = ''
-    bookingForm.note = ''
-  }, 900)
+const bookServiceNow = async () => {
+  if (!service.value) return
+  cartStore.addService({
+    serviceId: service.value.serviceId,
+    name: service.value.name,
+    slug: service.value.slug,
+    price: service.value.price,
+    imageUrl: service.value.imageUrl
+  })
+  await router.push('/dat-lich')
 }
 
-// Lifecycle & Watchers
 onMounted(() => {
   const slug = route.params.slug as string
   if (slug) {
@@ -581,66 +436,12 @@ watch(
   min-height: 80vh;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  padding-bottom: 70px;
 }
 
-// 1. Loading & Error States
-.service-loading-state,
-.service-error-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 480px;
-  text-align: center;
-  padding: 60px 20px;
-
-  .loading-text {
-    font-size: 1.2rem;
-    color: var(--color-ink-soft);
-    margin-top: 16px;
-    letter-spacing: 0.5px;
-  }
-}
-
-.error-box {
-  max-width: 520px;
-  padding: 44px 32px;
-  text-align: center;
-
-  .error-icon {
-    font-size: 2.8rem;
-    color: var(--color-burgundy);
-    margin-bottom: 16px;
-  }
-
-  .error-title {
-    font-size: 1.8rem;
-    margin: 0 0 10px 0;
-    color: var(--color-ink);
-  }
-
-  .error-desc {
-    color: var(--color-muted);
-    font-size: 0.95rem;
-    margin-bottom: 24px;
-    line-height: 1.6;
-  }
-
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 22px;
-    text-decoration: none;
-  }
-}
-
-// 2. Breadcrumb Bar
-.service-breadcrumb-bar {
+.page-breadcrumb-bar {
   background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border);
-  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
 
   .breadcrumb-inner {
     display: flex;
@@ -650,28 +451,19 @@ watch(
     gap: 12px;
   }
 
-  .breadcrumb-trail {
-    .current-crumb {
-      max-width: 280px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-
   .share-link-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: none;
+    gap: 7px;
+    background: transparent;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
-    background-color: var(--color-paper);
-    color: var(--color-ink-soft);
-    font-size: 0.82rem;
     padding: 6px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--color-ink-soft);
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.2s ease;
 
     &:hover {
       border-color: var(--color-burgundy);
@@ -680,442 +472,342 @@ watch(
   }
 }
 
-// 3. Hero Section (Editorial Split)
+// Hero Split
 .service-hero-section {
-  padding: 50px 0 60px 0;
-  border-bottom: 1px solid var(--color-border);
+  padding: clamp(36px, 5vw, 68px) 0;
+  border-bottom: 1px solid var(--color-border-light);
 
   .service-hero-grid {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 48px;
-    align-items: center;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 5vw, 68px);
+    align-items: start;
 
     @media (max-width: 960px) {
       grid-template-columns: 1fr;
-      gap: 36px;
     }
   }
 }
 
-// Left Poster
-.hero-poster-wrapper {
-  .poster-frame {
-    padding: 16px;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    box-shadow: 0 12px 32px rgba(36, 36, 33, 0.08);
+.hero-poster {
+  margin: 0;
+  padding: 14px;
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+
+  .poster-image-box {
     position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+    background-color: var(--color-paper-dark);
 
-    .film-stamp-badge {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 0 4px;
-
-      .stamp-chinese {
-        font-size: 0.85rem;
-        letter-spacing: 1.5px;
-        color: var(--color-burgundy);
-        font-weight: 600;
-      }
-
-      .stamp-meta {
-        font-size: 0.76rem;
-        color: var(--color-muted);
-        letter-spacing: 1px;
-      }
-    }
-
-    .poster-image-box {
+    .poster-img {
       width: 100%;
-      aspect-ratio: 4 / 3.4;
-      overflow: hidden;
-      background-color: var(--color-paper-dark);
-      border: 1px solid var(--color-border);
-
-      .poster-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-
-        &:hover {
-          transform: scale(1.04);
-        }
-      }
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .poster-footer-caption {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: 14px;
-      font-size: 0.76rem;
-      letter-spacing: 1.5px;
-      color: var(--color-muted);
-
-      .dot {
-        color: var(--color-burgundy);
-      }
-    }
-  }
-}
-
-// Right Info
-.hero-info-wrapper {
-  .service-top-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-
-    .chinese-seal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
+    .poster-seal {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
       background-color: var(--color-burgundy);
-      color: #FAF7F0;
-      font-size: 0.8rem;
-      border-radius: 2px;
-    }
-
-    .badge-text {
-      font-size: 0.82rem;
-      letter-spacing: 2px;
-      color: var(--color-burgundy);
-      font-weight: 600;
+      color: var(--color-ivory-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
     }
   }
 
-  .service-main-title {
-    font-size: 2.3rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--color-ink);
-    margin: 0 0 20px 0;
-
-    @media (max-width: 600px) {
-      font-size: 1.8rem;
-    }
-  }
-
-  .service-meta-strip {
+  .poster-caption {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-    gap: 12px;
+    padding: 12px 2px 2px;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--color-muted);
 
-    .meta-strip-item {
+    .cap-hanzi {
+      color: var(--color-burgundy);
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.hero-info {
+  .service-kicker {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--color-burgundy);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .service-main-title {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--color-ink);
+    margin: 0 0 24px;
+  }
+
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 24px;
+
+    .spec-cell {
+      padding: 16px 16px 16px 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
 
-      .meta-strip-label {
-        font-size: 0.76rem;
-        color: var(--color-muted);
+      .spec-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        color: var(--color-muted);
       }
 
-      .meta-strip-value {
-        font-size: 1.05rem;
+      .spec-val {
+        font-size: 0.96rem;
+        font-weight: 500;
         color: var(--color-ink);
-        font-weight: 600;
-
-        &.price {
-          font-size: 1.4rem;
-          color: var(--color-burgundy);
-        }
-
-        &.booking-highlight {
-          color: var(--color-red-soft, #A8443E);
-        }
       }
-    }
 
-    .meta-strip-divider {
-      width: 1px;
-      height: 36px;
-      background-color: var(--color-border);
-
-      @media (max-width: 600px) {
-        display: none;
+      .spec-price {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--color-burgundy);
+        line-height: 1.1;
       }
     }
   }
 
-  .service-desc-box {
-    margin-bottom: 28px;
-    position: relative;
-    padding-left: 18px;
-    border-left: 2px solid var(--color-burgundy);
-
-    .quote-mark {
-      font-size: 2.2rem;
-      line-height: 1;
-      color: var(--color-burgundy);
-      opacity: 0.4;
-      margin-bottom: -10px;
-    }
-
-    .service-desc-text {
-      font-size: 1.02rem;
-      line-height: 1.75;
-      color: var(--color-ink-soft);
-      margin: 0;
-    }
+  .service-desc-text {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--color-ink-soft);
+    margin: 0 0 28px;
+    padding-left: 16px;
+    border-left: 2px solid var(--color-amber);
   }
 
   .hero-actions-row {
     display: flex;
-    align-items: center;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 
-    .btn-booking-cta {
-      height: 48px;
-      padding: 0 28px;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
+    .btn-booking-cta,
+    .btn-cart-cta {
+      padding: 12px 24px;
+      font-size: 0.88rem;
       font-weight: 500;
-    }
-
-    .btn-contact-cta {
-      height: 48px;
-      padding: 0 24px;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
     }
   }
 
   .consultation-note {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    color: var(--color-muted);
-
-    .diamond-icon {
-      color: var(--color-burgundy);
-      font-size: 0.75rem;
-    }
-  }
-}
-
-// 4. Section Title General
-.section-title-wrap {
-  text-align: center;
-  margin-bottom: 38px;
-
-  .sub-title {
-    display: inline-block;
+    gap: 9px;
     font-size: 0.82rem;
-    letter-spacing: 2px;
-    color: var(--color-burgundy);
-    margin-bottom: 6px;
-    font-weight: 600;
-  }
+    color: var(--color-muted);
+    margin: 0;
 
-  .main-title {
-    font-size: 1.85rem;
-    color: var(--color-ink);
-    margin: 0 0 10px 0;
-  }
-
-  .title-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    &::before,
-    &::after {
-      content: '';
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--color-border), transparent);
-    }
-
-    .diamond {
-      color: var(--color-burgundy);
-      font-size: 0.75rem;
+    .note-icon {
+      color: var(--color-amber);
     }
   }
 }
 
-// 5. Highlights Grid
-.service-highlights-section {
-  padding: 60px 0;
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border);
+// Section Headings
+.section-head {
+  margin-bottom: 36px;
 
-  .highlights-grid {
+  .section-kicker {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--color-burgundy);
+    font-weight: 600;
+    margin-bottom: 10px;
+
+    &.dark {
+      color: var(--color-amber);
+    }
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+    font-weight: 500;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.14;
+
+    &.dark {
+      color: var(--color-ivory-on-dark);
+    }
+  }
+}
+
+// 4 Commitments Ledger
+.commitments-section {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background-color: var(--color-paper-silk);
+  border-bottom: 1px solid var(--color-border-light);
+
+  .commitments-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       grid-template-columns: 1fr;
     }
   }
 
-  .highlight-card {
-    padding: 24px 20px;
-    background-color: var(--color-paper);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    text-align: center;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+  .commitment-cell {
+    padding: 30px 24px;
+    background-color: var(--color-paper-light);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
 
-    &:hover {
-      transform: translateY(-4px);
-      border-color: var(--color-burgundy);
-    }
-
-    .highlight-icon {
+    .cell-hanzi {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: rgba(142, 41, 41, 0.08);
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--color-burgundy);
       color: var(--color-burgundy);
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-      border: 1px solid rgba(142, 41, 41, 0.2);
+      font-size: 1.1rem;
+      margin-bottom: 18px;
     }
 
-    .highlight-title {
-      font-size: 1.15rem;
-      font-weight: 600;
+    .cell-title {
+      font-size: 1.35rem;
+      font-weight: 500;
       color: var(--color-ink);
-      margin: 0 0 8px 0;
+      margin: 0 0 10px;
     }
 
-    .highlight-desc {
-      font-size: 0.88rem;
-      line-height: 1.6;
+    .cell-desc {
+      font-size: 0.86rem;
+      line-height: 1.68;
       color: var(--color-ink-soft);
       margin: 0;
     }
   }
 }
 
-// 6. Workflow Timeline
-.service-workflow-section {
-  padding: 60px 0;
-  border-bottom: 1px solid var(--color-border);
+// Darkroom Workflow
+.workflow-dark-section {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background-color: var(--color-film-dark);
+  color: var(--color-ivory-on-dark);
 
-  .timeline-steps-grid {
+  .workflow-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    position: relative;
+    gap: 28px;
+    border-top: 1px solid rgba(244, 239, 229, 0.16);
+    padding-top: 32px;
 
     @media (max-width: 960px) {
       grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       grid-template-columns: 1fr;
-      gap: 24px;
     }
   }
 
-  .timeline-step-item {
-    position: relative;
-    padding: 24px;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-
-    .step-badge {
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--color-burgundy);
-      opacity: 0.8;
-      margin-bottom: 8px;
+  .workflow-step {
+    .step-num {
+      display: block;
+      font-size: 2.3rem;
+      font-weight: 500;
+      color: var(--color-amber);
+      line-height: 1;
+      margin-bottom: 14px;
     }
 
     .step-title {
-      font-size: 1.15rem;
-      color: var(--color-ink);
-      margin: 0 0 8px 0;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-ivory-on-dark);
+      margin: 0 0 8px;
     }
 
     .step-desc {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--color-ink-soft);
+      font-size: 0.86rem;
+      line-height: 1.68;
+      color: var(--color-muted-on-dark);
       margin: 0;
     }
   }
 }
 
-// 7. Other Services Section
+// Other Services
 .other-services-section {
-  padding: 60px 0;
+  padding: clamp(56px, 7vw, 88px) 0;
+  background-color: var(--color-paper-silk);
+  border-top: 1px solid var(--color-border-light);
 
-  .section-header-row {
+  .other-head-row {
     display: flex;
-    justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 32px;
+    justify-content: space-between;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 16px;
+    margin-bottom: 32px;
 
-    .sub-title {
-      font-size: 0.82rem;
-      letter-spacing: 2px;
-      color: var(--color-burgundy);
+    .section-kicker {
       display: block;
-      margin-bottom: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--color-burgundy);
+      font-weight: 600;
+      margin-bottom: 8px;
     }
 
-    .main-title {
-      font-size: 1.85rem;
-      color: var(--color-ink);
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 500;
       margin: 0;
+      color: var(--color-ink);
     }
   }
 
   .other-pagination-controls {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 
     .btn-nav-arrow {
       width: 36px;
       height: 36px;
+      background-color: var(--color-paper-light);
+      border: 1px solid var(--color-border);
+      color: var(--color-ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xs);
-      background-color: var(--color-paper-light);
-      color: var(--color-ink);
       cursor: pointer;
       transition: all 0.2s ease;
 
@@ -1125,15 +817,15 @@ watch(
       }
 
       &:disabled {
-        opacity: 0.4;
+        opacity: 0.35;
         cursor: not-allowed;
       }
     }
 
     .pagination-indicator {
-      font-size: 0.88rem;
-      color: var(--color-muted);
-      padding: 0 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: var(--color-ink-soft);
     }
   }
 
@@ -1144,215 +836,115 @@ watch(
     transition: opacity 0.25s ease;
 
     &.loading-dim {
-      opacity: 0.5;
-      pointer-events: none;
+      opacity: 0.55;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       grid-template-columns: 1fr;
     }
   }
 
-  .other-service-card {
-    cursor: pointer;
-    overflow: hidden;
-    padding: 16px;
+  .other-card {
     background-color: var(--color-paper-light);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-
-    &:hover {
-      transform: translateY(-4px);
-      border-color: var(--color-burgundy);
-      box-shadow: 0 8px 24px rgba(36, 36, 33, 0.08);
-
-      .other-img {
-        transform: scale(1.05);
-      }
-
-      .other-title {
-        color: var(--color-burgundy);
-      }
-
-      .other-link {
-        color: var(--color-burgundy);
-        i {
-          transform: translateX(4px);
-        }
-      }
-    }
+    cursor: pointer;
+    transition: border-color 0.25s ease, transform 0.25s ease;
 
     .other-img-box {
-      width: 100%;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      background-color: var(--color-paper-dark);
-      border: 1px solid var(--color-border);
-      margin-bottom: 12px;
+      border-bottom: 1px solid var(--color-border-light);
 
       .other-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.5s ease;
       }
     }
 
     .other-card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      padding: 18px 20px;
 
       .other-title {
-        font-size: 1.15rem;
-        font-weight: 600;
+        font-size: 1.35rem;
+        font-weight: 500;
         color: var(--color-ink);
-        margin: 0;
+        margin: 0 0 12px;
         transition: color 0.2s ease;
       }
 
       .other-footer {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        margin-top: 4px;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--color-border-light);
 
         .other-price {
-          font-size: 0.95rem;
+          font-size: 1.25rem;
           font-weight: 600;
           color: var(--color-burgundy);
         }
 
         .other-link {
-          font-size: 0.82rem;
+          font-size: 0.78rem;
           color: var(--color-ink-soft);
           display: inline-flex;
           align-items: center;
-          gap: 4px;
-          transition: color 0.2s ease;
-
-          i {
-            transition: transform 0.2s ease;
-          }
+          gap: 6px;
         }
+      }
+    }
+
+    &:hover {
+      border-color: var(--color-burgundy);
+      transform: translateY(-2px);
+
+      .other-img-box .other-img {
+        transform: scale(1.04);
+      }
+
+      .other-title,
+      .other-link {
+        color: var(--color-burgundy);
       }
     }
   }
 }
 
-// 8. Booking Consultation Dialog
-.booking-dialog-card {
-  width: 100%;
-  max-width: 520px;
-  background-color: var(--color-paper-light) !important;
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-xs) !important;
-  padding: 32px 28px;
+.service-error-state {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  .dialog-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 20px;
+  .error-box {
+    max-width: 480px;
+    padding: 44px 36px;
+    text-align: center;
+    background-color: var(--color-paper-light);
+    border: 1px solid var(--color-border);
 
-    .sub-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 2px;
+    .error-icon {
+      font-size: 2rem;
       color: var(--color-burgundy);
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .dialog-title {
-      font-size: 1.6rem;
-      color: var(--color-ink);
-      margin: 0 0 4px 0;
-    }
-
-    .dialog-subtitle {
-      font-size: 0.9rem;
-      color: var(--color-burgundy);
-      margin: 0;
-      font-style: italic;
-    }
-
-    .close-btn {
-      color: var(--color-muted);
-      &:hover {
-        color: var(--color-ink);
-      }
-    }
-  }
-
-  .booking-form {
-    .form-group {
       margin-bottom: 14px;
-
-      .form-label {
-        display: block;
-        font-size: 0.84rem;
-        font-weight: 500;
-        color: var(--color-ink);
-        margin-bottom: 4px;
-
-        .req {
-          color: var(--color-burgundy);
-        }
-      }
     }
 
-    .form-row-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-
-      @media (max-width: 500px) {
-        grid-template-columns: 1fr;
-      }
+    .error-title {
+      font-size: 1.55rem;
+      margin: 0 0 8px;
     }
 
-    :deep(.vintage-input) {
-      .q-field__control {
-        border-radius: var(--radius-xs) !important;
-        background-color: var(--color-paper) !important;
-        border-color: var(--color-border) !important;
-        height: 42px;
-        transition: all 0.25s ease;
-
-        &:hover {
-          border-color: var(--color-border-dark) !important;
-        }
-      }
-
-      &.q-field--focused .q-field__control {
-        border-color: var(--color-burgundy) !important;
-        box-shadow: 0 0 0 2px rgba(142, 41, 41, 0.12) !important;
-      }
-
-      .input-icon {
-        color: var(--color-muted);
-      }
-
-      &.textarea-input .q-field__control {
-        height: auto;
-      }
-    }
-
-    .dialog-actions {
-      margin-top: 20px;
-
-      .btn-dialog-submit {
-        height: 44px;
-        font-size: 0.96rem;
-        letter-spacing: 0.5px;
-      }
+    .error-desc {
+      color: var(--color-ink-soft);
+      font-size: 0.9rem;
+      margin: 0 0 24px;
     }
   }
 }

@@ -1,248 +1,371 @@
 <template>
-  <div class="floating-contact-widget">
-    <!-- 1. Chatbot AI Icon -->
-    <div class="floating-item chatbot-btn" title="Trợ lý AI Hỷ Sự">
-      <div class="icon-circle">
-        <i class="fa-solid fa-robot"></i>
-        <span class="online-status-dot"></span>
+  <div class="concierge-widget">
+    <!-- Quick Chatbot Panel -->
+    <transition name="menu-pop">
+      <div v-if="isChatOpen" class="chatbot-panel" role="dialog" aria-label="Trợ lý AI Hỷ Sự">
+        <div class="chat-head">
+          <div class="chat-head-info">
+            <span class="chat-avatar"><i class="fa-solid fa-robot"></i></span>
+            <div>
+              <strong class="chat-title font-serif">Trợ lý AI Hỷ Sự</strong>
+              <span class="chat-status">Sẵn sàng hỗ trợ</span>
+            </div>
+          </div>
+          <button type="button" class="chat-close" aria-label="Đóng khung chat" @click="isChatOpen = false">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="chat-body">
+          <p class="chat-greeting">
+            Xin chào hai bạn! Tôi là trợ lý Hỷ Sự Studio. Hai bạn đang muốn tìm hiểu nội dung nào cho ngày trọng đại?
+          </p>
+          <div class="chat-quick-links">
+            <router-link to="/goi-cuoi" class="quick-pill" @click="isChatOpen = false">
+              Xem bảng giá gói cưới
+            </router-link>
+            <router-link to="/album" class="quick-pill" @click="isChatOpen = false">
+              Xem album ảnh cưới 90s
+            </router-link>
+            <router-link to="/dat-lich" class="quick-pill" @click="isChatOpen = false">
+              Đặt lịch hẹn tại Studio
+            </router-link>
+            <router-link to="/lien-he" class="quick-pill" @click="isChatOpen = false">
+              Nhận tư vấn trực tiếp
+            </router-link>
+          </div>
+        </div>
       </div>
-      <span class="floating-tooltip font-serif">Chatbot AI</span>
+    </transition>
+
+    <!-- Contact Channels Popover -->
+    <transition name="menu-pop">
+      <div v-if="isContactOpen" class="concierge-menu" role="menu">
+        <a href="tel:+84912345678" class="concierge-link" role="menuitem">
+          <i class="fa-solid fa-phone"></i>
+          <span>Gọi 0912 345 678</span>
+        </a>
+        <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="concierge-link" role="menuitem">
+          <i class="fa-regular fa-comment-dots"></i>
+          <span>Nhắn Zalo Studio</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="concierge-link" role="menuitem">
+          <i class="fa-brands fa-facebook-f"></i>
+          <span>Facebook</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="concierge-link" role="menuitem">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </a>
+        <router-link to="/lien-he" class="concierge-link" role="menuitem" @click="isContactOpen = false">
+          <i class="fa-regular fa-envelope"></i>
+          <span>Đặt lịch tư vấn</span>
+        </router-link>
+      </div>
+    </transition>
+
+    <!-- Stacked Floating Buttons: Chatbot AI on top, 囍 Concierge Seal below -->
+    <div class="floating-stack">
+      <div class="btn-wrap">
+        <span class="btn-tooltip font-serif">Trợ lý AI Hỷ Sự</span>
+        <button
+          type="button"
+          class="floating-circle chatbot-trigger"
+          :aria-expanded="isChatOpen"
+          aria-label="Mở Trợ lý AI Hỷ Sự"
+          @click="toggleChat"
+        >
+          <i v-if="!isChatOpen" class="fa-solid fa-robot"></i>
+          <i v-else class="fa-solid fa-xmark"></i>
+          <span class="online-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="btn-wrap">
+        <span class="btn-tooltip font-serif">Liên hệ nhanh</span>
+        <button
+          type="button"
+          class="floating-circle seal-trigger"
+          :aria-expanded="isContactOpen"
+          aria-label="Mở kênh liên hệ nhanh Hỷ Sự Studio"
+          @click="toggleContact"
+        >
+          <span v-if="!isContactOpen" class="trigger-seal font-chinese">囍</span>
+          <i v-else class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
     </div>
-
-    <!-- 2. Zalo Icon -->
-    <a
-      href="https://zalo.me"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="floating-item zalo-btn"
-      title="Chat qua Zalo"
-    >
-      <div class="icon-circle">
-        <svg viewBox="0 0 48 48" class="zalo-svg" width="22" height="22" fill="currentColor">
-          <path
-            d="M24 4C12.95 4 4 12.06 4 22c0 5.6 2.89 10.6 7.42 13.98-.38 2.83-1.68 6.42-1.74 6.57-.16.42.06.88.48 1 .15.04.3.05.45.02 3.86-.75 8.16-2.58 10.36-3.64C22.04 40.28 23.01 40.33 24 40.33c11.05 0 20-8.06 20-18S35.05 4 24 4z"
-          />
-        </svg>
-      </div>
-      <span class="floating-tooltip font-serif">Zalo Studio</span>
-    </a>
-
-    <!-- 3. Facebook Messenger / Facebook Icon -->
-    <a
-      href="https://facebook.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="floating-item facebook-btn"
-      title="Facebook Hỷ Sự Studio"
-    >
-      <div class="icon-circle">
-        <i class="fa-brands fa-facebook-f"></i>
-      </div>
-      <span class="floating-tooltip font-serif">Facebook</span>
-    </a>
-
-    <!-- 4. Instagram Icon -->
-    <a
-      href="https://instagram.com"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="floating-item instagram-btn"
-      title="Instagram Hỷ Sự Studio"
-    >
-      <div class="icon-circle">
-        <i class="fa-brands fa-instagram"></i>
-      </div>
-      <span class="floating-tooltip font-serif">Instagram</span>
-    </a>
   </div>
 </template>
 
 <script setup lang="ts">
-// Currently visual only, ready for future chat modal/integrations
+import { ref } from 'vue'
+
+const isChatOpen = ref(false)
+const isContactOpen = ref(false)
+
+function toggleChat() {
+  isChatOpen.value = !isChatOpen.value
+  if (isChatOpen.value) isContactOpen.value = false
+}
+
+function toggleContact() {
+  isContactOpen.value = !isContactOpen.value
+  if (isContactOpen.value) isChatOpen.value = false
+}
 </script>
 
 <style lang="scss" scoped>
-.floating-contact-widget {
+.concierge-widget {
   position: fixed;
-  right: 24px;
+  right: 26px;
   bottom: 28px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
-  z-index: 999;
-  pointer-events: auto;
+  z-index: 950;
 
   @media (max-width: 600px) {
-    right: 14px;
+    right: 16px;
     bottom: 20px;
-    gap: 10px;
   }
 }
 
-.floating-item {
+.floating-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.btn-wrap {
   position: relative;
   display: flex;
   align-items: center;
-  text-decoration: none;
-  cursor: pointer;
-  outline: none;
-  user-select: none;
 
-  &:hover {
-    .icon-circle {
-      transform: translateY(-3px) scale(1.08);
-      box-shadow: 0 8px 22px rgba(36, 36, 33, 0.22);
-    }
-
-    .floating-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(0);
-    }
-  }
-
-  &:active .icon-circle {
-    transform: translateY(0) scale(0.96);
+  &:hover .btn-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
   }
 }
 
-.icon-circle {
+.btn-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  white-space: nowrap;
+  background-color: var(--color-film-dark);
+  color: var(--color-ivory-on-dark);
+  font-size: 0.84rem;
+  padding: 5px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(201, 138, 58, 0.35);
+  box-shadow: 0 6px 18px rgba(17, 34, 32, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.floating-circle {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  box-shadow: 0 4px 14px rgba(36, 36, 33, 0.14);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-paper-light);
-  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 1.08rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 8px 24px rgba(17, 34, 32, 0.24);
 
-  @media (max-width: 600px) {
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
+  &:hover {
+    transform: translateY(-2px);
   }
 }
 
-// 1. Chatbot button style (Burgundy luxury highlight)
-.chatbot-btn {
-  .icon-circle {
-    background-color: var(--color-burgundy);
-    color: #FAF7F0;
-    border-color: var(--color-burgundy-dark);
-    box-shadow: 0 6px 18px rgba(142, 41, 41, 0.3);
+.chatbot-trigger {
+  background-color: var(--color-film-dark);
+  color: var(--color-ivory-on-dark);
+  border: 1px solid rgba(201, 138, 58, 0.65);
+
+  &:hover {
+    background-color: var(--color-film-teal);
+    border-color: var(--color-amber);
   }
 
-  .online-status-dot {
+  .online-dot {
     position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 10px;
-    height: 10px;
+    top: 3px;
+    right: 3px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background-color: #2ECC71;
-    border: 2px solid #FAF7F0;
-    box-shadow: 0 0 6px rgba(46, 204, 113, 0.8);
-    animation: statusPulse 2s infinite ease-in-out;
+    background-color: #2ecc71;
+    border: 2px solid var(--color-film-dark);
   }
 }
 
-// 2. Zalo button style
-.zalo-btn {
-  .icon-circle {
-    background-color: #FAF7F0;
-    color: #0068FF;
-    border-color: #0068FF33;
+.seal-trigger {
+  background-color: var(--color-burgundy);
+  color: #F7F3EB;
+  border: 1px solid rgba(247, 243, 235, 0.35);
 
-    &:hover {
-      background-color: #0068FF;
-      color: #FFFFFF;
-      border-color: #0068FF;
-    }
+  .trigger-seal {
+    font-size: 1.15rem;
+    line-height: 1;
   }
 
-  .zalo-svg {
-    fill: currentColor;
+  &:hover {
+    background-color: var(--color-burgundy-dark);
   }
 }
 
-// 3. Facebook button style
-.facebook-btn {
-  .icon-circle {
-    background-color: #FAF7F0;
-    color: #1877F2;
-    border-color: #1877F233;
-
-    &:hover {
-      background-color: #1877F2;
-      color: #FFFFFF;
-      border-color: #1877F2;
-    }
-  }
-}
-
-// 4. Instagram button style
-.instagram-btn {
-  .icon-circle {
-    background-color: #FAF7F0;
-    color: #E1306C;
-    border-color: #E1306C33;
-
-    &:hover {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      color: #FFFFFF;
-      border-color: transparent;
-    }
-  }
-}
-
-// Tooltip analog label on the left of each icon
-.floating-tooltip {
-  position: absolute;
-  right: calc(100% + 12px);
-  white-space: nowrap;
-  background-color: var(--color-ink);
-  color: #FAF7F0;
-  font-size: 0.82rem;
-  letter-spacing: 0.5px;
-  padding: 5px 10px;
+.concierge-menu {
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(8px);
-  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-  pointer-events: none;
+  padding: 6px;
+  min-width: 200px;
+  box-shadow: 0 14px 36px rgba(17, 34, 32, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: -4px;
-    transform: translateY(-50%);
-    border-width: 4px 0 4px 4px;
-    border-style: solid;
-    border-color: transparent transparent transparent var(--color-ink);
+.concierge-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  border-radius: var(--radius-xs);
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  i {
+    width: 16px;
+    text-align: center;
+    color: var(--color-burgundy);
+    font-size: 0.88rem;
   }
 
-  @media (max-width: 600px) {
-    display: none; // Hide tooltips on mobile touch screens
+  &:hover {
+    background-color: var(--color-paper-silk);
+    color: var(--color-burgundy);
   }
 }
 
-@keyframes statusPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
+// Vintage Chatbot Popover Panel
+.chatbot-panel {
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 16px 40px rgba(17, 34, 32, 0.2);
+  overflow: hidden;
+}
+
+.chat-head {
+  background-color: var(--color-film-dark);
+  color: var(--color-ivory-on-dark);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201, 138, 58, 0.3);
+
+  .chat-head-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.8;
+
+  .chat-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-burgundy);
+    color: #F7F3EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
   }
+
+  .chat-title {
+    display: block;
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+
+  .chat-status {
+    font-size: 0.72rem;
+    color: var(--color-amber);
+  }
+
+  .chat-close {
+    border: none;
+    background: none;
+    color: var(--color-muted-on-dark);
+    cursor: pointer;
+    padding: 4px;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+}
+
+.chat-body {
+  padding: 14px;
+
+  .chat-greeting {
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+
+  .chat-quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .quick-pill {
+    display: block;
+    padding: 8px 12px;
+    font-size: 0.83rem;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xs);
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-burgundy);
+      color: var(--color-burgundy);
+    }
+  }
+}
+
+.menu-pop-enter-active,
+.menu-pop-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-pop-enter-from,
+.menu-pop-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
 }
 </style>
