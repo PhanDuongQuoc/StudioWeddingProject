@@ -1,16 +1,5 @@
 <template>
   <div class="admin-cms-page">
-    <div class="cms-top-bar">
-      <div>
-        <h2 class="cms-heading font-serif">Quản Lý Gói Cưới Trọn Gói</h2>
-        <p class="cms-sub">Tạo và chỉnh sửa các gói cưới, ảnh bìa, mức giá ưu đãi và cấu hình danh sách dịch vụ đi kèm.</p>
-      </div>
-      <button type="button" class="btn-primary-cms" @click="openDialog(null)">
-        <i class="fa-solid fa-plus"></i>
-        <span>Tạo Gói Cưới</span>
-      </button>
-    </div>
-
     <AdminDataTableShell
       v-model:search="filters.search"
       search-placeholder="Tìm tên gói cưới hoặc slug..."
@@ -28,6 +17,19 @@
       @update:page="changePage"
       @update:page-size="changePageSize"
     >
+      <template #header>
+        <div class="cms-top-bar">
+          <div>
+            <h2 class="cms-heading font-serif">Quản Lý Gói Cưới Trọn Gói</h2>
+            <p class="cms-sub">Tạo và chỉnh sửa các gói cưới, ảnh bìa, mức giá ưu đãi và cấu hình danh sách dịch vụ đi kèm.</p>
+          </div>
+          <button type="button" class="btn-primary-cms" @click="openDialog(null)">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tạo Gói Cưới</span>
+          </button>
+        </div>
+      </template>
+
       <template #filters>
         <select v-model="filters.status" class="pill-filter" @change="applyFilters">
           <option value="ALL">Tất cả trạng thái</option>
@@ -413,7 +415,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 
   .cms-heading {
     margin: 0;
@@ -626,15 +628,29 @@ onMounted(() => {
 .cms-input {
   width: 100%;
   padding: 9px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  border: 1px solid #dfd9cf;
+  border-radius: 8px;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
   background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:focus {
     outline: none;
     border-color: #9b1d20;
+    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
   }
+}
+
+select.cms-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%236B655D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
 }
 
 .svc-picker-box {

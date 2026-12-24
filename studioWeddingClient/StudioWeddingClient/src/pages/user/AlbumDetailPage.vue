@@ -270,6 +270,18 @@ function openLightbox(index: number) {
   lightboxOpen.value = true
 }
 
+function nextPhoto() {
+  const photos = allPhotos.value
+  if (photos.length === 0) return
+  currentPhotoIndex.value = (currentPhotoIndex.value + 1) % photos.length
+}
+
+function prevPhoto() {
+  const photos = allPhotos.value
+  if (photos.length === 0) return
+  currentPhotoIndex.value = (currentPhotoIndex.value - 1 + photos.length) % photos.length
+}
+
 onMounted(async () => {
   const slug = route.params.slug as string
   if (slug) {

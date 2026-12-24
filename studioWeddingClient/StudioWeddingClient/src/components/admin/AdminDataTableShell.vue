@@ -1,5 +1,10 @@
 <template>
-  <div class="adm-viewport-shell">
+  <div class="adm-viewport-shell" :class="{ 'is-framed': framed, 'is-compact': compact }">
+    <!-- Optional Page Header Slot (Title / Tabs / Primary CTA inside the unified frame) -->
+    <div v-if="$slots.header" class="adm-frame-header">
+      <slot name="header" />
+    </div>
+
     <!-- Top Compact Toolbar (Search + Filters on Left; Export Excel + Refresh + Extra Actions on Right) -->
     <div class="adm-top-bar">
       <div class="adm-top-left">
@@ -53,7 +58,7 @@
       </div>
     </div>
 
-    <!-- Main Rounded White Viewport Card -->
+    <!-- Main Scrollable Table + Pinned Bottom Pagination -->
     <div class="adm-table-card" :class="{ compact: compact }">
       <!-- Internal Scrollable Table Viewport -->
       <div class="adm-table-scroll">
@@ -136,6 +141,7 @@ const props = withDefaults(
     showExcel?: boolean
     showPageSize?: boolean
     compact?: boolean
+    framed?: boolean
     isLoading?: boolean
     isEmpty?: boolean
     loadingText?: string
@@ -153,6 +159,7 @@ const props = withDefaults(
     showExcel: true,
     showPageSize: true,
     compact: false,
+    framed: true,
     isLoading: false,
     isEmpty: false,
     pageSizeOptions: () => [10, 15, 25, 50]
@@ -207,11 +214,36 @@ function clearSearch() {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+
+  &.is-framed {
+    height: calc(100vh - 102px);
+    min-height: 460px;
+    background: #ffffff;
+    border: 1px solid #dfd8cd;
+    border-radius: 14px;
+    padding: 16px 18px 12px;
+    box-shadow: 0 4px 20px rgba(24, 35, 34, 0.045);
+    overflow: hidden;
+  }
+
+  &.is-compact.is-framed {
+    height: 430px;
+    min-height: 360px;
+  }
+}
+
+.adm-frame-header {
+  flex-shrink: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #efeae2;
 }
 
 // Top Bar matching Sales Analytics Table View
 .adm-top-bar {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -226,6 +258,41 @@ function clearSearch() {
   gap: 10px;
   flex: 1;
   min-width: 240px;
+}
+
+:slotted(.pill-filter) {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #dfd9cf;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #1f2421;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: #c5bdb0;
+  }
+
+  &:focus {
+    border-color: var(--color-burgundy);
+    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+  }
+}
+
+:slotted(select.pill-filter) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%236B655D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
 }
 
 .adm-top-right {
@@ -250,7 +317,7 @@ function clearSearch() {
 
   &:focus-within {
     border-color: var(--color-burgundy);
-    box-shadow: 0 0 0 3px rgba(142, 41, 41, 0.08);
+    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
   }
 
   .search-ico {
@@ -326,23 +393,18 @@ function clearSearch() {
   }
 }
 
-// Viewport-locked White Card Container
+// Internal Flex Table Container (fills remaining frame height cleanly)
 .adm-table-card {
   width: 100%;
-  height: calc(100vh - 156px);
-  min-height: 460px;
+  flex: 1;
+  min-height: 0;
   background: #ffffff;
-  border: 1px solid #e7e1d7;
-  border-radius: 16px;
-  padding: 16px 18px 12px;
-  box-shadow: 0 6px 24px rgba(24, 35, 34, 0.045);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 
   &.compact {
-    height: 410px;
-    min-height: 360px;
+    min-height: 280px;
   }
 }
 
@@ -411,18 +473,19 @@ function clearSearch() {
     padding: 13px 14px;
     text-align: left;
     white-space: nowrap;
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid #84171a;
+    border-bottom: 1px solid #84171a;
+    border-right: 1px solid rgba(255, 255, 255, 0.24);
     user-select: none;
 
     &:first-child {
+      border-left: 1px solid #84171a;
       border-top-left-radius: 10px;
-      border-bottom-left-radius: 10px;
     }
 
     &:last-child {
+      border-right: 1px solid #84171a;
       border-top-right-radius: 10px;
-      border-bottom-right-radius: 10px;
-      border-right: none;
     }
 
     &.sortable {
@@ -456,9 +519,15 @@ function clearSearch() {
 
   tbody td {
     padding: 13px 14px;
-    border-bottom: 1px solid #f0ebe3;
+    border-right: 1px solid #e6dfd4;
+    border-bottom: 1px solid #e6dfd4;
     color: #242421;
     vertical-align: middle;
+    background-color: #ffffff;
+
+    &:first-child {
+      border-left: 1px solid #e6dfd4;
+    }
 
     &.text-right {
       text-align: right;
@@ -481,8 +550,12 @@ function clearSearch() {
       background-color: #faf7f2;
     }
 
-    &:last-child td {
-      border-bottom: none;
+    &:last-child td:first-child {
+      border-bottom-left-radius: 10px;
+    }
+
+    &:last-child td:last-child {
+      border-bottom-right-radius: 10px;
     }
   }
 }
@@ -514,17 +587,32 @@ function clearSearch() {
   }
 
   .pagesize-select {
-    padding: 4px 8px;
+    height: 30px;
+    padding: 0 26px 0 10px;
     border: 1px solid #dfd9cf;
     border-radius: 8px;
-    background: #faf9f7;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%236B655D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 11px 11px;
+    appearance: none;
+    -webkit-appearance: none;
     color: #45433d;
+    font-family: var(--font-sans);
     font-size: 0.78rem;
+    font-weight: 500;
     cursor: pointer;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: #c5bdb0;
+    }
 
     &:focus {
       border-color: var(--color-burgundy);
+      box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
     }
   }
 }

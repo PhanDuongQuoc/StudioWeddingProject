@@ -45,6 +45,7 @@ export default defineRouter((/* { store, ssrContext } */) => {
     }
 
     const isAdminOrStaff = roles.some((r) => ['ADMIN', 'STAFF'].includes(r.toUpperCase()));
+    const isOnlyAdmin = roles.some((r) => r.toUpperCase() === 'ADMIN');
 
     if (to.matched.some((record) => record.meta?.requiresAdmin)) {
       if (!token || !isAdminOrStaff) {
@@ -52,6 +53,12 @@ export default defineRouter((/* { store, ssrContext } */) => {
           path: '/dang-nhap-quan-tri-hy-su-studio',
           query: { redirect: to.fullPath },
         };
+      }
+    }
+
+    if (to.matched.some((record) => record.meta?.requiresOnlyAdmin)) {
+      if (!isOnlyAdmin) {
+        return { path: '/quan-tri-hy-su-studio/tong-quan' };
       }
     }
 

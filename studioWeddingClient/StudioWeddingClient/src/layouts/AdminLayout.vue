@@ -184,6 +184,19 @@
             <span class="nav-txt">Gói cưới trọn gói</span>
           </router-link>
         </nav>
+
+        <nav v-if="authStore.hasRole('ADMIN')" class="nav-group" aria-label="Hệ thống">
+          <div class="nav-group-label">Hệ thống</div>
+
+          <router-link
+            to="/quan-tri-hy-su-studio/phan-quyen"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-user-shield nav-ico"></i>
+            <span class="nav-txt">Tài khoản &amp; Phân quyền</span>
+          </router-link>
+        </nav>
       </q-scroll-area>
 
       <div class="sidebar-footer">
@@ -255,14 +268,21 @@ const currentPageTitle = computed(() => {
   if (path.includes('/banner')) return 'Banner & Ảnh trang chủ'
   if (path.includes('/dich-vu')) return 'Quản lý dịch vụ cưới'
   if (path.includes('/goi-cuoi')) return 'Quản lý gói cưới trọn gói'
+  if (path.includes('/phan-quyen')) return 'Tài khoản & Phân quyền'
   return 'Hệ thống quản trị'
 })
 
 async function fetchAdminSession() {
   try {
     const res = await adminService.getMe()
-    if (res.success && res.badges) {
-      badges.value = res.badges
+    if (res.success) {
+      if (res.badges) {
+        badges.value = res.badges
+      }
+      authStore.syncRolesAndPermissions(res.roles || [], res.permissions || [])
+      if (route.path.includes('/phan-quyen') && !authStore.hasRole('ADMIN')) {
+        await router.replace('/quan-tri-hy-su-studio/tong-quan')
+      }
     }
   } catch (err: unknown) {
     const e = err as { response?: { status?: number } }
@@ -556,10 +576,10 @@ onMounted(() => {
 .admin-content-inner {
   width: 100%;
   max-width: none;
-  padding: 18px 22px 28px;
+  padding: 16px 20px 18px;
 
   @media (max-width: 640px) {
-    padding: 14px 12px;
+    padding: 12px 10px;
   }
 }
 </style>
