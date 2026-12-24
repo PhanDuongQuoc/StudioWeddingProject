@@ -200,6 +200,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAlbumDetail } from '@/composables/useAlbumDetail'
 import VintageLoading from '@/components/common/VintageLoading.vue'
+import VintageLightbox from '@/components/common/VintageLightbox.vue'
 
 const route = useRoute()
 const { album, isLoading, error, fetchAlbumDetail } = useAlbumDetail()
@@ -289,18 +290,6 @@ function prevThumbnail() {
 function openLightbox(index: number) {
   currentPhotoIndex.value = index
   lightboxOpen.value = true
-}
-
-function nextPhoto() {
-  const photos = allPhotos.value
-  if (photos.length === 0) return
-  currentPhotoIndex.value = (currentPhotoIndex.value + 1) % photos.length
-}
-
-function prevPhoto() {
-  const photos = allPhotos.value
-  if (photos.length === 0) return
-  currentPhotoIndex.value = (currentPhotoIndex.value - 1 + photos.length) % photos.length
 }
 
 onMounted(async () => {
@@ -465,6 +454,7 @@ onMounted(async () => {
           height: 100%;
           object-fit: cover;
           display: block;
+          transition: transform 0.3s ease;
         }
 
         .thumb-num {
@@ -670,6 +660,19 @@ onMounted(async () => {
         color: var(--color-ivory-on-dark);
         font-size: 0.65rem;
         letter-spacing: 0.1em;
+      }
+
+      .photo-overlay-zoom {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 26, 26, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        color: #FAF7F0;
+        font-size: 1.25rem;
       }
 
       &:hover {

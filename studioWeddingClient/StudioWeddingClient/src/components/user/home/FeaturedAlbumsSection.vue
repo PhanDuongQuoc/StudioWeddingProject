@@ -1,5 +1,5 @@
 <template>
-  <section id="albums" class="featured-albums-section">
+  <section id="albums" class="featured-albums-section" v-reveal>
     <div class="studio-container">
       <SectionTitle
         title="Thư viện ảnh cưới tiêu biểu"

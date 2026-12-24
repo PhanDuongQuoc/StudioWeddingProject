@@ -62,6 +62,38 @@ onMounted(async () => {
   background-color: var(--color-paper);
 }
 
+.wedding-interlude-strip {
+  padding: 60px 0;
+  background-color: var(--color-paper-light);
+  border-top: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--color-border);
+  position: relative;
+  overflow: hidden;
+
+  .interlude-quote {
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    line-height: 1.6;
+    color: var(--color-ink);
+    max-width: 820px;
+    margin: 0 auto 16px;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .interlude-sub {
+    font-size: 0.85rem;
+    color: var(--color-burgundy);
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    .dot {
+      color: var(--color-border-dark);
+    }
+  }
+}
+
 .home-error {
   min-height: 60vh;
   display: flex;

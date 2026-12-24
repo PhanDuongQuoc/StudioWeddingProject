@@ -1,5 +1,5 @@
 <template>
-  <section id="goi-cuoi" class="packages-section">
+  <section id="goi-cuoi" class="packages-section" v-reveal>
     <div class="studio-container">
       <SectionTitle
         title="Các gói cưới trọn gói"
