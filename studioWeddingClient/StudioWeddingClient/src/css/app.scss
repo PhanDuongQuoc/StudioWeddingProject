@@ -1,7 +1,6 @@
 // app global css in SCSS form
 @import './design-tokens';
 
-// Global Smooth Scrolling & Resets
 html {
   scroll-behavior: smooth;
 }
@@ -16,158 +15,76 @@ a {
   }
 }
 
-// Custom Vintage Buttons with Micro-Animations
+// Primary Saigon Lacquer Button
 .btn-vintage {
   position: relative;
   background-color: var(--color-burgundy) !important;
-  color: #F8F4EA !important;
+  color: #F7F3EB !important;
   border-radius: var(--radius-xs) !important;
   font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   text-transform: none;
   box-shadow: none !important;
-  border: 1px solid var(--color-burgundy-dark);
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  overflow: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-    transition: left 0.6s ease;
-  }
+  border: 1px solid var(--color-burgundy);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 
   &:hover {
     background-color: var(--color-burgundy-dark) !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(142, 41, 41, 0.25) !important;
-
-    &::after {
-      left: 140%;
-    }
-  }
-
-  &:active {
-    transform: translateY(0);
+    border-color: var(--color-burgundy-dark) !important;
   }
 }
 
+// Secondary Hairline Button
 .btn-vintage-outline {
   position: relative;
   background-color: transparent !important;
   color: var(--color-ink) !important;
-  border: 1px solid var(--color-ink-soft) !important;
+  border: 1px solid var(--color-border-dark) !important;
   border-radius: var(--radius-xs) !important;
   text-transform: none;
   font-weight: 500;
   box-shadow: none !important;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  overflow: hidden;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
 
   &:hover {
     border-color: var(--color-burgundy) !important;
     color: var(--color-burgundy) !important;
-    background-color: rgba(142, 41, 41, 0.05) !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(36, 36, 33, 0.06) !important;
-  }
-
-  &:active {
-    transform: translateY(0);
+    background-color: rgba(155, 29, 32, 0.04) !important;
   }
 }
 
-// Paper Card Style with High-End Editorial Hover Animation
+// Archival Paper Card (Calm, Disciplined — No Gimmicky Tilt)
 .paper-card {
   background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-xs);
-  box-shadow: 0 2px 6px rgba(36, 36, 33, 0.03);
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-              box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-              border-color 0.3s ease;
+  box-shadow: none;
+  transition: border-color 0.3s ease;
 
   &:hover {
     border-color: var(--color-border-dark);
-    transform: translateY(-6px) rotate(-0.4deg);
-    box-shadow: 0 16px 32px rgba(36, 36, 33, 0.09);
-
-    .film-photo {
-      transform: scale(1.045);
-      filter: saturate(1.02) contrast(1.02);
-    }
-  }
-
-  &:nth-child(even):hover {
-    transform: translateY(-6px) rotate(0.4deg);
   }
 }
 
-// 囍 Chinese Seal Stamp Animation
+// 囍 Chinese Seal Stamp
 .chinese-seal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-
-  &:hover {
-    transform: scale(1.15) rotate(-3deg);
-    box-shadow: 0 4px 12px rgba(142, 41, 41, 0.3);
-  }
 }
 
-// ✦ Diamond Interactive Rotation
 .diamond,
 .divider-diamond,
 .diamond-icon {
   display: inline-block;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+  color: var(--color-amber);
 }
 
-*:hover > .diamond,
-*:hover > .divider-diamond,
-*:hover > .diamond-icon {
-  transform: rotate(180deg) scale(1.3);
-  color: var(--color-burgundy);
-}
-
-// Keyframes & Scroll Entrance Animations
-@keyframes stampDrop {
-  0% {
-    transform: scale(1.3) rotate(-6deg);
-    opacity: 0;
-  }
-  70% {
-    transform: scale(0.95) rotate(1deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-}
-
-@keyframes filmReveal {
+// Orchestrated Cinema Entrance (Used Sparingly)
+@keyframes cinemaReveal {
   from {
     opacity: 0;
-    filter: blur(6px) contrast(0.85);
-    transform: translateY(20px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0) contrast(1);
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -184,76 +101,26 @@ a {
   }
 }
 
-@keyframes vintageDateGlow {
-  0%, 100% {
-    opacity: 0.95;
-    text-shadow: 0 0 6px rgba(232, 154, 60, 0.7);
-  }
-  50% {
-    opacity: 0.65;
-    text-shadow: 0 0 2px rgba(232, 154, 60, 0.3);
-  }
-}
-
-@keyframes kenBurnsEffect {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.06);
-  }
-}
-
 .animate-fade-in-up {
-  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cinemaReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s ease forwards;
+  animation: fadeIn 0.55s ease both;
 }
 
-.animate-film-reveal {
-  animation: filmReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-stamp-drop {
-  animation: stampDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-// Cinematic Page Transition (Film Dissolve)
+// Page Transition (Quiet Film Cross-Dissolve)
 .film-dissolve-enter-active,
 .film-dissolve-leave-active {
-  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: opacity 0.28s ease;
 }
 
-.film-dissolve-enter-from {
-  opacity: 0;
-  transform: translateY(12px) scale(0.995);
-}
-
+.film-dissolve-enter-from,
 .film-dissolve-leave-to {
   opacity: 0;
-  transform: translateY(-8px) scale(0.995);
 }
 
-// Stagger Delays for Grid Items
-.stagger-1 {
-  animation-delay: 0.08s;
-}
-
-.stagger-2 {
-  animation-delay: 0.16s;
-}
-
-.stagger-3 {
-  animation-delay: 0.24s;
-}
-
-.stagger-4 {
-  animation-delay: 0.32s;
-}
-
-// Custom scrollbar
+// Custom Subtle Scrollbar
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -269,26 +136,23 @@ a {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-soft);
+  background: var(--color-burgundy);
 }
 
-// =============================================================================
-// Standardized Global Breadcrumb System (Vintage Editorial Typography)
-// =============================================================================
+// Standardized Global Breadcrumb
 .breadcrumb-trail {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   line-height: 1.5;
   color: var(--color-ink-soft);
 
   a {
     color: var(--color-ink-soft);
     text-decoration: none;
-    font-weight: 400;
     transition: color 0.2s ease;
 
     &:hover {
@@ -298,8 +162,6 @@ a {
 
   .sep {
     color: var(--color-border-dark);
-    opacity: 0.7;
-    font-weight: 300;
     user-select: none;
   }
 
@@ -309,193 +171,3 @@ a {
     font-weight: 600;
   }
 }
-
-// =============================================================================
-// Scroll Reveal Animations System (Smooth & Cinematic)
-// =============================================================================
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-
-  &.is-revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  &.reveal-fade-left {
-    transform: translateX(-30px);
-    &.is-revealed { transform: translateX(0); }
-  }
-
-  &.reveal-fade-right {
-    transform: translateX(30px);
-    &.is-revealed { transform: translateX(0); }
-  }
-
-  &.reveal-scale-in {
-    transform: scale(0.94);
-    &.is-revealed { transform: scale(1); }
-  }
-}
-
-.film-reveal-on-scroll {
-  opacity: 0;
-  filter: blur(8px) contrast(0.85);
-  transform: translateY(24px) scale(0.98);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, filter, transform;
-
-  &.is-revealed {
-    opacity: 1;
-    filter: blur(0) contrast(1);
-    transform: translateY(0) scale(1);
-  }
-}
-
-// Stagger delays for grid / lists
-.stagger-parent > *,
-.stagger-grid > * {
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease,
-              border-color 0.3s ease;
-}
-
-.stagger-parent:not(.is-revealed) > *,
-.stagger-grid:not(.is-revealed) > * {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-.stagger-parent.is-revealed > *,
-.stagger-grid.is-revealed > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.stagger-parent.is-revealed > *:nth-child(1),
-.stagger-grid.is-revealed > *:nth-child(1) { transition-delay: 0.05s; }
-
-.stagger-parent.is-revealed > *:nth-child(2),
-.stagger-grid.is-revealed > *:nth-child(2) { transition-delay: 0.12s; }
-
-.stagger-parent.is-revealed > *:nth-child(3),
-.stagger-grid.is-revealed > *:nth-child(3) { transition-delay: 0.19s; }
-
-.stagger-parent.is-revealed > *:nth-child(4),
-.stagger-grid.is-revealed > *:nth-child(4) { transition-delay: 0.26s; }
-
-.stagger-parent.is-revealed > *:nth-child(5),
-.stagger-grid.is-revealed > *:nth-child(5) { transition-delay: 0.33s; }
-
-.stagger-parent.is-revealed > *:nth-child(6),
-.stagger-grid.is-revealed > *:nth-child(6) { transition-delay: 0.40s; }
-
-// =============================================================================
-// Wedding Studio Nuances (Romantic Editorial Motifs)
-// =============================================================================
-// 1. Red Wax Stamp
-.wedding-wax-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #A83232 0%, #7A1C1C 70%, #521010 100%);
-  color: #FAF7F0;
-  box-shadow: 0 3px 8px rgba(122, 28, 28, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-  border: 1px dashed rgba(250, 247, 240, 0.3);
-  font-family: var(--font-chinese);
-  font-size: 1.1rem;
-  font-weight: bold;
-  user-select: none;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  &:hover {
-    transform: scale(1.1) rotate(6deg);
-  }
-}
-
-// 2. Love Vow Quote Card
-.wedding-vow-quote {
-  text-align: center;
-  padding: 24px 20px;
-  position: relative;
-  max-width: 680px;
-  margin: 0 auto;
-
-  &::before,
-  &::after {
-    content: '❝';
-    font-size: 2rem;
-    color: var(--color-burgundy);
-    opacity: 0.3;
-    font-family: serif;
-    display: inline-block;
-    line-height: 1;
-  }
-
-  &::after {
-    content: '❞';
-  }
-
-  .quote-text {
-    font-size: 1.08rem;
-    font-style: italic;
-    color: var(--color-ink-soft);
-    margin: 0 8px;
-    letter-spacing: 0.3px;
-  }
-}
-
-// 3. Vintage Film Grain Photo Card Enhancements
-.wedding-photo-card {
-  position: relative;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-  .photo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-  }
-
-  &:hover {
-    border-color: var(--color-burgundy);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(36, 36, 33, 0.1);
-
-    .photo-img {
-      transform: scale(1.04);
-      filter: saturate(1.02) contrast(1.02);
-    }
-  }
-}
-
-// 4. Vintage Calligraphy Stamp Badge
-.wedding-chinese-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(142, 41, 41, 0.08);
-  border: 1px solid rgba(142, 41, 41, 0.25);
-  padding: 3px 12px;
-  border-radius: 20px;
-  color: var(--color-burgundy);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-

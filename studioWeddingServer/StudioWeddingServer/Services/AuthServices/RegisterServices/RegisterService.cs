@@ -58,21 +58,41 @@ public class RegisterService : IRegisterService
             };
         }
 
+        // 3b. Kiểm tra số điện thoại nếu có đã gắn với tài khoản khác chưa
+        Customer? existingCustomer = null;
+        if (!string.IsNullOrWhiteSpace(phone))
+        {
+            existingCustomer = await _context.Customers
+                .FirstOrDefaultAsync(c => c.Phone == phone);
+
+            if (existingCustomer != null && existingCustomer.UserId != null)
+            {
+                return new RegisterResponse
+                {
+                    Success = false,
+                    Message = "Số điện thoại này đã được liên kết với một tài khoản khác!"
+                };
+            }
+        }
+
         // 4. Hash mật khẩu bằng BCrypt
         string encryptedPassword = BCrypt.Net.BCrypt.HashPassword(request.Password);
 
         // 5. Khởi tạo User mới
+        var now = DateTime.UtcNow;
+        var resolvedFullName = !string.IsNullOrWhiteSpace(fullName) ? fullName : username;
+
         var newUser = new User
         {
             UserId = Guid.NewGuid(),
             Username = username,
             Email = email,
             PasswordHash = encryptedPassword,
-            FullName = !string.IsNullOrWhiteSpace(fullName) ? fullName : username,
+            FullName = resolvedFullName,
             Phone = phone,
             IsActive = true,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
+            CreatedAt = now,
+            UpdatedAt = now
         };
 
         // 6. Gán Role mặc định (ví dụ: 'Customer' hoặc 'User')
@@ -85,12 +105,38 @@ public class RegisterService : IRegisterService
             {
                 UserId = newUser.UserId,
                 RoleId = defaultRole.RoleId,
-                AssignedAt = DateTime.UtcNow
+                AssignedAt = now
             });
         }
 
-        // 7. Lưu vào CSDL
+        // 7. Lưu User và đồng bộ sang bảng Customers nếu có SĐT
         _context.Users.Add(newUser);
+
+        if (!string.IsNullOrWhiteSpace(phone))
+        {
+            if (existingCustomer != null)
+            {
+                existingCustomer.UserId = newUser.UserId;
+                if (string.IsNullOrWhiteSpace(existingCustomer.Email))
+                {
+                    existingCustomer.Email = email;
+                }
+                existingCustomer.UpdatedAt = now;
+            }
+            else
+            {
+                _context.Customers.Add(new Customer
+                {
+                    UserId = newUser.UserId,
+                    FullName = resolvedFullName,
+                    Phone = phone,
+                    Email = email,
+                    CreatedAt = now,
+                    UpdatedAt = now
+                });
+            }
+        }
+
         await _context.SaveChangesAsync();
 
         return new RegisterResponse

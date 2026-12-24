@@ -1,30 +1,43 @@
 <template>
   <div class="auth-layout">
-    <!-- Top Minimal Navigation -->
+    <!-- Top Minimal Editorial Navigation -->
     <header class="auth-header">
       <div class="studio-container header-wrapper">
         <router-link to="/trang-chu" class="brand-logo">
-          <svg class="flower-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor">
-            <circle cx="12" cy="12" r="11" fill="#8E2929" stroke="#FAF7F0" stroke-width="0.75" />
-            <path d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
-              fill="#FAF7F0" stroke="#FAF7F0" stroke-width="0.3" />
+          <svg class="flower-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.75" />
+            <path
+              d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
+              fill="#F7F3EB"
+              stroke="#F7F3EB"
+              stroke-width="0.3"
+            />
             <path
               d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
-              fill="#FAF7F0" stroke="#FAF7F0" stroke-width="0.3" />
+              fill="#F7F3EB"
+              stroke="#F7F3EB"
+              stroke-width="0.3"
+            />
             <path
               d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
-              fill="#FAF7F0" stroke="#FAF7F0" stroke-width="0.3" />
-            <path d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
-              fill="#FAF7F0" stroke="#FAF7F0" stroke-width="0.3" />
-            <circle cx="12" cy="12" r="2.2" fill="#8E2929" stroke="#FAF7F0" stroke-width="0.6" />
+              fill="#F7F3EB"
+              stroke="#F7F3EB"
+              stroke-width="0.3"
+            />
+            <path
+              d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
+              fill="#F7F3EB"
+              stroke="#F7F3EB"
+              stroke-width="0.3"
+            />
+            <circle cx="12" cy="12" r="2.2" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.6" />
           </svg>
           <span class="brand-title font-serif">Hỷ Sự Studio</span>
-          <span class="chinese-seal font-chinese">囍</span>
         </router-link>
 
         <router-link to="/trang-chu" class="back-home-link">
           <i class="fa-solid fa-arrow-left"></i>
-          <span>Trang chủ</span>
+          <span>Về trang chủ</span>
         </router-link>
       </div>
     </header>
@@ -33,31 +46,23 @@
     <main class="auth-main">
       <div class="studio-container auth-wrapper">
         <div class="auth-card-container">
-
-          <!-- Left Column: Visual Brand Showcase (Hong Kong 90s Film Mood) -->
+          <!-- Left Column: Wong Kar-wai Midnight Jade Film Showcase -->
           <div class="auth-visual-side">
-            <!-- Analog Film Badges -->
             <div class="visual-top-badge">
-              <span class="film-date-label">REC ● 1998.10.24</span>
-              <span class="stamp-tag font-chinese">喜事・百年好合</span>
+              <span class="archive-label">SÀI GÒN · 1998 — 2026</span>
+              <span class="stamp-tag font-chinese">喜事 · 百年好合</span>
             </div>
 
             <div class="visual-content">
-              <div class="quote-symbol font-serif">“</div>
+              <div class="quote-symbol font-serif" aria-hidden="true">“</div>
               <h2 class="visual-title font-serif">Lưu Giữ Trăm Năm</h2>
-              <p class="visual-desc font-serif">
-                Mỗi bức ảnh cưới là một thước phim nhuốm màu thời gian, ghi lại trọn vẹn sự chân thành và những khoảnh
-                khắc đẹp nhất của tình yêu đôi lứa.
+              <p class="visual-desc">
+                Mỗi khung hình cưới là một thước phim nhuốm màu ký ức, lưu giữ trọn vẹn ánh nhìn dịu dàng và khoảnh khắc đẹp nhất của tình yêu đôi lứa.
               </p>
 
-              <div class="vintage-divider">
-                <span class="divider-diamond">✦</span>
-              </div>
-
               <div class="visual-meta">
-                <span class="meta-item font-serif">HỶ SỰ STUDIO ARCHIVE</span>
-                <span class="meta-dot">·</span>
-                <span class="meta-item">EST. 1998</span>
+                <span class="meta-seal font-chinese" aria-hidden="true">囍</span>
+                <span class="meta-item">HỶ SỰ STUDIO ARCHIVE</span>
               </div>
             </div>
           </div>
@@ -70,19 +75,18 @@
               </transition>
             </router-view>
           </div>
-
         </div>
       </div>
     </main>
 
-    <!-- Minimal Footer -->
+    <!-- Minimal Editorial Footer -->
     <footer class="auth-footer">
       <div class="studio-container footer-inner">
-        <span class="footer-copy">© 2026 HỶ SỰ STUDIO. BẢN QUYỀN HÌNH ẢNH & THIẾT KẾ THUỘC VỀ STUDIO.</span>
+        <span class="footer-copy">© 2026 HỶ SỰ STUDIO · SÀI GÒN WEDDING ARCHIVE</span>
         <div class="footer-links">
-          <a href="#dieu-khoan">Chính sách bảo mật</a>
+          <router-link to="/lien-he">Liên hệ hỗ trợ</router-link>
           <span class="sep">·</span>
-          <a href="#ho-tro">Hỗ trợ khách hàng</a>
+          <router-link to="/tra-cuu">Tra cứu đơn</router-link>
         </div>
       </div>
     </footer>
@@ -101,10 +105,9 @@
   color: var(--color-ink);
 }
 
-// Header
 .auth-header {
-  height: 64px;
-  border-bottom: 1px solid var(--color-border);
+  height: 70px;
+  border-bottom: 1px solid var(--color-border-light);
   background-color: var(--color-paper-light);
   display: flex;
   align-items: center;
@@ -124,64 +127,48 @@
     color: var(--color-ink);
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.4rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .chinese-seal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      background-color: var(--color-burgundy);
-      color: #FAF7F0;
-      font-size: 0.8rem;
-      border-radius: 2px;
-      margin-left: 2px;
+      letter-spacing: 0.02em;
     }
   }
 
   .back-home-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
+    gap: 7px;
+    font-size: 0.84rem;
     font-weight: 500;
     color: var(--color-ink-soft);
-    padding: 6px 12px;
+    padding: 7px 14px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
     background-color: var(--color-paper);
-    transition: all 0.25s ease;
+    transition: all 0.2s ease;
 
     &:hover {
       color: var(--color-burgundy);
       border-color: var(--color-burgundy);
-      background-color: rgba(142, 41, 41, 0.04);
+      background-color: #FFFFFF;
     }
   }
 }
 
-// Main Content
 .auth-main {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 0;
+  padding: clamp(28px, 5vw, 52px) 0;
 }
 
 .auth-card-container {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  max-width: 1080px;
+  grid-template-columns: 0.95fr 1.15fr;
+  max-width: 1060px;
   margin: 0 auto;
   background-color: var(--color-paper-light);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  box-shadow: 0 12px 32px rgba(36, 36, 33, 0.06);
   overflow: hidden;
 
   @media (max-width: 860px) {
@@ -190,29 +177,30 @@
   }
 }
 
-// Left Visual Side (Hong Kong 90s Vibe)
 .auth-visual-side {
   position: relative;
-  background-image: url('https://anhvienmimosa.com.vn/wp-content/uploads/2025/08/anh-cuoi-trung-quoc-1.jpg');
+  background-color: var(--color-film-dark);
+  background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80');
   background-size: cover;
   background-position: center 30%;
-  color: #FAF7F0;
-  padding: 48px 40px;
+  color: var(--color-ivory-on-dark);
+  padding: 40px 38px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 560px;
   overflow: hidden;
 
-  // Lớp phủ điện ảnh Hong Kong 90s (Film Grain & Warm Vignette)
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg,
-        rgba(35, 20, 20, 0.55) 0%,
-        rgba(24, 20, 20, 0.68) 40%,
-        rgba(18, 20, 20, 0.92) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(17, 34, 32, 0.56) 0%,
+      rgba(17, 34, 32, 0.72) 48%,
+      rgba(17, 34, 32, 0.94) 100%
+    );
     z-index: 1;
   }
 
@@ -220,23 +208,22 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(244, 239, 229, 0.16);
     position: relative;
     z-index: 2;
 
-    .film-date-label {
-      font-family: monospace;
-      font-size: 0.8rem;
-      letter-spacing: 1.5px;
-      color: #E89A3C;
-      text-shadow: 0 0 6px rgba(232, 154, 60, 0.4);
+    .archive-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--color-amber);
+      font-weight: 500;
     }
 
     .stamp-tag {
-      padding: 4px 10px;
-      border: 1px dashed rgba(250, 247, 240, 0.4);
       font-size: 0.85rem;
-      letter-spacing: 1px;
-      color: #FAF7F0;
+      letter-spacing: 0.18em;
+      color: rgba(244, 239, 229, 0.85);
     }
   }
 
@@ -244,90 +231,74 @@
     position: relative;
     z-index: 2;
     margin-top: auto;
-    margin-bottom: auto;
 
     .quote-symbol {
-      font-size: 3.5rem;
-      line-height: 1;
-      color: var(--color-burgundy-soft);
-      opacity: 0.8;
-      margin-bottom: -10px;
+      font-size: 4rem;
+      line-height: 0.6;
+      color: var(--color-amber);
+      margin-bottom: 12px;
     }
 
     .visual-title {
-      font-size: 2.2rem;
+      font-size: 2.35rem;
       font-weight: 500;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-      color: #FAF7F0;
+      letter-spacing: 0.01em;
+      margin: 0 0 14px;
+      color: var(--color-ivory-on-dark);
+      line-height: 1.1;
     }
 
     .visual-desc {
-      font-size: 1.05rem;
-      line-height: 1.7;
-      color: #DCD5C8;
-      font-style: italic;
-      margin-bottom: 24px;
-    }
-
-    .vintage-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-
-      &::before,
-      &::after {
-        content: '';
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(201, 192, 178, 0.3), transparent);
-      }
-
-      .divider-diamond {
-        color: #C5A880;
-        font-size: 0.75rem;
-      }
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: rgba(244, 239, 229, 0.82);
+      margin: 0 0 28px;
     }
 
     .visual-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
-      color: #A8A196;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(244, 239, 229, 0.16);
 
-      .meta-dot {
-        color: var(--color-burgundy);
+      .meta-seal {
+        width: 28px;
+        height: 28px;
+        background-color: var(--color-burgundy);
+        color: var(--color-ivory-on-dark);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+
+      .meta-item {
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        color: var(--color-muted-on-dark);
       }
     }
   }
 
   @media (max-width: 860px) {
-    display: none; // Ẩn cột thị giác trên màn hình nhỏ để tối ưu trải nghiệm form
+    display: none;
   }
 }
 
-// Right Form Side
 .auth-form-side {
-  padding: 44px 40px;
+  padding: clamp(32px, 4.5vw, 48px) clamp(24px, 4vw, 44px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   background-color: var(--color-paper-light);
-
-  @media (max-width: 560px) {
-    padding: 32px 20px;
-  }
 }
 
-// Footer
 .auth-footer {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border-light);
   padding: 18px 0;
   background-color: var(--color-paper);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--color-muted);
 
   .footer-inner {

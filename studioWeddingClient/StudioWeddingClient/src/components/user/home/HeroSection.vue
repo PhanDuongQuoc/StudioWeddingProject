@@ -1,63 +1,74 @@
 <template>
-  <section class="hero-section">
-    <div class="hero-container">
-      <!-- Main Hero Background & Media -->
-      <div class="hero-image-wrapper">
+  <section class="cinema-hero" aria-label="Giới thiệu Hỷ Sự Studio">
+    <!-- Full-Bleed 35mm Stage -->
+    <div class="hero-stage">
+      <transition name="reel-fade" mode="out-in">
         <img
+          :key="currentImageUrl"
           :src="currentImageUrl"
-          :alt="currentBanner?.title || 'Hỷ Sự Studio Hong Kong'"
-          class="hero-image film-photo"
+          :alt="currentImageAlt"
+          class="hero-backdrop"
         />
-        <div class="hero-overlay"></div>
+      </transition>
 
-        <!-- Vertical Chinese Characters (Hong Kong 1989 aesthetic) -->
-        <div class="hero-chinese-text font-chinese">
-          <span>香</span>
-          <span>港</span>
-          <span class="chinese-sub">一九八九</span>
-        </div>
+      <!-- Atmospheric Jade-Shadow Vignette & Subtle Analog Grain -->
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
 
-        <!-- Main Hero Content Overlay -->
-        <div class="hero-content">
+      <!-- Restraint Hán-Việt Cinema Mark (Top Right) -->
+      <div class="cinema-mark font-chinese" aria-hidden="true">
+        <span>喜事</span>
+        <span class="mark-year">一九九六</span>
+      </div>
+
+      <!-- Main Editorial Copy (One Orchestrated Reveal) -->
+      <div class="studio-container hero-body">
+        <div class="hero-copy animate-fade-in-up">
           <h1 class="hero-title font-serif">
-            Lưu giữ<br />
-            những khoảnh khắc<br />
-            đẹp nhất của bạn
+            {{ currentBanner?.title || 'Lưu giữ tình yêu qua ánh sáng phim nhựa thập niên 90' }}
           </h1>
-          <p class="hero-description">
-            {{ currentBanner?.description || 'Hỷ Sự Studio — Nơi kể lại câu chuyện tình yêu bằng những thước phim và bức ảnh mang đậm chất hoài niệm.' }}
+          <p class="hero-subtitle">
+            {{
+              currentBanner?.description ||
+                'Hỷ Sự Studio kể lại ngày chung đôi bằng nước ảnh hoài niệm Sài Gòn xưa và chất lãng mạn trầm lắng của điện ảnh Hương Cảng.'
+            }}
           </p>
-          <div class="hero-action">
-            <a href="#albums" class="hero-cta-btn font-serif">
-              <span>Khám phá album</span>
-              <i class="fa-solid fa-arrow-right arrow"></i>
+
+          <div class="hero-actions">
+            <a href="#albums" class="btn-vintage hero-primary-btn">
+              Khám phá bộ ảnh
             </a>
+            <router-link to="/dat-lich" class="hero-secondary-link">
+              Đặt lịch hẹn tại Studio
+            </router-link>
           </div>
         </div>
+      </div>
 
-        <!-- Film Timestamp ('98 10 26) -->
-        <div class="film-timestamp">
-          '98 10 26
-        </div>
-
-        <!-- Right Side Thumbnails Strip (matching mockup) -->
-        <div class="hero-thumbnails" v-if="bannerImages.length > 1">
-          <div
-            v-for="(img, idx) in bannerImages"
-            :key="img.imageBannerId || idx"
-            class="thumb-item"
-            :class="{ active: activeIndex === idx }"
-            @click="activeIndex = idx"
-          >
-            <img :src="img.imageUrl" :alt="img.altText || 'Thumbnail'" />
+      <!-- Bottom 35mm Contact Strip Bar -->
+      <div class="hero-reel-bar">
+        <div class="studio-container reel-inner">
+          <div class="reel-meta">
+            <span class="reel-counter">{{ paddedIndex }} / {{ paddedTotal }}</span>
+            <span class="reel-imprint" aria-hidden="true">'96 10 26</span>
           </div>
-        </div>
 
-        <!-- Bottom Slider Indicators (01 - 03) -->
-        <div class="hero-pagination">
-          <span class="page-current">0{{ activeIndex + 1 }}</span>
-          <span class="page-divider">—</span>
-          <span class="page-total">0{{ Math.max(bannerImages.length, 1) }}</span>
+          <div v-if="bannerImages.length > 1" class="reel-frames" role="tablist" aria-label="Chọn khung hình mở đầu">
+            <button
+              v-for="(img, idx) in bannerImages"
+              :key="img.imageBannerId || idx"
+              type="button"
+              role="tab"
+              :aria-selected="activeIndex === idx"
+              :aria-label="`Xem khung hình ${idx + 1}`"
+              class="reel-thumb"
+              :class="{ active: activeIndex === idx }"
+              @click="selectFrame(idx)"
+            >
+              <img :src="img.imageUrl" :alt="img.altText || `Khung hình ${idx + 1}`" />
+              <span class="frame-num">0{{ idx + 1 }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -65,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import type { HomeBanner, HomeImageBanner } from '@/types/home'
 
 const props = defineProps<{
@@ -73,6 +84,7 @@ const props = defineProps<{
 }>()
 
 const activeIndex = ref(0)
+let timer: ReturnType<typeof setInterval> | null = null
 
 const currentBanner = computed<HomeBanner | null>(() => {
   if (!props.banners || props.banners.length === 0) return null
@@ -85,17 +97,17 @@ const bannerImages = computed<HomeImageBanner[]>(() => {
       {
         imageBannerId: 1,
         imageUrl: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1600&auto=format&fit=crop',
-        altText: 'Hero 1'
+        altText: 'Ảnh cưới phong cách Hong Kong thập niên 90'
       },
       {
         imageBannerId: 2,
         imageUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop',
-        altText: 'Hero 2'
+        altText: 'Khoảnh khắc cưới lãng mạn ánh đèn vàng'
       },
       {
         imageBannerId: 3,
         imageUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1600&auto=format&fit=crop',
-        altText: 'Hero 3'
+        altText: 'Cặp đôi trên phố cổ Sài Gòn'
       }
     ]
   }
@@ -103,243 +115,276 @@ const bannerImages = computed<HomeImageBanner[]>(() => {
 })
 
 const currentImageUrl = computed<string>(() => {
-  return bannerImages.value[activeIndex.value]?.imageUrl || bannerImages.value[0]?.imageUrl || ''
+  const active = bannerImages.value[activeIndex.value] || bannerImages.value[0]
+  return active?.imageUrl || ''
+})
+
+const currentImageAlt = computed<string>(() => {
+  const active = bannerImages.value[activeIndex.value] || bannerImages.value[0]
+  return active?.altText || currentBanner.value?.title || 'Hỷ Sự Studio'
+})
+
+const paddedIndex = computed(() => String(activeIndex.value + 1).padStart(2, '0'))
+const paddedTotal = computed(() => String(Math.max(bannerImages.value.length, 1)).padStart(2, '0'))
+
+function selectFrame(idx: number) {
+  activeIndex.value = idx
+  if (timer) {
+    clearInterval(timer)
+    timer = null
+  }
+}
+
+onMounted(() => {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (!prefersReduced && bannerImages.value.length > 1) {
+    timer = setInterval(() => {
+      activeIndex.value = (activeIndex.value + 1) % bannerImages.value.length
+    }, 6500)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (timer) {
+    clearInterval(timer)
+    timer = null
+  }
 })
 </script>
 
 <style lang="scss" scoped>
-.hero-section {
+.cinema-hero {
   position: relative;
   width: 100%;
-  background-color: var(--color-paper);
-  padding: 0 0 50px;
+  background-color: var(--color-film-dark);
 }
 
-.hero-container {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.hero-image-wrapper {
+.hero-stage {
   position: relative;
   width: 100%;
-  height: clamp(520px, 78vh, 760px);
-  background-color: #1a2423;
+  min-height: clamp(580px, 86vh, 840px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
-  border-radius: 0;
+  background-color: var(--color-film-dark);
 }
 
-.hero-image {
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
-  display: block;
-  animation: kenBurnsEffect 18s ease-in-out infinite alternate;
-  transition: opacity 0.5s ease-in-out;
+  object-position: center 28%;
+  filter: saturate(0.84) contrast(1.04) sepia(0.08);
 }
 
-.hero-overlay {
+.hero-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(24, 35, 34, 0.78) 0%,
-    rgba(24, 35, 34, 0.48) 45%,
-    rgba(24, 35, 34, 0.18) 100%
-  );
+  background:
+    linear-gradient(95deg, rgba(17, 34, 32, 0.84) 0%, rgba(17, 34, 32, 0.45) 52%, rgba(17, 34, 32, 0.22) 100%),
+    linear-gradient(0deg, rgba(17, 34, 32, 0.9) 0%, rgba(17, 34, 32, 0.12) 45%, rgba(17, 34, 32, 0.3) 100%);
   pointer-events: none;
 }
 
-// Vertical Chinese Text with Entrance Animation
-.hero-chinese-text {
+// Ultra-light inline film grain texture
+.hero-grain {
   position: absolute;
-  top: clamp(24px, 4vh, 48px);
-  left: clamp(24px, 4vw, 64px);
+  inset: 0;
+  opacity: 0.055;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cinema-mark {
+  position: absolute;
+  top: clamp(28px, 5vh, 52px);
+  right: clamp(20px, 4.5vw, 64px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: rgba(248, 244, 234, 0.85);
-  font-size: 1.8rem;
-  letter-spacing: 6px;
-  line-height: 1.3;
+  gap: 10px;
+  color: rgba(244, 239, 229, 0.72);
+  font-size: 1.35rem;
+  letter-spacing: 5px;
+  writing-mode: vertical-rl;
   pointer-events: none;
   z-index: 2;
-  animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 
-  .chinese-sub {
-    font-size: 0.85rem;
-    writing-mode: vertical-rl;
+  .mark-year {
+    font-size: 0.78rem;
     letter-spacing: 4px;
-    margin-top: 10px;
-    color: rgba(248, 244, 234, 0.7);
+    color: rgba(201, 138, 58, 0.82);
   }
 
-  @media (max-width: 600px) {
-    font-size: 1.3rem;
+  @media (max-width: 640px) {
+    font-size: 1.05rem;
     top: 20px;
-    left: 20px;
   }
 }
 
-// Hero Content Overlay with Staggered Entrance
-.hero-content {
-  position: absolute;
-  bottom: clamp(70px, 12vh, 100px);
-  left: clamp(24px, 4vw, 64px);
-  max-width: clamp(320px, 40vw, 560px);
-  color: #F8F4EA;
+.hero-body {
+  position: relative;
   z-index: 2;
-  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  padding-top: 96px;
+  padding-bottom: clamp(36px, 5vh, 60px);
+}
 
-  @media (max-width: 600px) {
-    left: 20px;
-    right: 20px;
-    bottom: 60px;
-    max-width: 100%;
-  }
+.hero-copy {
+  max-width: 640px;
+  color: var(--color-ivory-on-dark);
 }
 
 .hero-title {
-  font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+  font-size: clamp(2.45rem, 5vw, 4.45rem);
   font-weight: 500;
-  line-height: 1.15;
-  color: #F8F4EA;
-  margin: 0 0 16px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  line-height: 1.07;
+  letter-spacing: -0.018em;
+  color: var(--color-ivory-on-dark);
+  margin: 0 0 20px;
 }
 
-.hero-description {
-  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
-  line-height: 1.6;
-  color: rgba(248, 244, 234, 0.88);
-  margin-bottom: 24px;
+.hero-subtitle {
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  line-height: 1.7;
+  color: rgba(244, 239, 229, 0.84);
   font-weight: 300;
+  max-width: 52ch;
+  margin: 0 0 32px;
 }
 
-.hero-cta-btn {
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.hero-primary-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 28px;
-  background-color: transparent;
-  color: #F8F4EA;
-  border: 1px solid rgba(248, 244, 234, 0.7);
-  font-size: 1.05rem;
-  letter-spacing: 0.5px;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  position: relative;
-  overflow: hidden;
+  justify-content: center;
+  padding: 13px 28px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
 
-  .arrow {
-    transition: transform 0.25s ease;
+.hero-secondary-link {
+  color: var(--color-ivory-on-dark);
+  font-size: 0.92rem;
+  font-weight: 400;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(244, 239, 229, 0.45);
+  transition: border-color 0.25s ease, color 0.25s ease;
+
+  &:hover {
+    color: var(--color-amber);
+    border-bottom-color: var(--color-amber);
+  }
+}
+
+// Bottom 35mm Contact Strip
+.hero-reel-bar {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(244, 239, 229, 0.14);
+  background: rgba(17, 34, 32, 0.56);
+  backdrop-filter: blur(6px);
+  padding: 16px 0;
+}
+
+.reel-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.reel-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  .reel-counter {
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
+    color: var(--color-ivory-on-dark);
+    font-weight: 500;
+  }
+
+  .reel-imprint {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-amber);
+    opacity: 0.92;
+  }
+}
+
+.reel-frames {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reel-thumb {
+  position: relative;
+  width: 78px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(244, 239, 229, 0.28);
+  background: #0d1a18;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.62;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .frame-num {
+    position: absolute;
+    left: 5px;
+    bottom: 3px;
+    font-size: 0.65rem;
+    color: #F4EFE5;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.08em;
   }
 
   &:hover {
-    background-color: var(--color-burgundy);
-    border-color: var(--color-burgundy);
-    color: #FFF;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(142, 41, 41, 0.35);
-
-    .arrow {
-      transform: translateX(6px);
-    }
-  }
-}
-
-// Retro Film Timestamp with Glowing Amber Pulse
-.film-timestamp {
-  position: absolute;
-  bottom: clamp(24px, 4vh, 40px);
-  right: clamp(140px, 15vw, 220px);
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #E89A3C; // Amber / Orange vintage digital date
-  letter-spacing: 2px;
-  text-shadow: 0 0 6px rgba(232, 154, 60, 0.7);
-  z-index: 2;
-  animation: vintageDateGlow 2.8s ease-in-out infinite;
-
-  @media (max-width: 900px) {
-    right: 24px;
-    bottom: 20px;
-    font-size: 1.1rem;
-  }
-}
-
-// Right Side Thumbnails Strip with Hover Transitions
-.hero-thumbnails {
-  position: absolute;
-  top: clamp(24px, 4vh, 48px);
-  right: clamp(24px, 4vw, 64px);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  z-index: 3;
-  animation: fadeIn 1s ease forwards;
-
-  @media (max-width: 900px) {
-    display: none;
+    opacity: 0.92;
   }
 
-  .thumb-item {
-    width: clamp(80px, 7vw, 110px);
-    height: clamp(110px, 10vw, 150px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    cursor: pointer;
-    overflow: hidden;
-    opacity: 0.7;
-    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    &:hover {
-      opacity: 0.95;
-      transform: scale(1.05) translateX(-4px);
-
-      img {
-        transform: scale(1.08);
-      }
-    }
-
-    &.active {
-      opacity: 1;
-      border: 2px solid #F8F4EA;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-    }
-  }
-}
-
-// Bottom Slider Indicators
-.hero-pagination {
-  position: absolute;
-  bottom: clamp(20px, 3.5vh, 36px);
-  left: clamp(24px, 4vw, 64px);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: rgba(248, 244, 234, 0.7);
-  letter-spacing: 1px;
-  z-index: 2;
-
-  .page-current {
-    color: #F8F4EA;
-    font-weight: 600;
+  &.active {
+    opacity: 1;
+    border-color: var(--color-amber);
   }
 
   @media (max-width: 600px) {
-    left: 20px;
-    bottom: 16px;
+    width: 58px;
+    height: 36px;
   }
+}
+
+.reel-fade-enter-active,
+.reel-fade-leave-active {
+  transition: opacity 0.55s ease;
+}
+
+.reel-fade-enter-from,
+.reel-fade-leave-to {
+  opacity: 0;
 }
 </style>

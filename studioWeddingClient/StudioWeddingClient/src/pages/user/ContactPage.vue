@@ -1,65 +1,150 @@
 <template>
   <div class="contact-page">
-    <main class="contact-main-content studio-container">
-      <!-- Breadcrumb Trail -->
-      <nav class="breadcrumb-trail font-serif" aria-label="Breadcrumb">
-        <router-link to="/trang-chu">Trang chủ</router-link>
-        <span class="sep">/</span>
-        <span class="current-crumb">Liên hệ</span>
-      </nav>
-
-      <!-- Page Heading -->
-      <div class="page-title-row" v-reveal>
-        <div class="wedding-chinese-tag q-mb-sm">
-          <span>囍 喜事聯絡 · ĐẶT LỊCH & TƯ VẤN NGÀY CƯỚI</span>
-        </div>
-        <h1 class="page-main-title font-serif">Liên hệ</h1>
+    <!-- Top Breadcrumb Bar -->
+    <section class="page-breadcrumb-bar">
+      <div class="studio-container">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <router-link to="/trang-chu">Trang chủ</router-link>
+          <span class="sep">/</span>
+          <span class="current-crumb">Liên hệ</span>
+        </nav>
       </div>
+    </section>
 
-      <!-- Main 3-Column / Editorial Grid matching Mockup -->
-      <div class="contact-layout-grid">
-        <!-- 1. Left Column: Contact Details & Map Card -->
-        <div class="contact-info-col" v-reveal="'fade-left'">
-          <div class="info-items-list font-serif">
-            <!-- Địa chỉ -->
-            <div class="info-entry">
-              <span class="entry-icon"><i class="fa-solid fa-location-dot"></i></span>
-              <div class="entry-text">
-                <span class="entry-label">Địa chỉ</span>
-                <p class="entry-val">123 Nguyễn Văn Cừ, Quận 5, TP.HCM</p>
+    <main class="contact-main studio-container">
+      <!-- Editorial Masthead -->
+      <header class="page-masthead">
+        <div class="masthead-left">
+          <span class="masthead-kicker">LIÊN HỆ · ĐẶT LỊCH TƯ VẤN</span>
+          <h1 class="masthead-title font-serif">Gửi Lời Hẹn Với Phòng Ảnh</h1>
+        </div>
+        <p class="masthead-lead">
+          Chia sẻ ngày cưới dự kiến và câu chuyện của hai bạn — đội ngũ Hỷ Sự Studio sẽ chuẩn bị sẵn trà ấm, bộ ảnh mẫu và tư vấn chi tiết trong vòng 24 giờ.
+        </p>
+      </header>
+
+      <!-- Main Editorial 2-Column Split -->
+      <div class="contact-grid">
+        <!-- Left: Stationery Consultation Sheet -->
+        <section class="stationery-sheet">
+          <div class="sheet-head">
+            <div>
+              <span class="sheet-kicker">PHIẾU HẸN TƯ VẤN · 預約單</span>
+              <h2 class="sheet-title font-serif">Gửi Yêu Cầu Tư Vấn</h2>
+            </div>
+            <span class="sheet-seal font-chinese" aria-hidden="true">囍</span>
+          </div>
+
+          <form @submit.prevent="handleSubmit" class="consultation-form">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="field-label" for="contact-name">Họ và tên <span class="req">*</span></label>
+                <input
+                  id="contact-name"
+                  v-model="form.fullName"
+                  type="text"
+                  class="editorial-input"
+                  placeholder="Ví dụ: Nguyễn Minh Anh"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="contact-phone">Số điện thoại <span class="req">*</span></label>
+                <input
+                  id="contact-phone"
+                  v-model="form.phone"
+                  type="tel"
+                  class="editorial-input"
+                  placeholder="0912 345 678"
+                  required
+                />
               </div>
             </div>
 
-            <!-- Điện thoại -->
-            <div class="info-entry">
-              <span class="entry-icon"><i class="fa-solid fa-phone"></i></span>
-              <div class="entry-text">
-                <span class="entry-label">Điện thoại</span>
-                <p class="entry-val">+84 912 345 678</p>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="field-label" for="contact-email">Email liên hệ</label>
+                <input
+                  id="contact-email"
+                  v-model="form.email"
+                  type="email"
+                  class="editorial-input"
+                  placeholder="email@example.com"
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="contact-date">Ngày cưới dự kiến</label>
+                <input
+                  id="contact-date"
+                  v-model="form.weddingDate"
+                  type="date"
+                  class="editorial-input"
+                />
               </div>
             </div>
 
-            <!-- Email -->
-            <div class="info-entry">
-              <span class="entry-icon"><i class="fa-regular fa-envelope"></i></span>
-              <div class="entry-text">
-                <span class="entry-label">Email</span>
-                <p class="entry-val">hello@weddingstudio.vn</p>
-              </div>
+            <div class="form-field">
+              <label class="field-label" for="contact-note">Chia sẻ về mong muốn của bạn</label>
+              <textarea
+                id="contact-note"
+                v-model="form.message"
+                rows="5"
+                class="editorial-textarea"
+                placeholder="Gói chụp bạn quan tâm, phong cách trang phục, bối cảnh Sài Gòn hay phim trường..."
+              ></textarea>
             </div>
 
-            <!-- Giờ làm việc -->
-            <div class="info-entry">
-              <span class="entry-icon"><i class="fa-regular fa-clock"></i></span>
-              <div class="entry-text">
-                <span class="entry-label">Giờ làm việc</span>
-                <p class="entry-val">8:00 - 20:00 (T2 - CN)</p>
-              </div>
+            <div class="form-footer">
+              <p class="form-note">Thông tin của bạn được bảo mật và chỉ dùng để liên hệ tư vấn lịch chụp.</p>
+              <button
+                type="submit"
+                class="btn-vintage submit-btn"
+                :disabled="isSubmitting"
+              >
+                <span v-if="!isSubmitting">Gửi yêu cầu tư vấn</span>
+                <span v-else class="loading-state">
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                  <span>Đang gửi yêu cầu...</span>
+                </span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Editorial Portrait + Concierge Details + Map -->
+        <aside class="studio-concierge">
+          <figure class="concierge-portrait">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+              alt="Không gian Hỷ Sự Studio"
+              class="portrait-img film-photo"
+              loading="lazy"
+            />
+            <span class="vertical-colophon font-chinese">喜事 · 百年好合</span>
+          </figure>
+
+          <div class="concierge-ledger">
+            <div class="ledger-item">
+              <span class="item-label">Địa chỉ phòng ảnh</span>
+              <span class="item-val">123 Nguyễn Văn Cừ, Quận 5, TP. Hồ Chí Minh</span>
+            </div>
+            <div class="ledger-item">
+              <span class="item-label">Hotline tư vấn</span>
+              <a href="tel:+84912345678" class="item-val item-link">+84 912 345 678</a>
+            </div>
+            <div class="ledger-item">
+              <span class="item-label">Thư điện tử</span>
+              <a href="mailto:hello@weddingstudio.vn" class="item-val item-link">hello@weddingstudio.vn</a>
+            </div>
+            <div class="ledger-item">
+              <span class="item-label">Giờ đón khách</span>
+              <span class="item-val">08:00 — 20:00 (Thứ 2 — Chủ Nhật)</span>
             </div>
           </div>
 
-          <!-- Stylized Map Frame -->
-          <div class="map-frame-box">
+          <div class="map-frame">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.6512356598586!2d106.68002637480546!3d10.76133998938634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f1b7c3ed289%3A0xa06651894598e488!2zMTIzIMSQLiBOZ3V54buFbiBWxINuIEPhu6ssIFBoxrDhu51uZyA0LCBRdeG6rW4gNSwgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1710000000000!5m2!1svi!2s"
               class="map-iframe"
@@ -68,106 +153,8 @@
               referrerpolicy="no-referrer-when-downgrade"
               title="Bản đồ chỉ đường đến Hỷ Sự Studio"
             ></iframe>
-            <div class="map-quote-badge font-serif">
-              <span>Come as you are — We capture the soul</span>
-            </div>
           </div>
-        </div>
-
-        <!-- 2. Middle Column: Consultation Form -->
-        <div class="contact-form-col" v-reveal>
-          <div class="form-card-box">
-            <h2 class="form-title font-serif">Gửi yêu cầu tư vấn</h2>
-
-            <form @submit.prevent="handleSubmit" class="consultation-form">
-              <!-- Row 1: Họ tên & Số điện thoại -->
-              <div class="form-row-2">
-                <div class="form-field">
-                  <label class="field-label font-serif">Họ và tên *</label>
-                  <input
-                    v-model="form.fullName"
-                    type="text"
-                    class="vintage-input font-serif"
-                    placeholder="Nguyễn Văn A"
-                    required
-                  />
-                </div>
-
-                <div class="form-field">
-                  <label class="field-label font-serif">Số điện thoại *</label>
-                  <input
-                    v-model="form.phone"
-                    type="tel"
-                    class="vintage-input font-serif"
-                    placeholder="0912 345 678"
-                    required
-                  />
-                </div>
-              </div>
-
-              <!-- Row 2: Email & Ngày cưới -->
-              <div class="form-row-2">
-                <div class="form-field">
-                  <label class="field-label font-serif">Email</label>
-                  <input
-                    v-model="form.email"
-                    type="email"
-                    class="vintage-input font-serif"
-                    placeholder="email@example.com"
-                  />
-                </div>
-
-                <div class="form-field">
-                  <label class="field-label font-serif">Ngày cưới dự kiến</label>
-                  <input
-                    v-model="form.weddingDate"
-                    type="date"
-                    class="vintage-input font-serif"
-                  />
-                </div>
-              </div>
-
-              <!-- Row 3: Nội dung -->
-              <div class="form-field">
-                <label class="field-label font-serif">Nội dung</label>
-                <textarea
-                  v-model="form.message"
-                  rows="4"
-                  class="vintage-textarea font-serif"
-                  placeholder="Nhập nội dung..."
-                ></textarea>
-              </div>
-
-              <!-- Submit Button -->
-              <button
-                type="submit"
-                class="btn-vintage-submit font-serif"
-                :disabled="isSubmitting"
-              >
-                <span v-if="!isSubmitting">Gửi yêu cầu</span>
-                <span v-else class="loading-state">
-                  <i class="fa-solid fa-spinner fa-spin q-mr-sm"></i>
-                  Đang gửi yêu cầu...
-                </span>
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <!-- 3. Right Column: Vertical Vintage Photo Banner (Mockup Match) -->
-        <div class="contact-photo-col" v-reveal="'fade-right'">
-          <div class="vertical-photo-frame">
-            <img
-              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
-              alt="Hỷ Sự Studio Hong Kong Vintage Aesthetic"
-              class="photo-vertical film-photo"
-              loading="lazy"
-            />
-            <div class="vertical-tag font-chinese">
-              喜事・百年好合
-            </div>
-          </div>
-        </div>
+        </aside>
       </div>
     </main>
   </div>
@@ -221,7 +208,6 @@ async function handleSubmit() {
         timeout: 4000,
       })
 
-      // Reset form
       form.fullName = ''
       form.phone = ''
       form.email = ''
@@ -255,97 +241,284 @@ async function handleSubmit() {
   min-height: 100vh;
   background-color: var(--color-paper);
   color: var(--color-ink);
-  padding: 24px 0 80px;
+  padding-bottom: 88px;
 }
 
-.breadcrumb-trail {
-  margin-bottom: 24px;
+.page-breadcrumb-bar {
+  background-color: var(--color-paper-light);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 13px 0;
 }
 
-.page-title-row {
-  margin-bottom: 36px;
+.contact-main {
+  padding-top: clamp(32px, 5vw, 56px);
+}
 
-  .page-main-title {
-    font-size: clamp(2rem, 3.5vw, 2.5rem);
+// Masthead
+.page-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px 48px;
+  align-items: end;
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+
+  @media (max-width: 840px) {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .masthead-kicker {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--color-burgundy);
     font-weight: 600;
-    color: var(--color-ink);
+    margin-bottom: 10px;
+  }
+
+  .masthead-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.08;
     margin: 0;
-    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .masthead-lead {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+    margin: 0;
   }
 }
 
-// 3-Column Layout matching Mockup
-.contact-layout-grid {
+// Main 2-Column Editorial Split
+.contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.35fr 0.65fr;
-  gap: 32px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
 
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr 1.3fr;
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
 
-    .contact-photo-col {
-      display: none;
+// Left: Stationery Form
+.stationery-sheet {
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-burgundy);
+  padding: clamp(26px, 4vw, 44px);
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 22px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--color-border-light);
+
+    .sheet-kicker {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--color-muted);
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .sheet-seal {
+      width: 36px;
+      height: 36px;
+      background-color: var(--color-burgundy);
+      color: var(--color-ivory-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
     }
   }
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .consultation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-ink);
+
+      .req {
+        color: var(--color-burgundy);
+      }
+    }
+
+    .editorial-input,
+    .editorial-textarea {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xs);
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--color-ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: var(--color-burgundy);
+        box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.08);
+      }
+
+      &::placeholder {
+        color: var(--color-muted);
+      }
+    }
+
+    .editorial-textarea {
+      resize: vertical;
+      line-height: 1.65;
+    }
+  }
+
+  .form-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 8px;
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      margin: 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+
+      .loading-state {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    }
   }
 }
 
-// Left Column: Contact Info & Map
-.contact-info-col {
+// Right: Concierge Column
+.studio-concierge {
   display: flex;
   flex-direction: column;
   gap: 24px;
 
-  .info-items-list {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
+  .concierge-portrait {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-paper-dark);
 
-  .info-entry {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-
-    .entry-icon {
-      font-size: 1.1rem;
-      color: var(--color-ink);
-      margin-top: 2px;
-      width: 20px;
-      display: flex;
-      justify-content: center;
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .entry-text {
+    .vertical-colophon {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      writing-mode: vertical-rl;
+      background-color: rgba(155, 29, 32, 0.92);
+      color: var(--color-ivory-on-dark);
+      padding: 10px 6px;
+      font-size: 0.84rem;
+      letter-spacing: 0.25em;
+    }
+  }
+
+  .concierge-ledger {
+    background-color: var(--color-paper-light);
+    border: 1px solid var(--color-border);
+    padding: 6px 24px;
+
+    .ledger-item {
       display: flex;
       flex-direction: column;
+      gap: 3px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-border-light);
 
-      .entry-label {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: var(--color-ink);
-        margin-bottom: 2px;
+      &:last-child {
+        border-bottom: none;
       }
 
-      .entry-val {
-        font-size: 0.95rem;
-        color: var(--color-ink-soft);
-        margin: 0;
+      .item-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+
+      .item-val {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--color-ink);
+      }
+
+      .item-link {
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: var(--color-burgundy);
+        }
       }
     }
   }
 
-  .map-frame-box {
-    position: relative;
+  .map-frame {
     width: 100%;
-    height: 180px;
+    height: 210px;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
     overflow: hidden;
     background-color: var(--color-paper-light);
 
@@ -353,163 +526,7 @@ async function handleSubmit() {
       width: 100%;
       height: 100%;
       border: 0;
-      filter: saturate(0.85) contrast(0.95);
-    }
-
-    .map-quote-badge {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      background-color: rgba(24, 35, 34, 0.85);
-      color: #FAF7F0;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      text-align: center;
-      backdrop-filter: blur(2px);
-      border-radius: 2px;
-    }
-  }
-}
-
-// Center Column: Form
-.contact-form-col {
-  .form-card-box {
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    padding: 28px 32px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-
-    @media (max-width: 600px) {
-      padding: 20px;
-    }
-  }
-
-  .form-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    margin: 0 0 20px;
-  }
-
-  .consultation-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    flex-grow: 1;
-  }
-
-  .form-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-  }
-
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-
-    .field-label {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--color-ink);
-    }
-
-    .vintage-input,
-    .vintage-textarea {
-      width: 100%;
-      background-color: var(--color-paper);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xs);
-      padding: 9px 12px;
-      font-size: 0.92rem;
-      color: var(--color-ink);
-      outline: none;
-      transition: border-color 0.2s ease;
-
-      &:focus {
-        border-color: var(--color-burgundy);
-      }
-
-      &::placeholder {
-        color: var(--color-muted);
-        font-style: italic;
-      }
-    }
-
-    .vintage-textarea {
-      resize: vertical;
-    }
-  }
-
-  .btn-vintage-submit {
-    margin-top: auto;
-    padding: 12px;
-    background-color: var(--color-burgundy);
-    color: #FAF7F0;
-    border: 1px solid var(--color-burgundy-dark);
-    border-radius: 2px;
-    font-size: 1.05rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.25s ease;
-    width: 100%;
-
-    &:hover:not(:disabled) {
-      background-color: var(--color-burgundy-dark);
-    }
-
-    &:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-  }
-}
-
-// Right Column: Vertical Photo Frame
-.contact-photo-col {
-  .vertical-photo-frame {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    min-height: 400px;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    background-color: var(--color-paper-dark);
-
-    .photo-vertical {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s ease;
-
-      &:hover {
-        transform: scale(1.03);
-      }
-    }
-
-    .vertical-tag {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      writing-mode: vertical-rl;
-      background-color: var(--color-burgundy);
-      color: #FAF7F0;
-      padding: 12px 6px;
-      font-size: 0.95rem;
-      letter-spacing: 4px;
-      border-radius: 2px;
+      filter: saturate(0.8) contrast(0.96);
     }
   }
 }
