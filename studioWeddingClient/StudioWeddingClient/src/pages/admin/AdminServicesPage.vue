@@ -1,16 +1,5 @@
 <template>
   <div class="admin-cms-page">
-    <div class="cms-top-bar">
-      <div>
-        <h2 class="cms-heading font-serif">Danh Mục Dịch Vụ Cưới</h2>
-        <p class="cms-sub">Thêm mới, cập nhật giá, hình ảnh đại diện và trạng thái hiển thị của các dịch vụ lẻ.</p>
-      </div>
-      <button type="button" class="btn-primary-cms" @click="openDialog(null)">
-        <i class="fa-solid fa-plus"></i>
-        <span>Thêm Dịch Vụ</span>
-      </button>
-    </div>
-
     <AdminDataTableShell
       v-model:search="filters.search"
       search-placeholder="Tìm tên dịch vụ hoặc slug..."
@@ -28,6 +17,19 @@
       @update:page="changePage"
       @update:page-size="changePageSize"
     >
+      <template #header>
+        <div class="cms-top-bar">
+          <div>
+            <h2 class="cms-heading font-serif">Danh Mục Dịch Vụ Cưới</h2>
+            <p class="cms-sub">Thêm mới, cập nhật giá, hình ảnh đại diện và trạng thái hiển thị của các dịch vụ lẻ.</p>
+          </div>
+          <button type="button" class="btn-primary-cms" @click="openDialog(null)">
+            <i class="fa-solid fa-plus"></i>
+            <span>Thêm Dịch Vụ</span>
+          </button>
+        </div>
+      </template>
+
       <template #filters>
         <select v-model="filters.status" class="pill-filter" @change="applyFilters">
           <option value="ALL">Tất cả trạng thái</option>
@@ -348,7 +350,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 
   .cms-heading {
     margin: 0;

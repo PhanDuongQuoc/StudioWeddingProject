@@ -355,22 +355,6 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
-.pill-filter {
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #dfd9cf;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #242421;
-  font-size: 0.85rem;
-  outline: none;
-  cursor: pointer;
-
-  &:focus {
-    border-color: var(--color-burgundy);
-  }
-}
-
 .code-link {
   border: none;
   background: none;

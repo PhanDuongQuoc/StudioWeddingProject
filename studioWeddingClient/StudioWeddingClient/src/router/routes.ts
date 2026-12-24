@@ -23,6 +23,11 @@ const routes: RouteRecordRaw[] = [
       { path: 'banner', component: () => import('@/pages/admin/AdminBannersPage.vue') },
       { path: 'dich-vu', component: () => import('@/pages/admin/AdminServicesPage.vue') },
       { path: 'goi-cuoi', component: () => import('@/pages/admin/AdminPackagesPage.vue') },
+      {
+        path: 'phan-quyen',
+        component: () => import('@/pages/admin/AdminRbacPage.vue'),
+        meta: { requiresOnlyAdmin: true }
+      },
     ],
   },
   {

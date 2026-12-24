@@ -249,20 +249,6 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
-.pill-filter {
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #dfd9cf;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #242421;
-  font-size: 0.85rem;
-  outline: none;
-  cursor: pointer;
-
-  &:focus { border-color: var(--color-burgundy); }
-}
-
 .code-txt { color: #1f2421; text-decoration: underline; text-underline-offset: 3px; }
 .bold-txt { font-weight: 600; color: #1f2421; }
 .sub-txt { font-size: 0.76rem; color: #8c8880; }
