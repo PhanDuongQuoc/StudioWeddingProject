@@ -16,22 +16,34 @@
       <HeroSection :banners="homeData?.banners || []" />
 
       <!-- 2. Editorial Story Interlude -->
-      <EditorialInterludeSection />
+      <div v-reveal="'fade-up'">
+        <EditorialInterludeSection />
+      </div>
 
       <!-- 3. Asymmetric Editorial Lookbook Albums -->
-      <FeaturedAlbumsSection :albums="homeData?.featuredAlbums || []" />
+      <div v-reveal="'fade-up'">
+        <FeaturedAlbumsSection :albums="homeData?.featuredAlbums || []" />
+      </div>
 
       <!-- 4. Midnight Jade Darkroom Services Directory -->
-      <ServicesSection :services="homeData?.services || []" />
+      <div v-reveal="'fade-up'">
+        <ServicesSection :services="homeData?.services || []" />
+      </div>
 
       <!-- 5. 1990s Wedding Invitation Package Folios -->
-      <PackagesSection :packages="homeData?.packages || []" />
+      <div v-reveal="'fade-up'">
+        <PackagesSection :packages="homeData?.packages || []" />
+      </div>
 
       <!-- 6. Couple Love Letters & Screening Notes -->
-      <ReviewsSection :reviews="homeData?.reviews || []" />
+      <div v-reveal="'fade-up'">
+        <ReviewsSection :reviews="homeData?.reviews || []" />
+      </div>
 
       <!-- 7. Tea Appointment & Stationery Consultation Split -->
-      <ContactCtaSection />
+      <div v-reveal="'fade-up'">
+        <ContactCtaSection />
+      </div>
     </main>
   </div>
 </template>

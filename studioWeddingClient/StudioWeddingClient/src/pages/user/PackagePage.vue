@@ -31,7 +31,7 @@
 
       <div class="studio-container page-body">
         <!-- Editorial Masthead -->
-        <header class="page-masthead">
+        <header v-reveal="'fade-up'" class="page-masthead">
           <div class="masthead-left">
             <span class="masthead-kicker">THIỆP BÁO GIÁ · 婚紗套系</span>
             <h1 class="masthead-title font-serif">Gói Cưới Trọn Gói</h1>
@@ -48,7 +48,7 @@
         </div>
 
         <!-- 3-Column Invitation Folio Cards -->
-        <div v-else class="packages-catalog-grid">
+        <div v-else v-reveal="'stagger'" class="packages-catalog-grid">
           <article
             v-for="(pkg, idx) in packages"
             :key="pkg.packageId"

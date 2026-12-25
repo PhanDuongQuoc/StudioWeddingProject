@@ -33,6 +33,7 @@
         <router-link to="/album" class="nav-link" active-class="active">Album</router-link>
         <router-link to="/dich-vu" class="nav-link" active-class="active">Dịch vụ</router-link>
         <router-link to="/goi-cuoi" class="nav-link" active-class="active">Gói cưới</router-link>
+        <router-link to="/mau-thiep-cuoi" class="nav-link" active-class="active">Thiệp cưới</router-link>
         <router-link to="/tra-cuu" class="nav-link" active-class="active">Tra cứu đơn</router-link>
         <router-link to="/lien-he" class="nav-link" active-class="active">Liên hệ</router-link>
       </nav>
@@ -65,6 +66,12 @@
                   <q-icon name="fa-regular fa-calendar-check" size="15px" />
                 </q-item-section>
                 <q-item-section>Lịch đặt của tôi</q-item-section>
+              </q-item>
+              <q-item clickable v-close-popup to="/thiep-cuoi-cua-toi">
+                <q-item-section avatar>
+                  <q-icon name="fa-regular fa-envelope-open" size="15px" />
+                </q-item-section>
+                <q-item-section>Thiệp cưới của tôi</q-item-section>
               </q-item>
               <q-item clickable v-close-popup v-if="authStore.isAdminOrStaff" to="/quan-tri-hy-su-studio">
                 <q-item-section avatar>
@@ -185,19 +192,24 @@
               <span class="link-txt font-serif">Gói cưới</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
-            <router-link to="/dat-lich" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+            <router-link to="/mau-thiep-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
               <span class="link-idx">06</span>
+              <span class="link-txt font-serif">Thiệp cưới online</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/dat-lich" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">07</span>
               <span class="link-txt font-serif">Giỏ đặt lịch</span>
               <span v-if="cartStore.totalQuantity > 0" class="drawer-cart-pill">{{ cartStore.totalQuantity }}</span>
               <i v-else class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/tra-cuu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">07</span>
+              <span class="link-idx">08</span>
               <span class="link-txt font-serif">Tra cứu đơn đặt</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/lien-he" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">08</span>
+              <span class="link-idx">09</span>
               <span class="link-txt font-serif">Liên hệ tư vấn</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
