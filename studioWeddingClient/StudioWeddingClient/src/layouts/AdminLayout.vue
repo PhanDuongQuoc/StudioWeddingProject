@@ -183,6 +183,15 @@
             <i class="fa-solid fa-box-open nav-ico"></i>
             <span class="nav-txt">Gói cưới trọn gói</span>
           </router-link>
+
+          <router-link
+            to="/quan-tri-hy-su-studio/mau-thiep-cuoi"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-regular fa-envelope-open nav-ico"></i>
+            <span class="nav-txt">Mẫu thiệp cưới</span>
+          </router-link>
         </nav>
 
         <nav v-if="authStore.hasRole('ADMIN')" class="nav-group" aria-label="Hệ thống">
@@ -272,6 +281,7 @@ const currentPageTitle = computed(() => {
   if (path.includes('/banner')) return 'Banner & Ảnh trang chủ'
   if (path.includes('/dich-vu')) return 'Quản lý dịch vụ cưới'
   if (path.includes('/goi-cuoi')) return 'Quản lý gói cưới trọn gói'
+  if (path.includes('/mau-thiep-cuoi')) return 'Mẫu thiệp cưới & Trang cưới cặp đôi'
   if (path.includes('/phan-quyen')) return 'Tài khoản & Phân quyền'
   return 'Hệ thống quản trị'
 })

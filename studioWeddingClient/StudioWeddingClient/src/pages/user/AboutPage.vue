@@ -82,7 +82,7 @@
       <!-- Section 2: Hairline Typographic Milestones -->
       <section class="milestones-band">
         <div class="studio-container">
-          <div class="milestones-grid">
+          <div v-reveal="'stagger'" class="milestones-grid">
             <div class="milestone-cell">
               <span class="milestone-index">01</span>
               <div class="milestone-num font-serif">{{ aboutData.yearsExperience }}+</div>

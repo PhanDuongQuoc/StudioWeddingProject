@@ -31,7 +31,7 @@
 
       <div class="studio-container page-body">
         <!-- Editorial Masthead -->
-        <header class="page-masthead">
+        <header v-reveal="'fade-up'" class="page-masthead">
           <div class="masthead-left">
             <span class="masthead-kicker">KHO LƯU TRỮ · 攝影集</span>
             <h1 class="masthead-title font-serif">Album Ảnh Cưới</h1>
@@ -83,7 +83,7 @@
               </button>
             </div>
 
-            <div v-else class="albums-grid">
+            <div v-else v-reveal="'stagger'" class="albums-grid">
               <article
                 v-for="(album, idx) in albums"
                 :key="album.albumId"

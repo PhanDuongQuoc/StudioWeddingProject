@@ -26,6 +26,7 @@ using StudioWeddingServer.Services.UserPageServices.ProfileServices;
 using StudioWeddingServer.Services.UserPageServices.ReviewServices;
 using StudioWeddingServer.Services.UserPageServices.SendEmailServices;
 using StudioWeddingServer.Services.UserPageServices.ServiceServices;
+using StudioWeddingServer.Services.UserPageServices.WeddingTemplateServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +59,7 @@ builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IWeddingTemplateService, WeddingTemplateService>();
 builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
 builder.Services.AddScoped<JwtService>();
 

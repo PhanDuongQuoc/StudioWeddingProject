@@ -521,6 +521,7 @@ public class AdminUserRoleController : ControllerBase
         if (upper.StartsWith("BANNER")) return ("BANNER", "Banner trang chủ");
         if (upper.StartsWith("SERVICE")) return ("SERVICE", "Dịch vụ cưới");
         if (upper.StartsWith("PACKAGE")) return ("PACKAGE", "Gói cưới trọn gói");
+        if (upper.StartsWith("TEMPLATE")) return ("TEMPLATE", "Mẫu thiệp cưới");
         if (upper.StartsWith("REVIEW")) return ("REVIEW", "Đánh giá khách hàng");
         if (upper.StartsWith("USER") || upper.StartsWith("ROLE")) return ("USER", "Tài khoản & Hệ thống");
         return ("OTHER", "Quyền khác");

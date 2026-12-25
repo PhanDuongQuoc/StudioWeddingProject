@@ -29,6 +29,8 @@ public partial class StudioWeddingDbContext : DbContext
 
     public virtual DbSet<ContactRequest> ContactRequests { get; set; }
 
+    public virtual DbSet<CoupleWedding> CoupleWeddings { get; set; }
+
     public virtual DbSet<Customer> Customers { get; set; }
 
     public virtual DbSet<ImageBanner> ImageBanners { get; set; }
@@ -57,7 +59,11 @@ public partial class StudioWeddingDbContext : DbContext
 
     public virtual DbSet<UserRole> UserRoles { get; set; }
 
+    public virtual DbSet<WeddingRsvp> WeddingRsvps { get; set; }
 
+    public virtual DbSet<WeddingTemplate> WeddingTemplates { get; set; }
+
+    public virtual DbSet<WeddingWish> WeddingWishes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -339,6 +345,77 @@ public partial class StudioWeddingDbContext : DbContext
                 .HasForeignKey(d => d.HandledBy)
                 .OnDelete(DeleteBehavior.SetNull)
                 .HasConstraintName("fk_contact_requests_user");
+        });
+
+        modelBuilder.Entity<CoupleWedding>(entity =>
+        {
+            entity.HasKey(e => e.WeddingId).HasName("couple_weddings_pkey");
+
+            entity.ToTable("couple_weddings");
+
+            entity.HasIndex(e => e.Status, "idx_couple_weddings_status");
+
+            entity.HasIndex(e => e.TemplateId, "idx_couple_weddings_template_id");
+
+            entity.HasIndex(e => e.UserId, "idx_couple_weddings_user_id");
+
+            entity.HasIndex(e => e.Slug, "uq_couple_weddings_slug").IsUnique();
+
+            entity.Property(e => e.WeddingId).HasColumnName("wedding_id");
+            entity.Property(e => e.BookingId).HasColumnName("booking_id");
+            entity.Property(e => e.BrideName)
+                .HasMaxLength(150)
+                .HasColumnName("bride_name");
+            entity.Property(e => e.ContentJson)
+                .HasDefaultValueSql("'{}'::jsonb")
+                .HasColumnType("jsonb")
+                .HasColumnName("content_json");
+            entity.Property(e => e.CoverImageUrl).HasColumnName("cover_image_url");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.EventDate).HasColumnName("event_date");
+            entity.Property(e => e.GroomName)
+                .HasMaxLength(150)
+                .HasColumnName("groom_name");
+            entity.Property(e => e.MusicUrl).HasColumnName("music_url");
+            entity.Property(e => e.PublishedAt).HasColumnName("published_at");
+            entity.Property(e => e.Slug)
+                .HasMaxLength(160)
+                .HasColumnName("slug");
+            entity.Property(e => e.Status)
+                .HasMaxLength(30)
+                .HasDefaultValueSql("'DRAFT'::character varying")
+                .HasColumnName("status");
+            entity.Property(e => e.TemplateId).HasColumnName("template_id");
+            entity.Property(e => e.Title)
+                .HasMaxLength(220)
+                .HasColumnName("title");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("updated_at");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.VenueAddress).HasColumnName("venue_address");
+            entity.Property(e => e.VenueName)
+                .HasMaxLength(255)
+                .HasColumnName("venue_name");
+            entity.Property(e => e.ViewCount)
+                .HasDefaultValue(0)
+                .HasColumnName("view_count");
+
+            entity.HasOne(d => d.Booking).WithMany(p => p.CoupleWeddings)
+                .HasForeignKey(d => d.BookingId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("fk_couple_weddings_booking");
+
+            entity.HasOne(d => d.Template).WithMany(p => p.CoupleWeddings)
+                .HasForeignKey(d => d.TemplateId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("fk_couple_weddings_template");
+
+            entity.HasOne(d => d.User).WithMany(p => p.CoupleWeddings)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("fk_couple_weddings_user");
         });
 
         modelBuilder.Entity<Customer>(entity =>
@@ -742,6 +819,122 @@ public partial class StudioWeddingDbContext : DbContext
             entity.HasOne(d => d.User).WithMany(p => p.UserRoles)
                 .HasForeignKey(d => d.UserId)
                 .HasConstraintName("fk_user_roles_user");
+        });
+
+        modelBuilder.Entity<WeddingRsvp>(entity =>
+        {
+            entity.HasKey(e => e.RsvpId).HasName("wedding_rsvps_pkey");
+
+            entity.ToTable("wedding_rsvps");
+
+            entity.HasIndex(e => new { e.WeddingId, e.CreatedAt }, "idx_wedding_rsvps_wedding_id").IsDescending(false, true);
+
+            entity.Property(e => e.RsvpId).HasColumnName("rsvp_id");
+            entity.Property(e => e.AttendanceStatus)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'ATTENDING'::character varying")
+                .HasColumnName("attendance_status");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.GuestCount)
+                .HasDefaultValue(1)
+                .HasColumnName("guest_count");
+            entity.Property(e => e.GuestName)
+                .HasMaxLength(150)
+                .HasColumnName("guest_name");
+            entity.Property(e => e.GuestSide)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'BOTH'::character varying")
+                .HasColumnName("guest_side");
+            entity.Property(e => e.Note).HasColumnName("note");
+            entity.Property(e => e.Phone)
+                .HasMaxLength(30)
+                .HasColumnName("phone");
+            entity.Property(e => e.WeddingId).HasColumnName("wedding_id");
+
+            entity.HasOne(d => d.Wedding).WithMany(p => p.WeddingRsvps)
+                .HasForeignKey(d => d.WeddingId)
+                .HasConstraintName("fk_wedding_rsvps_wedding");
+        });
+
+        modelBuilder.Entity<WeddingTemplate>(entity =>
+        {
+            entity.HasKey(e => e.TemplateId).HasName("wedding_templates_pkey");
+
+            entity.ToTable("wedding_templates");
+
+            entity.HasIndex(e => new { e.IsActive, e.DisplayOrder }, "idx_wedding_templates_active_order");
+
+            entity.HasIndex(e => e.TemplateKey, "uq_wedding_templates_key").IsUnique();
+
+            entity.Property(e => e.TemplateId).HasColumnName("template_id");
+            entity.Property(e => e.Category)
+                .HasMaxLength(80)
+                .HasDefaultValueSql("'Vintage'::character varying")
+                .HasColumnName("category");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.DefaultConfigJson)
+                .HasDefaultValueSql("'{}'::jsonb")
+                .HasColumnType("jsonb")
+                .HasColumnName("default_config_json");
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.DisplayOrder)
+                .HasDefaultValue(0)
+                .HasColumnName("display_order");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.IsFeatured)
+                .HasDefaultValue(false)
+                .HasColumnName("is_featured");
+            entity.Property(e => e.IsFreeWithVip)
+                .HasDefaultValue(true)
+                .HasColumnName("is_free_with_vip");
+            entity.Property(e => e.Name)
+                .HasMaxLength(180)
+                .HasColumnName("name");
+            entity.Property(e => e.PreviewImageUrl).HasColumnName("preview_image_url");
+            entity.Property(e => e.Price)
+                .HasPrecision(15, 2)
+                .HasColumnName("price");
+            entity.Property(e => e.TemplateKey)
+                .HasMaxLength(80)
+                .HasColumnName("template_key");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("updated_at");
+        });
+
+        modelBuilder.Entity<WeddingWish>(entity =>
+        {
+            entity.HasKey(e => e.WishId).HasName("wedding_wishes_pkey");
+
+            entity.ToTable("wedding_wishes");
+
+            entity.HasIndex(e => new { e.WeddingId, e.IsVisible, e.CreatedAt }, "idx_wedding_wishes_wedding_id").IsDescending(false, false, true);
+
+            entity.Property(e => e.WishId).HasColumnName("wish_id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.GuestName)
+                .HasMaxLength(150)
+                .HasColumnName("guest_name");
+            entity.Property(e => e.IsVisible)
+                .HasDefaultValue(true)
+                .HasColumnName("is_visible");
+            entity.Property(e => e.Message).HasColumnName("message");
+            entity.Property(e => e.Relationship)
+                .HasMaxLength(100)
+                .HasColumnName("relationship");
+            entity.Property(e => e.WeddingId).HasColumnName("wedding_id");
+
+            entity.HasOne(d => d.Wedding).WithMany(p => p.WeddingWishes)
+                .HasForeignKey(d => d.WeddingId)
+                .HasConstraintName("fk_wedding_wishes_wedding");
         });
 
         OnModelCreatingPartial(modelBuilder);

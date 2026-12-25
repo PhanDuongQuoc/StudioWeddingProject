@@ -31,7 +31,7 @@
 
       <div class="studio-container page-body">
         <!-- Editorial Masthead -->
-        <header class="page-masthead">
+        <header v-reveal="'fade-up'" class="page-masthead">
           <div class="masthead-left">
             <span class="masthead-kicker">DỊCH VỤ PHÒNG ẢNH · 服務項目</span>
             <h1 class="masthead-title font-serif">Dịch Vụ Cưới Nghệ Thuật</h1>
@@ -48,7 +48,7 @@
         </div>
 
         <!-- 3-Column Editorial Directory Grid -->
-        <div v-else class="services-catalog-grid">
+        <div v-else v-reveal="'stagger'" class="services-catalog-grid">
           <article
             v-for="(service, idx) in services"
             :key="service.serviceId"
