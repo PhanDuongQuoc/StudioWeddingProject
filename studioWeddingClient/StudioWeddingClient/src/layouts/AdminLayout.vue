@@ -213,6 +213,9 @@
         <router-view @refresh-badges="fetchAdminSession" />
       </div>
     </q-page-container>
+
+    <!-- Trợ lý AI Quản trị (tách biệt hoàn toàn khỏi Chatbot User) -->
+    <AdminChatBotWidget @refresh-badges="fetchAdminSession" />
   </q-layout>
 </template>
 
@@ -222,6 +225,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { useAuthStore } from '@/stores/authStore'
 import adminService from '@/services/adminService'
+import AdminChatBotWidget from '@/components/admin/AdminChatBotWidget.vue'
 import type { AdminBadgeSummary } from '@/types/admin'
 
 const route = useRoute()
