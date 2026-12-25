@@ -167,7 +167,8 @@ public class ChatBotUserService : IChatBotUserService
         }
         catch (Exception ex) when (!string.Equals(model, FallbackModel, StringComparison.OrdinalIgnoreCase) &&
                                    (ex.Message.Contains("404", StringComparison.OrdinalIgnoreCase) ||
-                                    ex.Message.Contains("NOT_FOUND", StringComparison.OrdinalIgnoreCase)))
+                                    ex.Message.Contains("NOT_FOUND", StringComparison.OrdinalIgnoreCase) ||
+                                    ex.Message.Contains("not found", StringComparison.OrdinalIgnoreCase)))
         {
             _logger.LogWarning(ex, "Model {Model} không khả dụng, tự động chuyển sang {FallbackModel}.", model, FallbackModel);
             return await _client.Models.GenerateContentAsync(

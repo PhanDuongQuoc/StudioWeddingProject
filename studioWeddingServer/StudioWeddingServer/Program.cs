@@ -6,6 +6,8 @@ using Microsoft.IdentityModel.Tokens;
 using StudioWeddingServer.DTOs.UserPageDTOs.AuthDTOs;
 using StudioWeddingServer.Models;
 using StudioWeddingServer.Services.AdminPageServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminChatBotServices;
+using StudioWeddingServer.Tools.AdminPage;
 using StudioWeddingServer.Services.AuthServices.LoginServices;
 using StudioWeddingServer.Services.AuthServices.RegisterServices;
 using StudioWeddingServer.Services.EmailServices;
@@ -68,6 +70,11 @@ builder.Services.AddSingleton(_ =>
 builder.Services.AddSingleton<ChatBotUserRuleLoader>();
 builder.Services.AddScoped<ChatBotUserTools>();
 builder.Services.AddScoped<IChatBotUserService, ChatBotUserService>();
+
+// Chatbot Admin (tách riêng hoàn toàn khỏi Chatbot User)
+builder.Services.AddSingleton<AdminChatBotRuleLoader>();
+builder.Services.AddScoped<AdminChatBotTools>();
+builder.Services.AddScoped<IAdminChatBotService, AdminChatBotService>();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
