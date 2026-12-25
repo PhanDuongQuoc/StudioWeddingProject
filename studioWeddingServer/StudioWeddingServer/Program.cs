@@ -12,7 +12,10 @@ using StudioWeddingServer.Services.EmailServices;
 using StudioWeddingServer.Services.ForgotServices;
 using StudioWeddingServer.Services.UserPageServices.AboutServices;
 using StudioWeddingServer.Services.UserPageServices.AlbumServices;
+using Google.GenAI;
 using StudioWeddingServer.Services.UserPageServices.BookingServices;
+using StudioWeddingServer.Services.UserPageServices.ChatbotServices;
+using StudioWeddingServer.Tools.UserPage;
 using StudioWeddingServer.Services.UserPageServices.EmailServices;
 using StudioWeddingServer.Services.UserPageServices.HomeServices;
 using StudioWeddingServer.Services.UserPageServices.PackageServices;
@@ -55,6 +58,16 @@ builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
 builder.Services.AddScoped<JwtService>();
+
+// Gemini AI Client & Chatbot User (dùng trực tiếp Gemini API Key từ appsettings.json)
+builder.Services.AddSingleton(_ =>
+{
+    var apiKey = builder.Configuration["Gemini:ApiKey"]?.Trim() ?? string.Empty;
+    return new Client(apiKey: apiKey);
+});
+builder.Services.AddSingleton<ChatBotUserRuleLoader>();
+builder.Services.AddScoped<ChatBotUserTools>();
+builder.Services.AddScoped<IChatBotUserService, ChatBotUserService>();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

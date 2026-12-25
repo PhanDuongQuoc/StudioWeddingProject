@@ -1,49 +1,19 @@
 <template>
-  <div class="concierge-widget">
-    <!-- Quick Chatbot Panel -->
+  <div class="concierge-widget" :class="{ 'is-chat-open': isChatOpen }">
+    <!-- Live AI Chatbot Panel -->
     <transition name="menu-pop">
-      <div v-if="isChatOpen" class="chatbot-panel" role="dialog" aria-label="Trợ lý AI Hỷ Sự">
-        <div class="chat-head">
-          <div class="chat-head-info">
-            <span class="chat-avatar"><i class="fa-solid fa-robot"></i></span>
-            <div>
-              <strong class="chat-title font-serif">Trợ lý AI Hỷ Sự</strong>
-              <span class="chat-status">Sẵn sàng hỗ trợ</span>
-            </div>
-          </div>
-          <button type="button" class="chat-close" aria-label="Đóng khung chat" @click="isChatOpen = false">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="chat-body">
-          <p class="chat-greeting">
-            Xin chào hai bạn! Tôi là trợ lý Hỷ Sự Studio. Hai bạn đang muốn tìm hiểu nội dung nào cho ngày trọng đại?
-          </p>
-          <div class="chat-quick-links">
-            <router-link to="/goi-cuoi" class="quick-pill" @click="isChatOpen = false">
-              Xem bảng giá gói cưới
-            </router-link>
-            <router-link to="/album" class="quick-pill" @click="isChatOpen = false">
-              Xem album ảnh cưới 90s
-            </router-link>
-            <router-link to="/dat-lich" class="quick-pill" @click="isChatOpen = false">
-              Đặt lịch hẹn tại Studio
-            </router-link>
-            <router-link to="/lien-he" class="quick-pill" @click="isChatOpen = false">
-              Nhận tư vấn trực tiếp
-            </router-link>
-          </div>
-        </div>
-      </div>
+      <ChatBotUserPanel
+        v-if="isChatOpen"
+        @close="isChatOpen = false"
+      />
     </transition>
 
     <!-- Contact Channels Popover -->
     <transition name="menu-pop">
       <div v-if="isContactOpen" class="concierge-menu" role="menu">
-        <a href="tel:+84912345678" class="concierge-link" role="menuitem">
+        <a href="tel:+84901234567" class="concierge-link" role="menuitem">
           <i class="fa-solid fa-phone"></i>
-          <span>Gọi 0912 345 678</span>
+          <span>Gọi 0901 234 567</span>
         </a>
         <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="concierge-link" role="menuitem">
           <i class="fa-regular fa-comment-dots"></i>
@@ -64,19 +34,19 @@
       </div>
     </transition>
 
-    <!-- Stacked Floating Buttons: Chatbot AI on top, 囍 Concierge Seal below -->
+    <!-- Stacked Floating Buttons: Chatbot AI on top, 囍 Concierge Seal below (luôn hiển thị bên phải) -->
     <div class="floating-stack">
       <div class="btn-wrap">
-        <span class="btn-tooltip font-serif">Trợ lý AI Hỷ Sự</span>
+        <span class="btn-tooltip font-serif">Trợ lý Hỷ Sự Studio</span>
         <button
           type="button"
           class="floating-circle chatbot-trigger"
+          :class="{ 'is-active': isChatOpen }"
           :aria-expanded="isChatOpen"
-          aria-label="Mở Trợ lý AI Hỷ Sự"
+          aria-label="Mở Trợ lý Hỷ Sự Studio"
           @click="toggleChat"
         >
-          <i v-if="!isChatOpen" class="fa-solid fa-robot"></i>
-          <i v-else class="fa-solid fa-xmark"></i>
+          <i class="fa-solid fa-robot"></i>
           <span class="online-dot" aria-hidden="true"></span>
         </button>
       </div>
@@ -100,6 +70,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import ChatBotUserPanel from '@/components/common/ChatBotUserPanel.vue'
 
 const isChatOpen = ref(false)
 const isContactOpen = ref(false)
@@ -121,10 +92,14 @@ function toggleContact() {
   right: 26px;
   bottom: 28px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-end;
-  gap: 12px;
+  gap: 14px;
   z-index: 950;
+
+  &.is-chat-open {
+    z-index: 1200;
+  }
 
   @media (max-width: 600px) {
     right: 16px;
@@ -196,9 +171,14 @@ function toggleContact() {
   color: var(--color-ivory-on-dark);
   border: 1px solid rgba(201, 138, 58, 0.65);
 
-  &:hover {
+  &:hover,
+  &.is-active {
     background-color: var(--color-film-teal);
     border-color: var(--color-amber);
+  }
+
+  &.is-active {
+    box-shadow: 0 0 0 3px rgba(201, 138, 58, 0.25), 0 8px 24px rgba(17, 34, 32, 0.28);
   }
 
   .online-dot {
@@ -208,7 +188,7 @@ function toggleContact() {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background-color: #2ecc71;
+    background-color: var(--color-amber);
     border: 2px solid var(--color-film-dark);
   }
 }
@@ -263,101 +243,6 @@ function toggleContact() {
   }
 }
 
-// Vintage Chatbot Popover Panel
-.chatbot-panel {
-  width: 300px;
-  max-width: calc(100vw - 32px);
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  box-shadow: 0 16px 40px rgba(17, 34, 32, 0.2);
-  overflow: hidden;
-}
-
-.chat-head {
-  background-color: var(--color-film-dark);
-  color: var(--color-ivory-on-dark);
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(201, 138, 58, 0.3);
-
-  .chat-head-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .chat-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--color-burgundy);
-    color: #F7F3EB;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.88rem;
-  }
-
-  .chat-title {
-    display: block;
-    font-size: 1.05rem;
-    line-height: 1.15;
-  }
-
-  .chat-status {
-    font-size: 0.72rem;
-    color: var(--color-amber);
-  }
-
-  .chat-close {
-    border: none;
-    background: none;
-    color: var(--color-muted-on-dark);
-    cursor: pointer;
-    padding: 4px;
-
-    &:hover {
-      color: #ffffff;
-    }
-  }
-}
-
-.chat-body {
-  padding: 14px;
-
-  .chat-greeting {
-    margin: 0 0 12px;
-    font-size: 0.85rem;
-    line-height: 1.55;
-    color: var(--color-ink-soft);
-  }
-
-  .chat-quick-links {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .quick-pill {
-    display: block;
-    padding: 8px 12px;
-    font-size: 0.83rem;
-    color: var(--color-ink);
-    background-color: var(--color-paper);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-xs);
-    transition: border-color 0.2s ease, color 0.2s ease;
-
-    &:hover {
-      border-color: var(--color-burgundy);
-      color: var(--color-burgundy);
-    }
-  }
-}
-
 .menu-pop-enter-active,
 .menu-pop-leave-active {
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -366,6 +251,6 @@ function toggleContact() {
 .menu-pop-enter-from,
 .menu-pop-leave-to {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateX(10px);
 }
 </style>
