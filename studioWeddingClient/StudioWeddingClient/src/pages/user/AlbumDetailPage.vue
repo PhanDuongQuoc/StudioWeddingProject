@@ -1,193 +1,317 @@
 <template>
   <div class="album-detail-page">
     <!-- 1. Loading State -->
-    <VintageLoading v-if="isLoading" text="Đang mở cuộn phim bộ ảnh cưới..." />
+    <VintageLoading v-if="isLoading" text="Đang mở bộ ảnh cưới..." />
 
     <!-- 2. Error State -->
     <div v-else-if="error || !album" class="album-error-state studio-container">
-      <div class="error-box">
+      <div class="error-card">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
-        <h2 class="error-title font-serif">Không tìm thấy Album</h2>
-        <p class="error-desc">{{ error || 'Album bạn đang tìm kiếm không tồn tại hoặc đã được ẩn.' }}</p>
-        <router-link to="/album" class="btn-vintage">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Quay lại kho Album</span>
+        <h2 class="error-title font-serif">Không tìm thấy bộ ảnh</h2>
+        <p class="error-desc">
+          {{ error || 'Bộ ảnh bạn đang tìm kiếm không tồn tại hoặc đã được ẩn.' }}
+        </p>
+        <router-link to="/album" class="action-btn primary">
+          Quay lại kho Album
         </router-link>
       </div>
     </div>
 
-    <!-- 3. Main Content -->
-    <main v-else class="album-detail-main">
-      <!-- Breadcrumb Bar -->
-      <section class="page-breadcrumb-bar">
-        <div class="studio-container breadcrumb-inner">
-          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-            <router-link to="/trang-chu">Trang chủ</router-link>
-            <span class="sep">/</span>
-            <router-link to="/album">Album</router-link>
-            <template v-if="album.categoryName">
-              <span class="sep">/</span>
-              <span class="current-crumb">{{ album.categoryName }}</span>
-            </template>
-          </nav>
+    <!-- 3. Modern Compact Album Showcase -->
+    <main v-else class="album-showcase">
+      <div class="studio-container">
+        <!-- Breadcrumb Row -->
+        <nav class="album-breadcrumb" aria-label="Điều hướng bộ ảnh">
+          <router-link to="/trang-chu">Trang chủ</router-link>
+          <i class="fa-solid fa-chevron-right sep-icon"></i>
+          <router-link to="/album">Album</router-link>
+          <template v-if="album.categoryName">
+            <i class="fa-solid fa-chevron-right sep-icon"></i>
+            <span class="current-crumb">{{ album.categoryName }}</span>
+          </template>
+        </nav>
 
-          <span class="frame-counter" v-if="allPhotos.length > 0">
-            KHUNG HÌNH {{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{ String(allPhotos.length).padStart(2,
-            '0') }}
-          </span>
-        </div>
-      </section>
-
-      <!-- Darkroom Cinema Screening Stage -->
-      <section class="screening-stage">
-        <div class="studio-container">
-          <div class="showcase-grid" :class="{ 'single-photo': allPhotos.length <= 1 }">
-            <!-- Left: Main Framed Photo -->
-            <div class="main-photo-wrap">
-              <div class="main-photo-frame" @click="openLightbox(currentPhotoIndex)">
-                <img :src="currentMainPhotoUrl" :alt="currentMainPhotoCaption || album.title"
-                  class="main-img film-photo" />
-                <button type="button" class="expand-hint" aria-label="Xem toàn màn hình">
-                  <i class="fa-solid fa-expand"></i>
-                  <span>Phóng to</span>
-                </button>
-              </div>
-              <div v-if="currentMainPhotoCaption" class="main-photo-caption">
-                <span class="caption-index">{{ String(currentPhotoIndex + 1).padStart(2, '0') }}</span>
-                <p class="caption-text font-serif">{{ currentMainPhotoCaption }}</p>
-              </div>
+        <!-- Compact Modern Header -->
+        <header class="album-header">
+          <div class="header-main">
+            <div class="header-badges">
+              <span v-if="album.categoryName" class="category-pill">
+                {{ album.categoryName }}
+              </span>
+              <span v-if="allPhotos.length > 0" class="meta-pill">
+                <i class="fa-regular fa-images"></i>
+                {{ allPhotos.length }} ảnh
+              </span>
+              <span v-if="albumYear" class="meta-pill">
+                <i class="fa-regular fa-calendar"></i>
+                {{ albumYear }}
+              </span>
             </div>
 
-            <!-- Right: Vertical Film Strip Thumbnails -->
-            <div v-if="allPhotos.length > 1" class="side-thumbnails-col">
-              <div class="thumbnails-stack">
-                <button v-for="(photo, idx) in visibleSideThumbnails" :key="photo.photoId || idx" type="button"
-                  class="thumb-box" :class="{ active: currentPhotoIndex === photo.originalIndex }"
-                  @click="setMainPhoto(photo.originalIndex)">
-                  <img :src="photo.thumbnailUrl || photo.imageUrl"
-                    :alt="photo.caption || `${album.title} thumbnail ${idx + 1}`" class="thumb-img film-photo" />
-                  <span class="thumb-num">{{ String(photo.originalIndex + 1).padStart(2, '0') }}</span>
-                </button>
-              </div>
-
-              <div class="thumb-nav-arrows">
-                <button type="button" class="thumb-arrow-btn" @click="prevThumbnail" title="Ảnh trước">
-                  <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <span class="nav-pos">{{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{
-                  String(allPhotos.length).padStart(2, '0') }}</span>
-                <button type="button" class="thumb-arrow-btn" @click="nextThumbnail" title="Ảnh tiếp theo">
-                  <i class="fa-solid fa-chevron-right"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Editorial Info & Story Section -->
-      <section class="album-info-section">
-        <div class="studio-container info-grid">
-          <div class="info-main">
-            <span class="album-kicker">BỘ ẢNH LƯU TRỮ · {{ album.categoryName || 'HỶ SỰ STUDIO' }}</span>
             <h1 class="album-title font-serif">{{ album.title }}</h1>
-            <p v-if="album.description" class="album-description">
+
+            <p v-if="album.description" class="album-desc">
               {{ album.description }}
             </p>
           </div>
 
-          <aside class="info-colophon">
-            <dl class="meta-ledger">
-              <div class="ledger-row" v-if="allPhotos.length > 0">
-                <dt>Số lượng</dt>
-                <dd>{{ allPhotos.length }} khung hình</dd>
-              </div>
-              <div class="ledger-row" v-if="albumYear">
-                <dt>Thực hiện</dt>
-                <dd>Năm {{ albumYear }}</dd>
-              </div>
-              <div class="ledger-row" v-if="album.categoryName">
-                <dt>Chủ đề</dt>
-                <dd>{{ album.categoryName }}</dd>
-              </div>
-            </dl>
+          <div class="header-actions">
+            <button type="button" class="action-btn ghost" @click="copyShareLink">
+              <i class="fa-solid" :class="isCopied ? 'fa-check' : 'fa-share-nodes'"></i>
+              <span>{{ isCopied ? 'Đã chép link' : 'Chia sẻ' }}</span>
+            </button>
 
-            <router-link to="/lien-he" class="btn-vintage cta-full">
-              <span>Đặt lịch chụp concept này</span>
-              <i class="fa-solid fa-arrow-right-long"></i>
-            </router-link>
-          </aside>
-        </div>
-      </section>
-
-      <!-- Contact Sheet Gallery Grid -->
-      <section v-if="allPhotos.length > 0" class="bottom-gallery-section">
-        <div class="studio-container">
-          <div class="sheet-header">
-            <span class="sheet-kicker">CONTACT SHEET · TOÀN BỘ KHUNG HÌNH</span>
-            <span class="sheet-count">{{ allPhotos.length }} ảnh</span>
-          </div>
-
-          <div class="bottom-photos-grid">
-            <button v-for="(photo, index) in allPhotos" :key="photo.photoId || index" type="button"
-              class="gallery-photo-item" :class="{ active: currentPhotoIndex === index }" @click="setMainPhoto(index)">
-              <img :src="photo.thumbnailUrl || photo.imageUrl" :alt="photo.caption || `${album.title} ${index + 1}`"
-                class="gallery-thumb-img film-photo" loading="lazy" />
-              <span class="sheet-index">{{ String(index + 1).padStart(2, '0') }}</span>
+            <button
+              v-if="allPhotos.length > 0"
+              type="button"
+              class="action-btn primary"
+              @click="openLightbox(0, true)"
+            >
+              <i class="fa-solid fa-play"></i>
+              <span>Trình chiếu</span>
             </button>
           </div>
-        </div>
-      </section>
-    </main>
+        </header>
 
-    <!-- Fullscreen Darkroom Lightbox Modal -->
-    <q-dialog v-model="lightboxOpen" maximized transition-show="fade" transition-hide="fade">
-      <div class="lightbox-container" @click="lightboxOpen = false">
-        <div class="lightbox-topbar" @click.stop>
-          <span class="lb-counter">{{ String(currentPhotoIndex + 1).padStart(2, '0') }} / {{
-            String(allPhotos.length).padStart(2, '0') }}</span>
-          <span class="lb-title font-serif">{{ album?.title }}</span>
-          <button type="button" class="lightbox-close-btn" @click="lightboxOpen = false" aria-label="Đóng">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+        <!-- Above-the-Fold Modern Bento Hero Grid -->
+        <section
+          v-if="bentoPhotos.length > 0"
+          class="bento-showcase"
+          :class="`bento-count-${bentoPhotos.length}`"
+          aria-label="Ảnh nổi bật của album"
+        >
+          <figure
+            v-for="(photo, idx) in bentoPhotos"
+            :key="photo.photoId || idx"
+            class="bento-tile"
+            :class="{ 'is-lead': idx === 0 }"
+            @click="openLightbox(idx)"
+          >
+            <img
+              :src="getPhotoSrc(photo)"
+              :alt="photo.caption || `${album.title} ${idx + 1}`"
+              class="bento-img"
+              :loading="idx === 0 ? 'eager' : 'lazy'"
+            />
 
-        <div class="lightbox-inner" @click.stop>
-          <button type="button" class="lightbox-nav-btn prev" @click.stop="prevPhoto" aria-label="Ảnh trước">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
+            <div class="tile-hover-veil">
+              <span v-if="photo.caption" class="tile-caption">{{ photo.caption }}</span>
+              <span class="tile-expand-icon" aria-hidden="true">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+              </span>
+            </div>
 
-          <div class="lightbox-figure">
-            <img :src="currentMainPhotoUrl" :alt="currentMainPhotoCaption || album?.title" class="lightbox-img" />
-            <p v-if="currentMainPhotoCaption" class="lightbox-caption font-serif">
-              {{ currentMainPhotoCaption }}
+            <!-- Last tile "+N ảnh" modern overlay if album has more than 5 photos -->
+            <button
+              v-if="idx === bentoPhotos.length - 1 && extraPhotoCount > 0"
+              type="button"
+              class="more-photos-pill"
+              @click.stop="openLightbox(idx)"
+            >
+              <i class="fa-solid fa-grip"></i>
+              <span>Xem thêm +{{ extraPhotoCount }} ảnh</span>
+            </button>
+          </figure>
+        </section>
+
+        <!-- Clean All-Photos Gallery Grid (shown when album has > 1 photo) -->
+        <section v-if="allPhotos.length > 1" class="gallery-section">
+          <div class="gallery-toolbar">
+            <div class="toolbar-title-group">
+              <h2 class="section-heading font-serif">Tất cả hình ảnh</h2>
+              <span class="count-badge">{{ allPhotos.length }}</span>
+            </div>
+
+            <div class="density-switch" role="tablist" aria-label="Bố cục lưới ảnh">
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="gridCols === 3"
+                :class="{ active: gridCols === 3 }"
+                @click="gridCols = 3"
+              >
+                <i class="fa-solid fa-table-cells"></i>
+                <span>3 cột</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="gridCols === 2"
+                :class="{ active: gridCols === 2 }"
+                @click="gridCols = 2"
+              >
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span>2 cột</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="photo-grid" :class="gridCols === 2 ? 'cols-2' : 'cols-3'">
+            <figure
+              v-for="(photo, index) in allPhotos"
+              :key="photo.photoId || index"
+              class="photo-card"
+              @click="openLightbox(index)"
+            >
+              <div class="photo-thumb-wrap">
+                <img
+                  :src="getPhotoSrc(photo)"
+                  :alt="photo.caption || `${album.title} ${index + 1}`"
+                  class="photo-thumb"
+                  loading="lazy"
+                />
+                <span class="zoom-badge" aria-hidden="true">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+              </div>
+
+              <figcaption v-if="photo.caption" class="photo-card-caption">
+                {{ photo.caption }}
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Compact Modern CTA Card -->
+        <section class="album-cta-card">
+          <div class="cta-content">
+            <h2 class="cta-title font-serif">Bạn yêu thích phong cách bộ ảnh này?</h2>
+            <p class="cta-desc">
+              Liên hệ Hỷ Sự Studio để nhận tư vấn concept, trang phục và lịch chụp phù hợp nhất cho hai bạn.
             </p>
           </div>
 
-          <button type="button" class="lightbox-nav-btn next" @click.stop="nextPhoto" aria-label="Ảnh tiếp theo">
+          <div class="cta-buttons">
+            <router-link to="/lien-he" class="action-btn primary large">
+              Đặt lịch chụp concept này
+            </router-link>
+            <router-link to="/goi-cuoi" class="action-btn outline large">
+              Xem gói cưới
+            </router-link>
+          </div>
+        </section>
+
+        <!-- Bottom Back Link -->
+        <div class="album-footer-nav">
+          <router-link to="/album" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Quay lại danh sách Album</span>
+          </router-link>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fullscreen Darkroom Lightbox with Filmstrip & Slideshow -->
+    <q-dialog v-model="lightboxOpen" maximized transition-show="fade" transition-hide="fade">
+      <div class="cinema-lightbox" @click="closeLightbox">
+        <header class="lb-topbar" @click.stop>
+          <div class="lb-left">
+            <span class="lb-counter">{{ currentPhotoIndex + 1 }} / {{ allPhotos.length }}</span>
+            <span class="lb-album-name">{{ album?.title }}</span>
+          </div>
+
+          <div class="lb-controls">
+            <button
+              v-if="allPhotos.length > 1"
+              type="button"
+              class="lb-ctrl-btn"
+              :class="{ active: isSlideshowPlaying }"
+              @click="toggleSlideshow"
+            >
+              <i class="fa-solid" :class="isSlideshowPlaying ? 'fa-pause' : 'fa-play'"></i>
+              <span>{{ isSlideshowPlaying ? 'Tạm dừng' : 'Tự chạy' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="lb-close-btn"
+              aria-label="Đóng trình xem ảnh"
+              @click="closeLightbox"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="lb-stage" @click.stop>
+          <button
+            v-if="allPhotos.length > 1"
+            type="button"
+            class="lb-arrow prev"
+            aria-label="Ảnh trước"
+            @click="prevPhoto"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <figure class="lb-figure">
+            <img
+              :key="currentPhotoIndex"
+              :src="currentMainPhotoUrl"
+              :alt="currentMainPhotoCaption || album?.title"
+              class="lb-main-img"
+            />
+            <figcaption v-if="currentMainPhotoCaption" class="lb-caption">
+              {{ currentMainPhotoCaption }}
+            </figcaption>
+          </figure>
+
+          <button
+            v-if="allPhotos.length > 1"
+            type="button"
+            class="lb-arrow next"
+            aria-label="Ảnh tiếp theo"
+            @click="nextPhoto"
+          >
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
+
+        <footer v-if="allPhotos.length > 1" class="lb-filmstrip" @click.stop>
+          <button
+            v-for="(photo, idx) in allPhotos"
+            :key="photo.photoId || idx"
+            type="button"
+            class="lb-thumb"
+            :class="{ active: currentPhotoIndex === idx }"
+            @click="currentPhotoIndex = idx"
+          >
+            <img
+              :src="getThumbSrc(photo)"
+              :alt="photo.caption || `Ảnh ${idx + 1}`"
+            />
+          </button>
+        </footer>
       </div>
     </q-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAlbumDetail } from '@/composables/useAlbumDetail'
 import VintageLoading from '@/components/common/VintageLoading.vue'
-// import VintageLightbox from '@/components/common/VintageLightbox.vue'
+
+interface AlbumPhotoItem {
+  photoId: number
+  imageUrl: string
+  thumbnailUrl?: string | null
+  caption?: string | null
+  displayOrder?: number
+}
 
 const route = useRoute()
 const { album, isLoading, error, fetchAlbumDetail } = useAlbumDetail()
 
+const gridCols = ref<2 | 3>(3)
 const currentPhotoIndex = ref(0)
-const thumbWindowStart = ref(0)
 const lightboxOpen = ref(false)
+const isSlideshowPlaying = ref(false)
+const isCopied = ref(false)
+let slideshowTimer: ReturnType<typeof setInterval> | null = null
 
-const allPhotos = computed(() => {
+const allPhotos = computed<AlbumPhotoItem[]>(() => {
   if (!album.value) return []
   if (album.value.photos && album.value.photos.length > 0) {
     return album.value.photos
@@ -198,95 +322,137 @@ const allPhotos = computed(() => {
         photoId: 0,
         imageUrl: album.value.coverImageUrl,
         thumbnailUrl: album.value.coverImageUrl,
-        caption: album.value.title,
-        displayOrder: 1,
-        isActive: true,
-        createdAt: album.value.createdAt
+        caption: album.value.title
       }
     ]
   }
   return []
 })
 
+const bentoPhotos = computed(() => allPhotos.value.slice(0, 5))
+
+const extraPhotoCount = computed(() => Math.max(0, allPhotos.value.length - 5))
+
 const currentMainPhotoUrl = computed(() => {
   const photos = allPhotos.value
   if (photos.length === 0) return album.value?.coverImageUrl || ''
   const p = photos[currentPhotoIndex.value] || photos[0]
-  return p.imageUrl || p.thumbnailUrl || ''
+  return p?.imageUrl || p?.thumbnailUrl || ''
 })
 
 const currentMainPhotoCaption = computed(() => {
   const photos = allPhotos.value
   if (photos.length === 0) return ''
-  const p = photos[currentPhotoIndex.value]
-  return p?.caption || ''
+  return photos[currentPhotoIndex.value]?.caption || ''
 })
 
 const albumYear = computed(() => {
-  if (!album.value?.createdAt) return '2024'
+  if (!album.value?.createdAt) return ''
   try {
     return new Date(album.value.createdAt).getFullYear().toString()
   } catch {
-    return '2024'
+    return ''
   }
 })
 
-const visibleSideThumbnails = computed(() => {
-  const photos = allPhotos.value
-  if (photos.length <= 1) return []
-  const count = 3
-  const start = thumbWindowStart.value % photos.length
-  const res = []
-  for (let i = 0; i < Math.min(count, photos.length); i++) {
-    const idx = (start + i) % photos.length
-    res.push({
-      ...photos[idx],
-      originalIndex: idx
-    })
-  }
-  return res
-})
-
-function setMainPhoto(index: number) {
-  currentPhotoIndex.value = index
+function getPhotoSrc(photo: AlbumPhotoItem): string {
+  return photo.imageUrl || photo.thumbnailUrl || ''
 }
 
-function nextThumbnail() {
-  const photos = allPhotos.value
-  if (photos.length === 0) return
-  thumbWindowStart.value = (thumbWindowStart.value + 1) % photos.length
-  currentPhotoIndex.value = (currentPhotoIndex.value + 1) % photos.length
+function getThumbSrc(photo: AlbumPhotoItem): string {
+  return photo.thumbnailUrl || photo.imageUrl || ''
 }
 
-function prevThumbnail() {
-  const photos = allPhotos.value
-  if (photos.length === 0) return
-  thumbWindowStart.value = (thumbWindowStart.value - 1 + photos.length) % photos.length
-  currentPhotoIndex.value = (currentPhotoIndex.value - 1 + photos.length) % photos.length
-}
-
-function openLightbox(index: number) {
+function openLightbox(index: number, autoPlay = false) {
   currentPhotoIndex.value = index
   lightboxOpen.value = true
+  if (autoPlay && allPhotos.value.length > 1) {
+    startSlideshow()
+  } else {
+    stopSlideshow()
+  }
+}
+
+function closeLightbox() {
+  stopSlideshow()
+  lightboxOpen.value = false
 }
 
 function nextPhoto() {
-  const photos = allPhotos.value
-  if (photos.length === 0) return
-  currentPhotoIndex.value = (currentPhotoIndex.value + 1) % photos.length
+  if (allPhotos.value.length === 0) return
+  currentPhotoIndex.value = (currentPhotoIndex.value + 1) % allPhotos.value.length
 }
 
 function prevPhoto() {
-  const photos = allPhotos.value
-  if (photos.length === 0) return
-  currentPhotoIndex.value = (currentPhotoIndex.value - 1 + photos.length) % photos.length
+  if (allPhotos.value.length === 0) return
+  currentPhotoIndex.value = (currentPhotoIndex.value - 1 + allPhotos.value.length) % allPhotos.value.length
 }
 
+function startSlideshow() {
+  stopSlideshow()
+  isSlideshowPlaying.value = true
+  slideshowTimer = setInterval(() => {
+    nextPhoto()
+  }, 3600)
+}
+
+function stopSlideshow() {
+  isSlideshowPlaying.value = false
+  if (slideshowTimer) {
+    clearInterval(slideshowTimer)
+    slideshowTimer = null
+  }
+}
+
+function toggleSlideshow() {
+  if (isSlideshowPlaying.value) stopSlideshow()
+  else startSlideshow()
+}
+
+async function copyShareLink() {
+  try {
+    await navigator.clipboard.writeText(window.location.href)
+    isCopied.value = true
+    setTimeout(() => {
+      isCopied.value = false
+    }, 2000)
+  } catch {
+    // Ignore clipboard error
+  }
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (!lightboxOpen.value) return
+  if (e.key === 'Escape') closeLightbox()
+  else if (e.key === 'ArrowRight') nextPhoto()
+  else if (e.key === 'ArrowLeft') prevPhoto()
+}
+
+watch(lightboxOpen, (open) => {
+  if (!open) stopSlideshow()
+})
+
+watch(
+  () => route.params.slug,
+  async (newSlug) => {
+    if (typeof newSlug === 'string' && newSlug) {
+      currentPhotoIndex.value = 0
+      await fetchAlbumDetail(newSlug)
+    }
+  }
+)
+
 onMounted(async () => {
+  window.addEventListener('keydown', handleKeydown)
   const slug = route.params.slug as string
   if (slug) {
     await fetchAlbumDetail(slug)
   }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  stopSlideshow()
 })
 </script>
 
@@ -297,517 +463,852 @@ onMounted(async () => {
   color: var(--color-ink);
 }
 
-.page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
-
-  .breadcrumb-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .frame-counter {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    color: var(--color-muted);
-    font-weight: 500;
-  }
-}
-
-// Darkroom Screening Stage
-.screening-stage {
-  background-color: var(--color-film-dark);
-  padding: clamp(28px, 4vw, 48px) 0;
-  border-bottom: 1px solid rgba(244, 239, 229, 0.12);
-
-  .showcase-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 230px;
-    gap: 18px;
-    align-items: stretch;
-
-    &.single-photo {
-      grid-template-columns: 1fr;
-    }
-
-    @media (max-width: 860px) {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-  }
-
-  .main-photo-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .main-photo-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: #0B1615;
-    border: 1px solid rgba(244, 239, 229, 0.14);
-    cursor: zoom-in;
-
-    .main-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .expand-hint {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      background-color: rgba(17, 34, 32, 0.78);
-      border: 1px solid rgba(244, 239, 229, 0.25);
-      color: var(--color-ivory-on-dark);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      cursor: pointer;
-      opacity: 0.85;
-      transition: opacity 0.2s ease, background-color 0.2s ease;
-    }
-
-    &:hover .expand-hint {
-      opacity: 1;
-      background-color: var(--color-burgundy);
-      border-color: var(--color-burgundy);
-    }
-  }
-
-  .main-photo-caption {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    color: var(--color-ivory-on-dark);
-
-    .caption-index {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--color-amber);
-    }
-
-    .caption-text {
-      font-size: 1.05rem;
-      font-style: italic;
-      color: rgba(244, 239, 229, 0.84);
-      margin: 0;
-    }
-  }
-
-  .side-thumbnails-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-
-    .thumbnails-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-grow: 1;
-
-      @media (max-width: 860px) {
-        flex-direction: row;
-      }
-
-      .thumb-box {
-        position: relative;
-        width: 100%;
-        flex: 1;
-        padding: 0;
-        overflow: hidden;
-        background-color: #0B1615;
-        border: 1px solid rgba(244, 239, 229, 0.16);
-        cursor: pointer;
-        opacity: 0.62;
-        transition: opacity 0.2s ease, border-color 0.2s ease;
-
-        @media (max-width: 860px) {
-          aspect-ratio: 4 / 3;
-        }
-
-        .thumb-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          transition: transform 0.3s ease;
-        }
-
-        .thumb-num {
-          position: absolute;
-          bottom: 6px;
-          left: 8px;
-          font-size: 0.65rem;
-          letter-spacing: 0.12em;
-          color: var(--color-ivory-on-dark);
-          background-color: rgba(17, 34, 32, 0.72);
-          padding: 1px 5px;
-        }
-
-        &:hover,
-        &.active {
-          opacity: 1;
-          border-color: var(--color-amber);
-        }
-      }
-    }
-
-    .thumb-nav-arrows {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 4px;
-
-      .nav-pos {
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        color: var(--color-muted-on-dark);
-      }
-
-      .thumb-arrow-btn {
-        background: rgba(244, 239, 229, 0.06);
-        border: 1px solid rgba(244, 239, 229, 0.2);
-        width: 34px;
-        height: 34px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.78rem;
-        color: var(--color-ivory-on-dark);
-        cursor: pointer;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
-
-        &:hover {
-          background-color: var(--color-burgundy);
-          border-color: var(--color-burgundy);
-        }
-      }
-    }
-  }
-}
-
-// Editorial Info Section
-.album-info-section {
-  padding: clamp(44px, 6vw, 72px) 0;
-  background-color: var(--color-paper);
-
-  .info-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    gap: clamp(28px, 5vw, 64px);
-    align-items: start;
-
-    @media (max-width: 860px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .album-kicker {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--color-burgundy);
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .album-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 500;
-    line-height: 1.1;
-    color: var(--color-ink);
-    margin: 0 0 18px;
-  }
-
-  .album-description {
-    font-size: 0.96rem;
-    line-height: 1.8;
-    color: var(--color-ink-soft);
-    margin: 0;
-    max-width: 680px;
-  }
-
-  .info-colophon {
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    padding: 24px;
-
-    .meta-ledger {
-      margin: 0 0 22px;
-
-      .ledger-row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 10px 0;
-        border-bottom: 1px solid var(--color-border-light);
-        font-size: 0.86rem;
-
-        &:first-child {
-          padding-top: 0;
-        }
-
-        dt {
-          color: var(--color-muted);
-        }
-
-        dd {
-          margin: 0;
-          font-weight: 500;
-          color: var(--color-ink);
-        }
-      }
-    }
-
-    .cta-full {
-      width: 100%;
-      justify-content: center;
-      gap: 10px;
-    }
-  }
-}
-
-// Contact Sheet Gallery
-.bottom-gallery-section {
-  padding: clamp(44px, 6vw, 72px) 0 88px;
-  background-color: var(--color-paper-silk);
-  border-top: 1px solid var(--color-border-light);
-
-  .sheet-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 22px;
-
-    .sheet-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      color: var(--color-burgundy);
-      font-weight: 600;
-    }
-
-    .sheet-count {
-      font-size: 0.82rem;
-      color: var(--color-muted);
-    }
-  }
-
-  .bottom-photos-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
-
-    @media (max-width: 1024px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    @media (max-width: 640px) {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .gallery-photo-item {
-      position: relative;
-      padding: 6px;
-      background-color: var(--color-paper-light);
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border: 1px solid var(--color-border);
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-
-      .gallery-thumb-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .sheet-index {
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        padding: 1px 6px;
-        background-color: rgba(17, 34, 32, 0.76);
-        color: var(--color-ivory-on-dark);
-        font-size: 0.65rem;
-        letter-spacing: 0.1em;
-      }
-
-      .photo-overlay-zoom {
-        position: absolute;
-        inset: 0;
-        background: rgba(20, 26, 26, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        color: #FAF7F0;
-        font-size: 1.25rem;
-      }
-
-      &:hover {
-        border-color: var(--color-burgundy);
-        transform: translateY(-2px);
-      }
-
-      &.active {
-        border-color: var(--color-burgundy);
-        box-shadow: 0 0 0 1px var(--color-burgundy);
-      }
-    }
-  }
-}
-
-// Lightbox
-.lightbox-container {
-  position: fixed;
-  inset: 0;
-  background: rgba(11, 22, 21, 0.96);
-  display: flex;
-  flex-direction: column;
-  z-index: 9999;
-
-  .lightbox-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 28px;
-    border-bottom: 1px solid rgba(244, 239, 229, 0.12);
-
-    .lb-counter {
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      color: var(--color-amber);
-    }
-
-    .lb-title {
-      font-size: 1.2rem;
-      color: var(--color-ivory-on-dark);
-    }
-
-    .lightbox-close-btn {
-      background: transparent;
-      border: 1px solid rgba(244, 239, 229, 0.25);
-      color: var(--color-ivory-on-dark);
-      width: 38px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-
-      &:hover {
-        background-color: var(--color-burgundy);
-        border-color: var(--color-burgundy);
-      }
-    }
-  }
-
-  .lightbox-inner {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 24px 28px;
-    min-height: 0;
-
-    .lightbox-figure {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-      max-height: 100%;
-
-      .lightbox-img {
-        max-width: 100%;
-        max-height: 76vh;
-        object-fit: contain;
-      }
-
-      .lightbox-caption {
-        margin: 14px 0 0;
-        color: rgba(244, 239, 229, 0.8);
-        font-size: 1.05rem;
-        font-style: italic;
-        text-align: center;
-      }
-    }
-
-    .lightbox-nav-btn {
-      background: rgba(244, 239, 229, 0.08);
-      border: 1px solid rgba(244, 239, 229, 0.22);
-      color: var(--color-ivory-on-dark);
-      width: 44px;
-      height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-
-      &:hover {
-        background-color: var(--color-burgundy);
-        border-color: var(--color-burgundy);
-      }
-    }
-  }
-}
-
+/* ==================== ERROR STATE ==================== */
 .album-error-state {
-  min-height: 55vh;
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 48px 20px;
 
-  .error-box {
-    max-width: 480px;
-    padding: 44px 36px;
+  .error-card {
+    max-width: 440px;
+    width: 100%;
+    padding: 36px 28px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border-light);
+    border-radius: 14px;
     text-align: center;
-    background-color: var(--color-paper-light);
+  }
+
+  .error-icon {
+    font-size: 2rem;
+    color: var(--color-burgundy);
+    margin-bottom: 12px;
+  }
+
+  .error-title {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+    font-weight: 500;
+  }
+
+  .error-desc {
+    margin: 0 0 22px;
+    font-size: 0.92rem;
+    color: var(--color-ink-soft);
+  }
+}
+
+/* ==================== MAIN CONTAINER SPACING ==================== */
+.album-showcase {
+  padding: 22px 0 56px;
+}
+
+/* ==================== BREADCRUMB ==================== */
+.album-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+
+  a {
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    transition: color 0.18s ease;
+
+    &:hover {
+      color: var(--color-burgundy);
+    }
+  }
+
+  .sep-icon {
+    font-size: 0.62rem;
+    opacity: 0.55;
+  }
+
+  .current-crumb {
+    color: var(--color-burgundy);
+    font-weight: 500;
+  }
+}
+
+/* ==================== COMPACT MODERN HEADER ==================== */
+.album-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.header-main {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.header-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  background-color: rgba(155, 29, 32, 0.08);
+  color: var(--color-burgundy);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--color-ink-soft);
+
+  i {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+  }
+}
+
+.album-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.14;
+  color: var(--color-ink);
+}
+
+.album-desc {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--color-ink-soft);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ==================== UNIFIED MODERN BUTTONS ==================== */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+  i {
+    font-size: 0.78rem;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.ghost {
+    background-color: #FFFFFF;
+    color: var(--color-ink);
     border: 1px solid var(--color-border);
 
-    .error-icon {
-      font-size: 2rem;
+    &:hover {
+      border-color: var(--color-burgundy);
       color: var(--color-burgundy);
-      margin-bottom: 14px;
+    }
+  }
+
+  &.outline {
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-border-dark);
+
+    &:hover {
+      border-color: var(--color-burgundy);
+      color: var(--color-burgundy);
+    }
+  }
+
+  &.primary {
+    background-color: var(--color-burgundy);
+    color: #FFFFFF;
+    border: 1px solid var(--color-burgundy);
+
+    &:hover {
+      background-color: #7D1518;
+      border-color: #7D1518;
+    }
+  }
+
+  &.large {
+    padding: 11px 22px;
+    font-size: 0.88rem;
+  }
+}
+
+/* ==================== MODERN BENTO HERO SHOWCASE ==================== */
+.bento-showcase {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 40px;
+  border-radius: 14px;
+  overflow: hidden;
+
+  /* 5+ photos: 1 large left (58%) + 2x2 grid right (42%) */
+  &.bento-count-5 {
+    grid-template-columns: 1.38fr 1fr 1fr;
+    grid-template-rows: repeat(2, 235px);
+
+    .bento-tile.is-lead {
+      grid-row: 1 / span 2;
+      grid-column: 1 / 2;
+    }
+  }
+
+  /* 4 photos: 1 large left + 1 wide top right + 2 bottom right */
+  &.bento-count-4 {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: repeat(2, 230px);
+
+    .bento-tile.is-lead {
+      grid-row: 1 / span 2;
+      grid-column: 1 / 2;
     }
 
-    .error-title {
-      font-size: 1.55rem;
-      margin: 0 0 8px;
+    .bento-tile:nth-child(2) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  /* 3 photos: 1 large left + 2 stacked right */
+  &.bento-count-3 {
+    grid-template-columns: 1.55fr 1fr;
+    grid-template-rows: repeat(2, 225px);
+
+    .bento-tile.is-lead {
+      grid-row: 1 / span 2;
+    }
+  }
+
+  /* 2 photos: balanced 2-column showcase */
+  &.bento-count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 420px;
+  }
+
+  /* 1 photo: single clean cinematic frame */
+  &.bento-count-1 {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(320px, 56vh, 520px);
+  }
+
+  @media (max-width: 960px) {
+    &.bento-count-5,
+    &.bento-count-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 320px 180px 180px;
+
+      .bento-tile.is-lead {
+        grid-column: 1 / span 2;
+        grid-row: 1 / 2;
+      }
+
+      .bento-tile:nth-child(2) {
+        grid-column: auto;
+      }
     }
 
-    .error-desc {
-      color: var(--color-ink-soft);
-      font-size: 0.9rem;
-      margin: 0 0 24px;
+    &.bento-count-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 300px 190px;
+
+      .bento-tile.is-lead {
+        grid-column: 1 / span 2;
+        grid-row: 1 / 2;
+      }
     }
+
+    &.bento-count-2 {
+      grid-template-rows: 300px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    gap: 8px;
+    border-radius: 12px;
+
+    &.bento-count-5,
+    &.bento-count-4 {
+      grid-template-rows: 240px 140px 140px;
+    }
+
+    &.bento-count-3 {
+      grid-template-rows: 230px 145px;
+    }
+
+    &.bento-count-2 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 240px 240px;
+    }
+  }
+}
+
+.bento-tile {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-paper-silk);
+  cursor: zoom-in;
+
+  .bento-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover .bento-img {
+    transform: scale(1.035);
+  }
+
+  .tile-hover-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(17, 22, 20, 0.62) 0%,
+      rgba(17, 22, 20, 0.08) 42%,
+      rgba(17, 22, 20, 0) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    opacity: 0;
+    transition: opacity 0.24s ease;
+  }
+
+  &:hover .tile-hover-veil {
+    opacity: 1;
+  }
+
+  .tile-caption {
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tile-expand-icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    margin-left: auto;
+  }
+
+  .more-photos-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--color-ink);
+    border: 1px solid rgba(28, 27, 24, 0.12);
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-burgundy);
+      color: #FFFFFF;
+      border-color: var(--color-burgundy);
+    }
+  }
+}
+
+/* ==================== CLEAN ALL-PHOTOS GALLERY ==================== */
+.gallery-section {
+  margin-bottom: 44px;
+}
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-border-light);
+  flex-wrap: wrap;
+}
+
+.toolbar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-light);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.density-switch {
+  display: inline-flex;
+  padding: 3px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-light);
+  border-radius: 9px;
+  gap: 2px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+
+    &.active {
+      background-color: var(--color-paper);
+      color: var(--color-burgundy);
+      font-weight: 600;
+    }
+  }
+}
+
+.photo-grid {
+  display: grid;
+  gap: 18px;
+
+  &.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    .photo-thumb-wrap {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  &.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .photo-thumb-wrap {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  @media (max-width: 900px) {
+    &.cols-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    gap: 14px;
+
+    &.cols-3,
+    &.cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.photo-card {
+  margin: 0;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border);
+    box-shadow: 0 8px 24px rgba(28, 27, 24, 0.06);
+
+    .photo-thumb {
+      transform: scale(1.03);
+    }
+
+    .zoom-badge {
+      opacity: 1;
+    }
+  }
+}
+
+.photo-thumb-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-paper-silk);
+
+  .photo-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .zoom-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+.photo-card-caption {
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+/* ==================== COMPACT MODERN CTA CARD ==================== */
+.album-cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 28px 32px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    padding: 22px 20px;
+  }
+}
+
+.cta-content {
+  flex: 1 1 380px;
+}
+
+.cta-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.cta-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.cta-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==================== BOTTOM BACK NAV ==================== */
+.album-footer-nav {
+  margin-top: 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  transition: color 0.18s ease;
+
+  &:hover {
+    color: var(--color-burgundy);
+  }
+}
+
+/* ==================== FULLSCREEN DARKROOM LIGHTBOX ==================== */
+.cinema-lightbox {
+  width: 100vw;
+  height: 100vh;
+  background-color: #0F1413;
+  color: #F4EFE5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lb-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lb-counter {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #F4EFE5;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-album-name {
+  font-size: 0.94rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lb-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #F4EFE5;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &.active,
+  &:hover {
+    background-color: var(--color-burgundy);
+    border-color: var(--color-burgundy);
+    color: #FFFFFF;
+  }
+}
+
+.lb-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F4EFE5;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+  }
+}
+
+.lb-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px clamp(52px, 7vw, 88px);
+
+  @media (max-width: 600px) {
+    padding: 12px 14px;
+  }
+}
+
+.lb-figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lb-main-img {
+  max-width: 100%;
+  max-height: calc(100vh - 210px);
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
+  animation: lbFade 0.24s ease;
+}
+
+@keyframes lbFade {
+  from {
+    opacity: 0.25;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lb-caption {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  color: rgba(244, 239, 229, 0.88);
+  text-align: center;
+}
+
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(15, 20, 19, 0.72);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &.prev {
+    left: 16px;
+  }
+
+  &.next {
+    right: 16px;
+  }
+
+  &:hover {
+    background-color: var(--color-burgundy);
+    border-color: var(--color-burgundy);
+  }
+}
+
+.lb-filmstrip {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lb-thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  opacity: 0.45;
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &.active,
+  &:hover {
+    opacity: 1;
+    border-color: #FFFFFF;
   }
 }
 </style>
