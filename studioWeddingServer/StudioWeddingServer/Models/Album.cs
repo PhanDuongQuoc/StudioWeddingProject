@@ -30,4 +30,6 @@ public partial class Album
     public virtual PortfolioCategory Category { get; set; } = null!;
 
     public virtual ICollection<Photo> Photos { get; set; } = new List<Photo>();
+
+    public virtual ICollection<WeddingVideo> WeddingVideos { get; set; } = new List<WeddingVideo>();
 }

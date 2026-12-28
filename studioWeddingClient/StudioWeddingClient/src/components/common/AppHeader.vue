@@ -31,6 +31,7 @@
         <router-link to="/trang-chu" class="nav-link" active-class="active">Trang chủ</router-link>
         <router-link to="/gioi-thieu" class="nav-link" active-class="active">Giới thiệu</router-link>
         <router-link to="/album" class="nav-link" active-class="active">Album</router-link>
+        <router-link to="/video-cuoi" class="nav-link" active-class="active">Video cưới</router-link>
         <router-link to="/dich-vu" class="nav-link" active-class="active">Dịch vụ</router-link>
         <router-link to="/goi-cuoi" class="nav-link" active-class="active">Gói cưới</router-link>
         <router-link to="/mau-thiep-cuoi" class="nav-link" active-class="active">Thiệp cưới</router-link>
@@ -182,34 +183,39 @@
               <span class="link-txt font-serif">Album ảnh</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
-            <router-link to="/dich-vu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+            <router-link to="/video-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
               <span class="link-idx">04</span>
+              <span class="link-txt font-serif">Video cưới</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/dich-vu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">05</span>
               <span class="link-txt font-serif">Dịch vụ</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/goi-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">05</span>
+              <span class="link-idx">06</span>
               <span class="link-txt font-serif">Gói cưới</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/mau-thiep-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">06</span>
+              <span class="link-idx">07</span>
               <span class="link-txt font-serif">Thiệp cưới online</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/dat-lich" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">07</span>
+              <span class="link-idx">08</span>
               <span class="link-txt font-serif">Giỏ đặt lịch</span>
               <span v-if="cartStore.totalQuantity > 0" class="drawer-cart-pill">{{ cartStore.totalQuantity }}</span>
               <i v-else class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/tra-cuu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">08</span>
+              <span class="link-idx">09</span>
               <span class="link-txt font-serif">Tra cứu đơn đặt</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>
             <router-link to="/lien-he" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
-              <span class="link-idx">09</span>
+              <span class="link-idx">10</span>
               <span class="link-txt font-serif">Liên hệ tư vấn</span>
               <i class="fa-solid fa-chevron-right link-arrow"></i>
             </router-link>

@@ -59,9 +59,13 @@ public partial class StudioWeddingDbContext : DbContext
 
     public virtual DbSet<UserRole> UserRoles { get; set; }
 
+    public virtual DbSet<VideoCategory> VideoCategories { get; set; }
+
     public virtual DbSet<WeddingRsvp> WeddingRsvps { get; set; }
 
     public virtual DbSet<WeddingTemplate> WeddingTemplates { get; set; }
+
+    public virtual DbSet<WeddingVideo> WeddingVideos { get; set; }
 
     public virtual DbSet<WeddingWish> WeddingWishes { get; set; }
 
@@ -821,6 +825,35 @@ public partial class StudioWeddingDbContext : DbContext
                 .HasConstraintName("fk_user_roles_user");
         });
 
+        modelBuilder.Entity<VideoCategory>(entity =>
+        {
+            entity.HasKey(e => e.CategoryId).HasName("video_categories_pkey");
+
+            entity.ToTable("video_categories");
+
+            entity.HasIndex(e => new { e.IsActive, e.DisplayOrder }, "idx_video_categories_active_order");
+
+            entity.HasIndex(e => e.Slug, "uq_video_categories_slug").IsUnique();
+
+            entity.Property(e => e.CategoryId).HasColumnName("category_id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.DisplayOrder)
+                .HasDefaultValue(0)
+                .HasColumnName("display_order");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.Name)
+                .HasMaxLength(150)
+                .HasColumnName("name");
+            entity.Property(e => e.Slug)
+                .HasMaxLength(150)
+                .HasColumnName("slug");
+        });
+
         modelBuilder.Entity<WeddingRsvp>(entity =>
         {
             entity.HasKey(e => e.RsvpId).HasName("wedding_rsvps_pkey");
@@ -906,6 +939,79 @@ public partial class StudioWeddingDbContext : DbContext
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("CURRENT_TIMESTAMP")
                 .HasColumnName("updated_at");
+        });
+
+        modelBuilder.Entity<WeddingVideo>(entity =>
+        {
+            entity.HasKey(e => e.VideoId).HasName("wedding_videos_pkey");
+
+            entity.ToTable("wedding_videos");
+
+            entity.HasIndex(e => e.AlbumId, "idx_wedding_videos_album_id");
+
+            entity.HasIndex(e => new { e.CategoryId, e.IsActive, e.DisplayOrder }, "idx_wedding_videos_category_active");
+
+            entity.HasIndex(e => new { e.IsFeatured, e.IsActive, e.DisplayOrder }, "idx_wedding_videos_featured");
+
+            entity.HasIndex(e => e.Slug, "uq_wedding_videos_slug").IsUnique();
+
+            entity.Property(e => e.VideoId).HasColumnName("video_id");
+            entity.Property(e => e.AlbumId).HasColumnName("album_id");
+            entity.Property(e => e.CategoryId).HasColumnName("category_id");
+            entity.Property(e => e.CoupleName)
+                .HasMaxLength(150)
+                .HasColumnName("couple_name");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.Description).HasColumnName("description");
+            entity.Property(e => e.DisplayOrder)
+                .HasDefaultValue(0)
+                .HasColumnName("display_order");
+            entity.Property(e => e.DurationSeconds)
+                .HasDefaultValue(0)
+                .HasColumnName("duration_seconds");
+            entity.Property(e => e.EmbedId)
+                .HasMaxLength(100)
+                .HasColumnName("embed_id");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.IsFeatured)
+                .HasDefaultValue(false)
+                .HasColumnName("is_featured");
+            entity.Property(e => e.Location)
+                .HasMaxLength(180)
+                .HasColumnName("location");
+            entity.Property(e => e.ShootDate).HasColumnName("shoot_date");
+            entity.Property(e => e.Slug)
+                .HasMaxLength(220)
+                .HasColumnName("slug");
+            entity.Property(e => e.ThumbnailUrl).HasColumnName("thumbnail_url");
+            entity.Property(e => e.Title)
+                .HasMaxLength(220)
+                .HasColumnName("title");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("updated_at");
+            entity.Property(e => e.VideoSource)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'YOUTUBE'::character varying")
+                .HasColumnName("video_source");
+            entity.Property(e => e.VideoUrl).HasColumnName("video_url");
+            entity.Property(e => e.ViewCount)
+                .HasDefaultValue(0)
+                .HasColumnName("view_count");
+
+            entity.HasOne(d => d.Album).WithMany(p => p.WeddingVideos)
+                .HasForeignKey(d => d.AlbumId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("fk_wedding_videos_album");
+
+            entity.HasOne(d => d.Category).WithMany(p => p.WeddingVideos)
+                .HasForeignKey(d => d.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("fk_wedding_videos_category");
         });
 
         modelBuilder.Entity<WeddingWish>(entity =>

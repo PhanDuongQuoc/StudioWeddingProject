@@ -155,6 +155,15 @@
           </router-link>
 
           <router-link
+            to="/quan-tri-hy-su-studio/video"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-film nav-ico"></i>
+            <span class="nav-txt">Video cưới</span>
+          </router-link>
+
+          <router-link
             v-if="authStore.hasPermission('BANNER_VIEW')"
             to="/quan-tri-hy-su-studio/banner"
             class="side-link"
@@ -278,6 +287,7 @@ const currentPageTitle = computed(() => {
   if (path.includes('/khach-hang')) return 'Danh bạ khách hàng'
   if (path.includes('/tu-van')) return 'Yêu cầu tư vấn'
   if (path.includes('/album')) return 'Album & Thư viện hình ảnh'
+  if (path.includes('/video')) return 'Quản lý Video cưới'
   if (path.includes('/banner')) return 'Banner & Ảnh trang chủ'
   if (path.includes('/dich-vu')) return 'Quản lý dịch vụ cưới'
   if (path.includes('/goi-cuoi')) return 'Quản lý gói cưới trọn gói'
