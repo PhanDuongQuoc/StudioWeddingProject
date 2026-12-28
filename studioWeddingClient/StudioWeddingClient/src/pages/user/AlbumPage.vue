@@ -1,143 +1,138 @@
 <template>
   <div class="album-page">
-    <!-- 1. Loading State -->
-    <VintageLoading v-if="isLoading" text="Đang mở kho lưu trữ album ảnh..." />
+    <VintageLoading v-if="isLoading" text="Đang mở thư viện ảnh cưới..." />
 
-    <!-- 2. Error State -->
     <div v-else-if="error" class="album-error-state studio-container">
-      <div class="error-box">
+      <div class="error-card">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="error-title font-serif">Không thể tải danh sách Album</h2>
         <p class="error-desc">{{ error }}</p>
-        <button type="button" @click="fetchAlbums" class="btn-vintage">
-          <i class="fa-solid fa-rotate-right"></i>
-          <span>Thử lại</span>
+        <button type="button" class="btn-vintage retry-btn" @click="fetchAlbums">
+          Thử lại
         </button>
       </div>
     </div>
 
-    <!-- 3. Main Album Archive -->
     <main v-else class="album-main">
-      <!-- Breadcrumb Bar -->
-      <section class="page-breadcrumb-bar">
-        <div class="studio-container">
-          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-            <router-link to="/trang-chu">Trang chủ</router-link>
-            <span class="sep">/</span>
-            <span class="current-crumb">Album</span>
-          </nav>
-        </div>
-      </section>
-
       <div class="studio-container page-body">
-        <!-- Editorial Masthead -->
-        <header v-reveal="'fade-up'" class="page-masthead">
-          <div class="masthead-left">
-            <span class="masthead-kicker">KHO LƯU TRỮ · 攝影集</span>
-            <h1 class="masthead-title font-serif">Album Ảnh Cưới</h1>
+        <!-- Romantic Editorial Header -->
+        <header class="page-head">
+          <div class="head-copy">
+            <span class="script-kicker">Ký ức qua từng khung hình...</span>
+            <h1 class="page-title font-serif">
+              Album Ảnh Cưới
+              <svg class="title-heart-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+                <path
+                  d="M2 22C8 21 15 16 19 10C21.5 6.5 25.5 5 28 7.5C30.5 10 29 15 24 18C19 21 13.5 17 14 12.5C14.5 8.5 18.5 6 21.5 8.5"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </h1>
+            <p class="page-subtitle">
+              Khám phá những bộ ảnh cưới tinh tế, nhẹ nhàng và đầy cảm xúc được thực hiện bởi Hỷ Sự Studio.
+            </p>
           </div>
-          <p class="masthead-lead">
-            Mỗi bộ ảnh là một thước phim kỷ niệm được tráng màu thủ công — từ nét thanh lịch Sài Gòn xưa đến chiều sâu lãng mạn điện ảnh Hong Kong thập niên 90.
-          </p>
         </header>
 
-        <!-- Two-Column Editorial Layout -->
-        <div class="album-layout-grid">
-          <!-- Left Sticky Archive Index -->
-          <aside class="album-sidebar" aria-label="Danh mục Album">
-            <div class="sidebar-label">CHỦ ĐỀ LƯU TRỮ</div>
-            <div class="category-index-list">
-              <button
-                type="button"
-                class="cat-index-item"
-                :class="{ active: selectedCategory === 'all' }"
-                @click="onCategoryChange('all')"
-              >
-                <span class="cat-name">Tất cả bộ ảnh</span>
-                <span class="cat-count">{{ String(totalAllAlbumsCount).padStart(2, '0') }}</span>
-              </button>
+        <!-- Floating Category Filter Pills -->
+        <div class="filter-bar" role="tablist" aria-label="Danh mục Album">
+          <button
+            type="button"
+            role="tab"
+            class="cat-pill"
+            :aria-selected="selectedCategory === 'all'"
+            :class="{ active: selectedCategory === 'all' }"
+            @click="onCategoryChange('all')"
+          >
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Tất cả bộ ảnh</span>
+            <span class="pill-count">{{ totalAllAlbumsCount }}</span>
+          </button>
 
-              <button
-                v-for="cat in categories"
-                :key="cat.categoryId"
-                type="button"
-                class="cat-index-item"
-                :class="{ active: selectedCategory === cat.slug }"
-                @click="onCategoryChange(cat.slug)"
-              >
-                <span class="cat-name">{{ cat.name }}</span>
-                <span class="cat-count">{{ String(cat.albumCount || 0).padStart(2, '0') }}</span>
-              </button>
-            </div>
-          </aside>
+          <button
+            v-for="cat in categories"
+            :key="cat.categoryId"
+            type="button"
+            role="tab"
+            class="cat-pill"
+            :aria-selected="selectedCategory === cat.slug"
+            :class="{ active: selectedCategory === cat.slug }"
+            @click="onCategoryChange(cat.slug)"
+          >
+            <i class="fa-regular fa-images"></i>
+            <span>{{ cat.name }}</span>
+            <span class="pill-count">{{ cat.albumCount || 0 }}</span>
+          </button>
+        </div>
 
-          <!-- Right Gallery Grid -->
-          <section class="album-gallery-col">
-            <div v-if="albums.length === 0" class="empty-gallery-box">
-              <h3 class="empty-title font-serif">Chưa có bộ ảnh nào trong chủ đề này</h3>
-              <p class="empty-desc">
-                Mời bạn khám phá toàn bộ kho lưu trữ ảnh cưới của Hỷ Sự Studio.
-              </p>
-              <button type="button" @click="onCategoryChange('all')" class="btn-vintage">
-                Xem tất cả Album
-              </button>
-            </div>
+        <!-- Empty State -->
+        <div v-if="albums.length === 0" class="empty-card">
+          <h3 class="empty-title font-serif">Chưa có bộ ảnh nào trong chủ đề này</h3>
+          <p class="empty-desc">Mời bạn khám phá toàn bộ bộ sưu tập ảnh cưới của Hỷ Sự Studio.</p>
+          <button type="button" class="btn-vintage retry-btn" @click="onCategoryChange('all')">
+            Xem tất cả Album
+          </button>
+        </div>
 
-            <div v-else v-reveal="'stagger'" class="albums-grid">
-              <article
-                v-for="(album, idx) in albums"
-                :key="album.albumId"
-                class="album-card"
-              >
-                <router-link :to="`/album/${album.slug}`" class="card-inner">
-                  <div class="card-image-wrap">
-                    <img
-                      :src="album.coverImageUrl || defaultAlbumCover"
-                      :alt="album.title"
-                      class="card-img film-photo"
-                      loading="lazy"
-                    />
-                    <span class="frame-index">{{ String((page - 1) * 9 + idx + 1).padStart(2, '0') }}</span>
-                  </div>
+        <!-- Minimal-Text Full-Bleed Image-First Album Grid -->
+        <section v-else class="albums-grid" aria-label="Danh sách album ảnh cưới">
+          <router-link
+            v-for="album in albums"
+            :key="album.albumId"
+            :to="`/album/${album.slug}`"
+            class="visual-album-card"
+          >
+            <img
+              :src="album.coverImageUrl || defaultAlbumCover"
+              :alt="album.title"
+              class="card-img"
+              loading="lazy"
+            />
+            <div class="card-scrim"></div>
 
-                  <div class="card-info">
-                    <div class="card-meta">
-                      <span class="card-count">{{ album.totalPhotos || 0 }} khung hình</span>
-                      <span class="card-cta">Xem bộ ảnh <i class="fa-solid fa-arrow-right-long"></i></span>
-                    </div>
-                    <h2 class="card-title font-serif">{{ album.title }}</h2>
-                  </div>
-                </router-link>
-              </article>
-            </div>
-
-            <!-- Pagination -->
-            <div v-if="totalPages > 1" class="pagination-row">
-              <button
-                type="button"
-                class="page-arrow-btn"
-                :disabled="page <= 1"
-                @click="setPage(page - 1)"
-                title="Trang trước"
-              >
-                <i class="fa-solid fa-chevron-left"></i>
-              </button>
-
-              <span class="page-indicator">
-                {{ String(page).padStart(2, '0') }} / {{ String(totalPages).padStart(2, '0') }}
+            <div class="card-top">
+              <span class="glass-pill">
+                <i class="fa-regular fa-images"></i>
+                {{ album.totalPhotos || 0 }} ảnh
               </span>
-
-              <button
-                type="button"
-                class="page-arrow-btn"
-                :disabled="page >= totalPages"
-                @click="setPage(page + 1)"
-                title="Trang sau"
-              >
-                <i class="fa-solid fa-chevron-right"></i>
-              </button>
+              <span class="glass-arrow" aria-hidden="true">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
             </div>
-          </section>
+
+            <div class="card-bottom">
+              <h2 class="card-title font-serif">{{ album.title }}</h2>
+            </div>
+          </router-link>
+        </section>
+
+        <!-- Clean Pill Pagination -->
+        <div v-if="totalPages > 1" class="pagination-row">
+          <button
+            type="button"
+            class="page-arrow-btn"
+            :disabled="page <= 1"
+            @click="setPage(page - 1)"
+            title="Trang trước"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <span class="page-indicator">
+            {{ page }} / {{ totalPages }}
+          </span>
+
+          <button
+            type="button"
+            class="page-arrow-btn"
+            :disabled="page >= totalPages"
+            @click="setPage(page + 1)"
+            title="Trang sau"
+          >
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
         </div>
       </div>
     </main>
@@ -167,7 +162,8 @@ const {
   setPage,
 } = useAlbum()
 
-const defaultAlbumCover = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
+const defaultAlbumCover =
+  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
 
 const totalAllAlbumsCount = computed(() => {
   return categories.value.reduce((acc, cat) => acc + (cat.albumCount || 0), 0) || totalItems.value
@@ -204,379 +200,305 @@ watch(
 <style lang="scss" scoped>
 .album-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
-  padding-bottom: 88px;
-}
-
-.page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
 }
 
 .page-body {
-  padding-top: clamp(32px, 5vw, 56px);
-}
-
-// Masthead
-.page-masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 24px 48px;
-  align-items: end;
-  padding-bottom: 32px;
-  margin-bottom: 42px;
-  border-bottom: 1px solid var(--color-border);
-
-  @media (max-width: 840px) {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .masthead-kicker {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--color-burgundy);
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  .masthead-title {
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-    font-weight: 500;
-    line-height: 1.08;
-    margin: 0;
-    color: var(--color-ink);
-  }
-
-  .masthead-lead {
-    font-size: 0.92rem;
-    line-height: 1.75;
-    color: var(--color-ink-soft);
-    margin: 0;
-  }
-}
-
-// Two-Column Editorial Layout
-.album-layout-grid {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 52px);
-  align-items: start;
-
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-}
-
-// Left Sticky Archive Index
-.album-sidebar {
-  position: sticky;
-  top: calc(var(--header-height) + 28px);
-
-  @media (max-width: 960px) {
-    position: static;
-  }
-
-  .sidebar-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    color: var(--color-muted);
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-
-  .category-index-list {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--color-border);
-
-    @media (max-width: 960px) {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-top: none;
-    }
-  }
-
-  .cat-index-item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 10px 13px 0;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--color-border-light);
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    color: var(--color-ink-soft);
-    cursor: pointer;
-    text-align: left;
-    position: relative;
-    transition: color 0.2s ease, padding-left 0.2s ease;
-
-    .cat-count {
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      color: var(--color-muted);
-    }
-
-    &:hover {
-      color: var(--color-burgundy);
-      padding-left: 6px;
-    }
-
-    &.active {
-      color: var(--color-burgundy);
-      font-weight: 600;
-      padding-left: 12px;
-
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 3px;
-        height: 18px;
-        background-color: var(--color-burgundy);
-      }
-
-      .cat-count {
-        color: var(--color-burgundy);
-      }
-    }
-
-    @media (max-width: 960px) {
-      width: auto;
-      padding: 8px 14px;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xs);
-      background-color: var(--color-paper-light);
-
-      &:hover {
-        padding-left: 14px;
-        border-color: var(--color-burgundy);
-      }
-
-      &.active {
-        padding-left: 14px;
-        background-color: var(--color-burgundy);
-        border-color: var(--color-burgundy);
-        color: var(--color-ivory-on-dark);
-
-        &::before {
-          display: none;
-        }
-
-        .cat-count {
-          color: rgba(244, 239, 229, 0.8);
-        }
-      }
-    }
-  }
-}
-
-// Gallery Grid
-.album-gallery-col {
-  .albums-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px 24px;
-
-    @media (max-width: 1120px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .album-card {
-    .card-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .card-image-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background-color: var(--color-paper-dark);
-      border: 1px solid var(--color-border);
-      padding: 8px;
-      background-color: var(--color-paper-light);
-
-      .card-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .frame-index {
-        position: absolute;
-        top: 16px;
-        left: 16px;
-        padding: 3px 8px;
-        background-color: rgba(17, 34, 32, 0.78);
-        color: var(--color-ivory-on-dark);
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-      }
-    }
-
-    .card-info {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 0 2px;
-
-      .card-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 0.76rem;
-        color: var(--color-muted);
-      }
-
-      .card-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--color-burgundy);
-        opacity: 0;
-        transform: translateX(-4px);
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-
-      .card-title {
-        font-size: 1.38rem;
-        font-weight: 500;
-        color: var(--color-ink);
-        margin: 0;
-        line-height: 1.24;
-        transition: color 0.2s ease;
-      }
-    }
-
-    &:hover {
-      .card-image-wrap .card-img {
-        transform: scale(1.04);
-      }
-
-      .card-info {
-        .card-title {
-          color: var(--color-burgundy);
-        }
-
-        .card-cta {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-    }
-  }
-
-  .empty-gallery-box {
-    padding: 72px 24px;
-    text-align: center;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-
-    .empty-title {
-      font-size: 1.6rem;
-      font-weight: 500;
-      margin: 0 0 10px;
-    }
-
-    .empty-desc {
-      color: var(--color-ink-soft);
-      font-size: 0.9rem;
-      margin: 0 0 24px;
-    }
-  }
-
-  .pagination-row {
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--color-border-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-
-    .page-arrow-btn {
-      background: var(--color-paper-light);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xs);
-      width: 38px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-ink);
-      cursor: pointer;
-      transition: all 0.2s ease;
-
-      &:hover:not(:disabled) {
-        border-color: var(--color-burgundy);
-        color: var(--color-burgundy);
-      }
-
-      &:disabled {
-        opacity: 0.35;
-        cursor: not-allowed;
-      }
-    }
-
-    .page-indicator {
-      font-size: 0.84rem;
-      letter-spacing: 0.14em;
-      color: var(--color-ink-soft);
-      font-weight: 500;
-    }
-  }
+  padding-top: 16px;
+  padding-bottom: 56px;
 }
 
 .album-error-state {
-  min-height: 55vh;
+  min-height: 60vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 48px 20px;
 
-  .error-box {
-    max-width: 480px;
-    padding: 44px 36px;
+  .error-card {
+    max-width: 440px;
+    width: 100%;
+    padding: 36px 28px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--color-border-light);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
     text-align: center;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
+  }
 
-    .error-icon {
-      font-size: 2rem;
-      color: var(--color-burgundy);
-      margin-bottom: 14px;
-    }
+  .error-icon {
+    font-size: 2rem;
+    color: var(--color-burgundy);
+    margin-bottom: 12px;
+  }
 
-    .error-title {
-      font-size: 1.55rem;
-      margin: 0 0 8px;
-    }
+  .error-title {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+  }
 
-    .error-desc {
-      color: var(--color-ink-soft);
-      font-size: 0.9rem;
-      margin: 0 0 24px;
+  .error-desc {
+    margin: 0 0 22px;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+  }
+}
+
+.retry-btn {
+  padding: 10px 24px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* ==================== HEADER ==================== */
+.page-head {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: clamp(2.15rem, 3.6vw, 3.05rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+/* ==================== FILTER PILLS ==================== */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  margin-bottom: 22px;
+}
+
+.cat-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--color-border-light);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(138, 43, 66, 0.04);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .pill-count {
+    font-size: 0.72rem;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: var(--color-paper-silk);
+    color: var(--color-ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+
+  &:hover {
+    border-color: var(--color-burgundy);
+    color: var(--color-burgundy);
+  }
+
+  &.active {
+    background-color: var(--color-burgundy);
+    border-color: var(--color-burgundy);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(184, 41, 72, 0.24);
+
+    .pill-count {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
     }
   }
+}
+
+/* ==================== MINIMAL-TEXT VISUAL ALBUM GRID ==================== */
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.visual-album-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1F181B;
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: #FFFFFF;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+
+    .card-img {
+      transform: scale(1.05);
+    }
+
+    .glass-arrow {
+      background-color: var(--color-burgundy);
+      border-color: var(--color-burgundy);
+    }
+  }
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 16, 19, 0.76) 0%,
+    rgba(24, 16, 19, 0.12) 48%,
+    rgba(24, 16, 19, 0.14) 100%
+  );
+}
+
+.card-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(24, 18, 20, 0.56);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.glass-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(24, 18, 20, 0.45);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: clamp(1.32rem, 1.8vw, 1.62rem);
+  font-weight: 500;
+  line-height: 1.22;
+  color: #FFFFFF;
+}
+
+/* ==================== EMPTY & PAGINATION ==================== */
+.empty-card {
+  padding: 52px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border-light);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+
+  .empty-title {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+  }
+
+  .empty-desc {
+    margin: 0 0 20px;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+  }
+}
+
+.pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.page-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(138, 43, 66, 0.05);
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-burgundy);
+    color: var(--color-burgundy);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.page-indicator {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
 }
 </style>

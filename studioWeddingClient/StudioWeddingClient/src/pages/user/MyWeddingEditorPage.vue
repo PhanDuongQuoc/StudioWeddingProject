@@ -1,6 +1,7 @@
 <template>
   <div class="atelier-page">
-    <!-- ==================== STICKY ATELIER TOP COMMAND BAR ==================== -->
+    <div class="studio-container atelier-shell">
+    <!-- ==================== ATELIER TOP COMMAND BAR ==================== -->
     <header class="atelier-topbar">
       <div class="atelier-topbar-inner">
         <div class="topbar-left">
@@ -682,9 +683,10 @@
         <p>Chưa có lời chúc nào trên sổ lưu bút.</p>
       </div>
     </main>
+    </div>
 
     <!-- ==================== POPUP 1: MODERN FULLSCREEN DEMO MODAL ==================== -->
-    <q-dialog v-model="demoPopupOpen" transition-show="scale" transition-hide="fade">
+    <q-dialog v-model="demoPopupOpen" transition-show="fade" transition-hide="fade">
       <div class="demo-popup-shell">
         <header class="demo-popup-bar">
           <div class="demo-popup-left">
@@ -1304,25 +1306,32 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .atelier-page {
   min-height: calc(100vh - var(--header-height));
-  background-color: #F6F2EA;
-  color: #1B1917;
+  background: transparent;
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
 }
 
+.atelier-shell {
+  padding-top: 14px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 /* ==================== TOP COMMAND BAR ==================== */
 .atelier-topbar {
-  position: sticky;
-  top: var(--header-height);
-  z-index: 40;
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #E6DFD3;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
 }
 
 .atelier-topbar-inner {
-  max-width: 1520px;
-  margin: 0 auto;
-  padding: 10px clamp(16px, 2.5vw, 32px);
+  width: 100%;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1455,31 +1464,34 @@ onMounted(async () => {
 }
 
 .btn-lacquer {
-  padding: 8px 16px;
-  background-color: #9B1D20;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: #B82948;
   color: #FFFFFF;
-  border: 1px solid #9B1D20;
+  border: 1px solid #B82948;
 
   &:hover:not(:disabled) {
-    background-color: #7A1417;
-    border-color: #7A1417;
+    background-color: #941E38;
+    border-color: #941E38;
   }
 
   &.compact {
-    padding: 7px 14px;
+    padding: 7px 15px;
     font-size: 0.81rem;
   }
 }
 
 .btn-outline {
-  padding: 8px 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
   background-color: #FFFFFF;
-  color: #1B1917;
-  border: 1px solid #D5CCC0;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-dark);
 
   &:hover:not(:disabled) {
-    border-color: #9B1D20;
-    color: #9B1D20;
+    border-color: #B82948;
+    color: #B82948;
+    background-color: var(--color-blush-soft);
   }
 
   &.full {
@@ -1488,14 +1500,15 @@ onMounted(async () => {
 }
 
 .btn-ghost {
-  padding: 8px 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
   background-color: transparent;
-  color: #4F4A43;
+  color: var(--color-ink-soft);
   border: 1px solid transparent;
 
   &:hover:not(:disabled) {
-    background-color: #F4EFE6;
-    color: #9B1D20;
+    background-color: var(--color-blush-soft);
+    color: #B82948;
   }
 }
 
@@ -1507,8 +1520,8 @@ onMounted(async () => {
   border: 1px solid #DCD4C7;
 
   &:hover:not(:disabled) {
-    border-color: #9B1D20;
-    color: #9B1D20;
+    border-color: #B82948;
+    color: #B82948;
   }
 }
 
@@ -1527,13 +1540,15 @@ onMounted(async () => {
 
 /* ==================== SPLIT ATELIER EDITOR ==================== */
 .atelier-split {
-  flex: 1;
-  max-width: 1520px;
   width: 100%;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: 468px minmax(0, 1fr);
-  min-height: calc(100vh - var(--header-height) - 62px);
+  grid-template-columns: 440px minmax(0, 1fr);
+  min-height: calc(100vh - var(--header-height) - 110px);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-card);
+  background: rgba(255, 255, 255, 0.92);
 
   @media (max-width: 1080px) {
     grid-template-columns: 1fr;
@@ -1542,18 +1557,18 @@ onMounted(async () => {
 
 .editor-rail {
   background-color: #FFFFFF;
-  border-right: 1px solid #E6DFD3;
+  border-right: 1px solid var(--color-border-light);
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--header-height) - 62px);
+  height: calc(100vh - var(--header-height) - 110px);
   position: sticky;
-  top: calc(var(--header-height) + 60px);
+  top: calc(var(--header-height) + 12px);
 
   @media (max-width: 1080px) {
     position: static;
     height: auto;
     border-right: none;
-    border-bottom: 1px solid #E6DFD3;
+    border-bottom: 1px solid var(--color-border-light);
   }
 }
 
@@ -1588,7 +1603,7 @@ onMounted(async () => {
 
   &.active {
     background-color: #FFFFFF;
-    color: #9B1D20;
+    color: #B82948;
     border-color: #E2D9CB;
   }
 }
@@ -1661,11 +1676,11 @@ onMounted(async () => {
   }
 
   &.active {
-    border-color: #9B1D20;
+    border-color: #B82948;
     background-color: #FDF7F7;
 
     strong {
-      color: #9B1D20;
+      color: #B82948;
     }
   }
 }
@@ -1690,7 +1705,7 @@ onMounted(async () => {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background-color: #9B1D20;
+    background-color: #B82948;
     color: #FFFFFF;
     display: flex;
     align-items: center;
@@ -1742,7 +1757,7 @@ textarea {
 
   &:focus {
     background-color: #FFFFFF;
-    border-color: #9B1D20;
+    border-color: #B82948;
   }
 }
 
@@ -1768,7 +1783,7 @@ textarea {
 
 .bank-title {
   font-size: 0.82rem;
-  color: #9B1D20;
+  color: #B82948;
 }
 
 .cover-preview-card {
@@ -1848,8 +1863,8 @@ textarea {
   display: flex;
   flex-direction: column;
   padding: 18px 24px 28px;
-  background-color: #ECE6DB;
-  background-image: radial-gradient(rgba(27, 25, 23, 0.08) 1px, transparent 1px);
+  background-color: rgba(250, 246, 244, 0.85);
+  background-image: radial-gradient(rgba(184, 41, 72, 0.13) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -1904,8 +1919,8 @@ textarea {
   cursor: pointer;
 
   &:hover {
-    border-color: #9B1D20;
-    color: #9B1D20;
+    border-color: #B82948;
+    color: #B82948;
   }
 }
 
@@ -2010,10 +2025,8 @@ textarea {
 
 /* ==================== CONTAINER TABS (LIST / RSVP / WISHES) ==================== */
 .atelier-container {
-  max-width: 1220px;
   width: 100%;
-  margin: 0 auto;
-  padding: 28px clamp(16px, 3vw, 32px) 60px;
+  padding: 8px 0 36px;
 }
 
 .section-intro-bar {
@@ -2046,7 +2059,7 @@ textarea {
 
   .empty-ico {
     font-size: 2rem;
-    color: #9B1D20;
+    color: #B82948;
     margin-bottom: 12px;
   }
 
@@ -2085,7 +2098,7 @@ textarea {
 
   &.is-current,
   &:hover {
-    border-color: #9B1D20;
+    border-color: #B82948;
     box-shadow: 0 12px 32px rgba(27, 25, 23, 0.08);
   }
 }
@@ -2195,8 +2208,8 @@ textarea {
   cursor: pointer;
 
   &.primary {
-    background-color: #9B1D20;
-    border-color: #9B1D20;
+    background-color: #B82948;
+    border-color: #B82948;
     color: #FFFFFF;
   }
 
@@ -2234,7 +2247,7 @@ textarea {
   }
 
   &.highlight strong {
-    color: #9B1D20;
+    color: #B82948;
   }
 }
 
@@ -2302,7 +2315,7 @@ textarea {
   .wish-rel {
     margin-left: 8px;
     font-size: 0.78rem;
-    color: #9B1D20;
+    color: #B82948;
   }
 
   .wish-body {
@@ -2319,12 +2332,12 @@ textarea {
   max-width: 95vw !important;
   height: 92vh;
   max-height: 92vh !important;
-  background-color: #ECE6DB;
-  border-radius: 12px;
+  background-color: #FAF6F4;
+  border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 30px 80px rgba(17, 17, 17, 0.35);
+  box-shadow: 0 30px 80px rgba(36, 31, 33, 0.3);
 }
 
 .demo-popup-bar {
@@ -2368,8 +2381,8 @@ textarea {
   cursor: pointer;
 
   &.active {
-    background-color: #9B1D20;
-    border-color: #9B1D20;
+    background-color: #B82948;
+    border-color: #B82948;
     color: #FFFFFF;
   }
 }
@@ -2393,8 +2406,8 @@ textarea {
   justify-content: center;
 
   &:hover {
-    border-color: #9B1D20;
-    color: #9B1D20;
+    border-color: #B82948;
+    color: #B82948;
   }
 }
 

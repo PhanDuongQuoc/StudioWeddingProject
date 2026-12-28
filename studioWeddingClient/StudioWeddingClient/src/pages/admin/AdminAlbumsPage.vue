@@ -903,14 +903,14 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.active {
     background: #fdf3f3;
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
   }
 }
@@ -920,9 +920,9 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.83rem;
   font-weight: 600;
@@ -930,7 +930,7 @@ onMounted(() => {
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 
   &:disabled {
@@ -945,8 +945,8 @@ onMounted(() => {
   gap: 6px;
   padding: 8px 14px;
   background: #ffffff;
-  color: #9b1d20;
-  border: 1px solid #9b1d20;
+  color: #B82948;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1018,14 +1018,14 @@ onMounted(() => {
   padding: 4px 10px;
   border: 1px solid #e5d5d6;
   background: #fdf6f6;
-  color: #9b1d20;
+  color: #B82948;
   border-radius: 99px;
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover {
-    background: #9b1d20;
+    background: #B82948;
     color: #ffffff;
   }
 }
@@ -1071,17 +1071,17 @@ onMounted(() => {
   gap: 5px;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.primary {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
 
     &:hover {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
     }
   }
@@ -1113,7 +1113,7 @@ onMounted(() => {
     border-spacing: 0;
 
     th {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 600;
@@ -1122,17 +1122,17 @@ onMounted(() => {
       padding: 13px 14px;
       text-align: left;
       white-space: nowrap;
-      border-top: 1px solid #84171a;
-      border-bottom: 1px solid #84171a;
+      border-top: 1px solid #9E223D;
+      border-bottom: 1px solid #9E223D;
       border-right: 1px solid rgba(255, 255, 255, 0.24);
 
       &:first-child {
-        border-left: 1px solid #84171a;
+        border-left: 1px solid #9E223D;
         border-top-left-radius: 10px;
       }
 
       &:last-child {
-        border-right: 1px solid #84171a;
+        border-right: 1px solid #9E223D;
         border-top-right-radius: 10px;
       }
     }
@@ -1228,7 +1228,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -1246,8 +1246,8 @@ onMounted(() => {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+    border-color: #B82948;
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
 }
 
@@ -1277,7 +1277,7 @@ select.cms-input {
   cursor: pointer;
 
   input {
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 }
 
@@ -1319,7 +1319,7 @@ select.cms-input {
     display: block;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
-    color: #9b1d20;
+    color: #B82948;
     font-weight: 600;
   }
 
@@ -1409,7 +1409,7 @@ select.cms-input {
       right: 8px;
       padding: 2px 8px;
       border-radius: 4px;
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
       font-size: 0.7rem;
       font-weight: 600;
@@ -1458,7 +1458,7 @@ select.cms-input {
         cursor: pointer;
 
         input {
-          accent-color: #9b1d20;
+          accent-color: #B82948;
         }
       }
     }
@@ -1480,8 +1480,8 @@ select.cms-input {
         cursor: pointer;
 
         &:hover:not(:disabled) {
-          border-color: #9b1d20;
-          color: #9b1d20;
+          border-color: #B82948;
+          color: #B82948;
         }
 
         &:disabled {
@@ -1495,12 +1495,12 @@ select.cms-input {
         padding: 5px 9px;
         border: 1px solid #f3d0d1;
         background: #fdf3f3;
-        color: #9b1d20;
+        color: #B82948;
         border-radius: 5px;
         cursor: pointer;
 
         &:hover {
-          background: #9b1d20;
+          background: #B82948;
           color: #ffffff;
         }
       }

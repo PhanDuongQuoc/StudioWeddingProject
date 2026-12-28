@@ -459,7 +459,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .album-detail-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
 }
 
@@ -616,8 +616,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 9px 16px;
-  border-radius: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 500;
@@ -675,10 +675,11 @@ onBeforeUnmount(() => {
 /* ==================== MODERN BENTO HERO SHOWCASE ==================== */
 .bento-showcase {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 40px;
-  border-radius: 14px;
+  border-radius: 22px;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 
   /* 5+ photos: 1 large left (58%) + 2x2 grid right (42%) */
   &.bento-count-5 {
@@ -987,17 +988,18 @@ onBeforeUnmount(() => {
 
 .photo-card {
   margin: 0;
-  background-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--color-border-light);
-  border-radius: 12px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   cursor: zoom-in;
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-border);
-    box-shadow: 0 8px 24px rgba(28, 27, 24, 0.06);
+    transform: translateY(-3px);
+    border-color: var(--color-blush-border);
+    box-shadow: var(--shadow-card-hover);
 
     .photo-thumb {
       transform: scale(1.03);
@@ -1054,10 +1056,12 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 20px 32px;
-  padding: 28px 32px;
-  background-color: #FFFFFF;
+  padding: 28px 34px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--color-border-light);
-  border-radius: 14px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
   flex-wrap: wrap;
 
   @media (max-width: 640px) {

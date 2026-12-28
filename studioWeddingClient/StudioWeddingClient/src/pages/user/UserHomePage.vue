@@ -71,7 +71,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .user-home-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
 }
 
 .wedding-interlude-strip {

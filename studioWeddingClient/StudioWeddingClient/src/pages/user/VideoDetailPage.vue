@@ -138,7 +138,12 @@
               class="related-card"
             >
               <div class="rel-thumb">
-                <img :src="resolveVideoPoster(item)" :alt="item.title" loading="lazy" />
+                <img
+                  :src="resolveVideoPoster(item)"
+                  :alt="item.title"
+                  loading="lazy"
+                  @error="handleVideoPosterError($event, item)"
+                />
                 <span class="rel-play"><i class="fa-solid fa-play"></i></span>
                 <span v-if="item.durationSeconds > 0" class="rel-duration">
                   {{ formatVideoDuration(item.durationSeconds) }}
@@ -163,6 +168,7 @@ import VintageLoading from '@/components/common/VintageLoading.vue'
 import { getPublicVideoDetail } from '@/services/weddingVideoService'
 import {
   formatVideoDuration,
+  handleVideoPosterError,
   resolveVideoEmbedUrl,
   resolveVideoPoster,
   type WeddingVideoDetail
@@ -238,7 +244,7 @@ onMounted(() => {
 <style lang="scss" scoped>
 .video-detail-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
 }
 
@@ -312,10 +318,11 @@ onMounted(() => {
 
 /* ==================== THEATER STAGE ==================== */
 .theater-stage {
-  background-color: #0F1817;
-  border-radius: 16px;
-  padding: clamp(8px, 1.5vw, 14px);
+  background-color: #161013;
+  border-radius: 24px;
+  padding: clamp(8px, 1.4vw, 14px);
   margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
 }
 
 .player-shell {
@@ -323,7 +330,7 @@ onMounted(() => {
   aspect-ratio: 16 / 9;
   max-height: 74vh;
   background-color: #000000;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -347,10 +354,12 @@ onMounted(() => {
 }
 
 .detail-main-card {
-  background-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--color-border-light);
-  border-radius: 14px;
-  padding: clamp(22px, 3vw, 32px);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  padding: clamp(22px, 3vw, 34px);
 }
 
 .meta-top-row {
@@ -444,10 +453,12 @@ onMounted(() => {
 }
 
 .side-card {
-  background-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--color-border-light);
-  border-radius: 14px;
-  padding: 20px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  padding: 22px;
 }
 
 .side-tag {
@@ -500,14 +511,15 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
+  transition: all 0.2s ease;
 
   &.full {
     width: 100%;
@@ -517,20 +529,22 @@ onMounted(() => {
     background-color: var(--color-burgundy);
     border-color: var(--color-burgundy);
     color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(184, 41, 72, 0.22);
 
     &:hover {
-      background-color: #7D1518;
+      background-color: var(--color-burgundy-dark);
     }
   }
 
   &.outline {
-    background-color: transparent;
+    background-color: #FFFFFF;
     border-color: var(--color-border-dark);
     color: var(--color-ink);
 
     &:hover {
       border-color: var(--color-burgundy);
       color: var(--color-burgundy);
+      background-color: var(--color-blush-soft);
     }
   }
 }
@@ -577,17 +591,18 @@ onMounted(() => {
 }
 
 .related-card {
-  background-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--color-border-light);
-  border-radius: 12px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-border);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
 
     .rel-title {
       color: var(--color-burgundy);

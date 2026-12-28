@@ -172,9 +172,9 @@ async function onFileSelected(event: Event) {
     align-items: center;
     gap: 7px;
     padding: 7px 14px;
-    background-color: #9b1d20;
+    background-color: #B82948;
     color: #ffffff;
-    border: 1px solid #9b1d20;
+    border: 1px solid #B82948;
     border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -182,7 +182,7 @@ async function onFileSelected(event: Event) {
     transition: background-color 0.2s ease;
 
     &:hover:not(:disabled) {
-      background-color: #7a1417;
+      background-color: #941E38;
     }
 
     &:disabled {
@@ -201,8 +201,8 @@ async function onFileSelected(event: Event) {
     cursor: pointer;
 
     &:hover {
-      border-color: #9b1d20;
-      color: #9b1d20;
+      border-color: #B82948;
+      color: #B82948;
     }
   }
 }
@@ -218,7 +218,7 @@ async function onFileSelected(event: Event) {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
+    border-color: #B82948;
   }
 }
 

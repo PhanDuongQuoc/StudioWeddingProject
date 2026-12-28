@@ -4,15 +4,25 @@
     <section v-reveal="'fade-up'" class="page-hero">
       <div class="studio-container hero-inner">
         <div class="hero-copy">
-          <h1 class="hero-title font-serif">Thiệp cưới điện tử mang dấu ấn riêng</h1>
+          <span class="script-kicker">Gửi trao tin vui...</span>
+          <h1 class="hero-title font-serif">
+            Thiệp cưới điện tử
+            <svg class="title-heart-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+              <path
+                d="M2 22C8 21 15 16 19 10C21.5 6.5 25.5 5 28 7.5C30.5 10 29 15 24 18C19 21 13.5 17 14 12.5C14.5 8.5 18.5 6 21.5 8.5"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+            </svg>
+          </h1>
           <p class="hero-desc">
-            Chọn một mẫu giao diện nghệ thuật của Hỷ Sự Studio, đưa ảnh cưới đã chụp vào thiệp,
-            nhận xác nhận tham dự (RSVP), lời chúc phúc và mừng cưới VietQR trong một đường dẫn duy nhất.
+            Chọn mẫu thiệp cưới online, ghép ảnh cưới và nhận RSVP, lời chúc phúc, mừng cưới VietQR trong một đường dẫn duy nhất.
           </p>
         </div>
         <div class="hero-actions">
           <router-link to="/thiep-cuoi-cua-toi" class="btn-primary-link">
-            Quản lý thiệp cưới của tôi
+            Quản lý thiệp của tôi
           </router-link>
         </div>
       </div>
@@ -240,12 +250,11 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .templates-page {
   min-height: 75vh;
-  background-color: var(--color-paper);
+  background: transparent;
 }
 
 .page-hero {
-  padding: clamp(44px, 6vw, 72px) 0 36px;
-  border-bottom: 1px solid var(--color-border-light);
+  padding: 20px 0 26px;
 }
 
 .hero-inner {
@@ -257,40 +266,42 @@ onMounted(async () => {
 }
 
 .hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  margin: 0 0 8px;
+  font-size: clamp(2.15rem, 3.6vw, 3.05rem);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.08;
   color: var(--color-ink);
 }
 
 .hero-desc {
   margin: 0;
-  max-width: 60ch;
-  font-size: 0.96rem;
-  line-height: 1.65;
+  max-width: 56ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--color-ink-soft);
 }
 
 .btn-primary-link {
   display: inline-flex;
   align-items: center;
-  padding: 11px 22px;
+  padding: 11px 24px;
   background-color: var(--color-burgundy);
-  color: #F7F3EB;
-  border-radius: var(--radius-xs);
-  font-size: 0.9rem;
+  color: #FFFFFF;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(184, 41, 72, 0.22);
+  font-size: 0.86rem;
   font-weight: 500;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.18s ease;
 
   &:hover {
     background-color: var(--color-burgundy-dark);
-    color: #F7F3EB;
+    color: #FFFFFF;
+    transform: translateY(-1px);
   }
 }
 
 .catalog-section {
-  padding: 40px 0 72px;
+  padding: 10px 0 64px;
 }
 
 .state-box {
@@ -298,26 +309,39 @@ onMounted(async () => {
   text-align: center;
   color: var(--color-ink-soft);
   border: 1px solid var(--color-border-light);
-  background-color: var(--color-paper-light);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-card);
 }
 
 .templates-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .template-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
-  transition: border-color 0.2s ease;
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
 
   &:hover {
-    border-color: var(--color-burgundy);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
@@ -480,11 +504,11 @@ onMounted(async () => {
 
 .btn-outline-action,
 .btn-solid-action {
-  padding: 9px 12px;
+  padding: 10px 14px;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
-  border-radius: var(--radius-xs);
+  border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }

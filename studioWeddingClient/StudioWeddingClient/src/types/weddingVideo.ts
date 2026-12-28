@@ -144,7 +144,7 @@ export function resolveVideoEmbedUrl(
   autoplay = false
 ): string {
   const source = (video.videoSource || 'YOUTUBE').toUpperCase()
-  const id = video.embedId || extractVideoEmbedId(source, video.videoUrl)
+  const id = extractVideoEmbedId(source, video.videoUrl) || video.embedId || ''
 
   if (source === 'YOUTUBE' && id) {
     const auto = autoplay ? '1' : '0'
@@ -159,14 +159,59 @@ export function resolveVideoEmbedUrl(
   return video.videoUrl || ''
 }
 
-export function resolveVideoPoster(
-  video: Pick<WeddingVideoCard, 'videoSource' | 'videoUrl' | 'embedId' | 'thumbnailUrl'>
+const DEFAULT_FALLBACK_POSTER =
+  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
+
+export function getVideoNativeThumbnail(
+  video: Pick<WeddingVideoCard, 'videoSource' | 'videoUrl' | 'embedId'>
 ): string {
-  if (video.thumbnailUrl) return video.thumbnailUrl
   const source = (video.videoSource || 'YOUTUBE').toUpperCase()
-  const id = video.embedId || extractVideoEmbedId(source, video.videoUrl)
+  const id = extractVideoEmbedId(source, video.videoUrl) || video.embedId || ''
   if (source === 'YOUTUBE' && id) {
     return `https://img.youtube.com/vi/${id}/hqdefault.jpg`
   }
-  return '/images/banner-1.jpg'
+  return ''
+}
+
+export function resolveVideoPoster(
+  video: Pick<WeddingVideoCard, 'videoSource' | 'videoUrl' | 'embedId' | 'thumbnailUrl'>
+): string {
+  const rawThumb = (video.thumbnailUrl || '').trim()
+  const nativeThumb = getVideoNativeThumbnail(video)
+
+  // Nếu thumbnail trống hoặc là path mẫu cục bộ /images/banner-* không tồn tại -> lấy thẳng từ video
+  const isLegacyPlaceholder = /^\/images\/banner-\d+\.(jpg|png|webp)$/i.test(rawThumb)
+  if (rawThumb && !isLegacyPlaceholder) {
+    return rawThumb
+  }
+
+  if (nativeThumb) {
+    return nativeThumb
+  }
+
+  return DEFAULT_FALLBACK_POSTER
+}
+
+export function handleVideoPosterError(
+  event: Event,
+  video: Pick<WeddingVideoCard, 'videoSource' | 'videoUrl' | 'embedId'>
+): void {
+  const img = event.target as HTMLImageElement | null
+  if (!img) return
+
+  const step = Number(img.dataset.fallbackStep || '0')
+  const nativeThumb = getVideoNativeThumbnail(video)
+
+  // Bước 1: Thử lấy ảnh đại diện trực tiếp từ video (YouTube)
+  if (step < 1 && nativeThumb && img.src !== nativeThumb) {
+    img.dataset.fallbackStep = '1'
+    img.src = nativeThumb
+    return
+  }
+
+  // Bước 2: Nếu vẫn lỗi, dùng ảnh cưới mặc định an toàn (tránh vòng lặp vô hạn)
+  if (step < 2 && img.src !== DEFAULT_FALLBACK_POSTER) {
+    img.dataset.fallbackStep = '2'
+    img.src = DEFAULT_FALLBACK_POSTER
+  }
 }

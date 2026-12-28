@@ -82,15 +82,15 @@ function triggerOpen() {
   backdrop-filter: blur(4px);
 
   &.env-saigon-90s {
-    background-color: #EFE9DD;
-    --env-body: #FAF6EE;
-    --env-flap: #F1E9DA;
-    --env-border: #D4C8B4;
-    --env-ink: #1C1915;
-    --env-soft: #6C6458;
-    --env-seal: #9B1D20;
-    --env-seal-ink: #FAF6EE;
-    --env-accent: #9B1D20;
+    background-color: #FAF6F4;
+    --env-body: #FFFFFF;
+    --env-flap: #F8EEF0;
+    --env-border: #E8D5DA;
+    --env-ink: #241F21;
+    --env-soft: #6D6367;
+    --env-seal: #B82948;
+    --env-seal-ink: #FFFFFF;
+    --env-accent: #B82948;
   }
 
   &.env-hk-cinema {
@@ -124,8 +124,8 @@ function triggerOpen() {
   min-height: 430px;
   background-color: var(--env-body);
   border: 1px solid var(--env-border);
-  border-radius: 4px;
-  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(36, 31, 33, 0.18);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -133,7 +133,6 @@ function triggerOpen() {
   padding: 28px 24px 30px;
   cursor: pointer;
   overflow: hidden;
-  perspective: 900px;
 }
 
 .envelope-flap {
@@ -146,12 +145,13 @@ function triggerOpen() {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   border-bottom: 1px solid var(--env-border);
   transform-origin: top center;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
   z-index: 2;
 }
 
 .is-opening .envelope-flap {
-  transform: rotateX(-145deg);
+  transform: translateY(-48px) scaleY(0.2);
+  opacity: 0;
 }
 
 .envelope-inner-sheet {

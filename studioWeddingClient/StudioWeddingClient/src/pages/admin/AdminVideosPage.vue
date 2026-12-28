@@ -113,7 +113,12 @@
           <tr v-for="v in videos" :key="v.videoId">
             <td>
               <button type="button" class="thumb-cell play-btn" title="Xem nhanh video" @click="openPreviewModal(v)">
-                <img :src="resolveVideoPoster(v)" :alt="v.title" class="row-thumb" />
+                <img
+                  :src="resolveVideoPoster(v)"
+                  :alt="v.title"
+                  class="row-thumb"
+                  @error="handleVideoPosterError($event, v)"
+                />
                 <span class="thumb-play-ico"><i class="fa-solid fa-play"></i></span>
               </button>
             </td>
@@ -522,6 +527,7 @@ import {
 import {
   extractVideoEmbedId,
   formatVideoDuration,
+  handleVideoPosterError,
   resolveVideoEmbedUrl,
   resolveVideoPoster,
   type AdminAlbumOption,
@@ -961,14 +967,14 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.active {
     background: #fdf3f3;
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
   }
 }
@@ -978,9 +984,9 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.83rem;
   font-weight: 600;
@@ -988,7 +994,7 @@ onMounted(() => {
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 
   &:disabled {
@@ -1030,7 +1036,7 @@ onMounted(() => {
   }
 
   &:hover .thumb-play-ico {
-    background: rgba(155, 29, 32, 0.7);
+    background: rgba(184, 41, 72, 0.7);
   }
 }
 
@@ -1140,17 +1146,17 @@ onMounted(() => {
   gap: 5px;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.primary {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
 
     &:hover {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
     }
   }
@@ -1182,7 +1188,7 @@ onMounted(() => {
     border-spacing: 0;
 
     th {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
       font-size: 0.74rem;
       font-weight: 600;
@@ -1191,17 +1197,17 @@ onMounted(() => {
       padding: 13px 14px;
       text-align: left;
       white-space: nowrap;
-      border-top: 1px solid #84171a;
-      border-bottom: 1px solid #84171a;
+      border-top: 1px solid #9E223D;
+      border-bottom: 1px solid #9E223D;
       border-right: 1px solid rgba(255, 255, 255, 0.24);
 
       &:first-child {
-        border-left: 1px solid #84171a;
+        border-left: 1px solid #9E223D;
         border-top-left-radius: 10px;
       }
 
       &:last-child {
-        border-right: 1px solid #84171a;
+        border-right: 1px solid #9E223D;
         border-top-right-radius: 10px;
       }
     }
@@ -1325,7 +1331,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -1343,8 +1349,8 @@ onMounted(() => {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+    border-color: #B82948;
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
 }
 
@@ -1423,7 +1429,7 @@ select.cms-input {
   cursor: pointer;
 
   input {
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 }
 

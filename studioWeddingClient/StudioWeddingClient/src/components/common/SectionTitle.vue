@@ -1,6 +1,7 @@
 <template>
   <header class="editorial-heading" :class="[`align-${align}`, { 'is-dark': dark }]">
     <div class="heading-main">
+      <span v-if="tag" class="script-kicker heading-script">{{ tag }}</span>
       <h2 class="section-title font-serif">{{ title }}</h2>
       <p v-if="subtitle" class="section-subtitle">{{ subtitle }}</p>
     </div>
@@ -26,7 +27,7 @@ defineProps({
   },
   align: {
     type: String,
-    default: 'left' // 'left' | 'center'
+    default: 'left'
   },
   dark: {
     type: Boolean,
@@ -40,8 +41,8 @@ defineProps({
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(32px, 4.5vw, 52px);
+  gap: 20px;
+  margin-bottom: clamp(24px, 3.6vw, 40px);
 
   &.align-center {
     flex-direction: column;
@@ -57,7 +58,7 @@ defineProps({
   @media (max-width: 720px) {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 12px;
 
     &.align-center {
       align-items: center;
@@ -65,8 +66,12 @@ defineProps({
   }
 }
 
+.heading-script {
+  margin-bottom: 2px;
+}
+
 .section-title {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(1.95rem, 3.3vw, 2.85rem);
   font-weight: 500;
   color: var(--color-ink);
   line-height: 1.12;
@@ -75,15 +80,18 @@ defineProps({
 }
 
 .section-subtitle {
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 0.92rem;
+  line-height: 1.62;
   color: var(--color-ink-soft);
-  margin: 12px 0 0;
-  max-width: 58ch;
-  font-weight: 300;
+  margin: 8px 0 0;
+  max-width: 54ch;
 }
 
 .editorial-heading.is-dark {
+  .heading-script {
+    color: #F4B4C2;
+  }
+
   .section-title {
     color: var(--color-ivory-on-dark);
   }

@@ -1,87 +1,73 @@
 <template>
   <div class="service-page">
-    <!-- 1. Loading State -->
-    <VintageLoading v-if="isLoading" text="Đang mở danh mục dịch vụ phòng ảnh..." />
+    <VintageLoading v-if="isLoading" text="Đang mở danh mục dịch vụ..." />
 
-    <!-- 2. Error State -->
     <div v-else-if="error" class="service-error-state studio-container">
-      <div class="error-box">
+      <div class="error-card">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="error-title font-serif">Không thể tải danh sách Dịch Vụ</h2>
         <p class="error-desc">{{ error }}</p>
-        <button type="button" @click="fetchServices" class="btn-vintage">
-          <i class="fa-solid fa-rotate-right"></i>
-          <span>Thử lại</span>
-        </button>
+        <button type="button" class="btn-vintage retry-btn" @click="fetchServices">Thử lại</button>
       </div>
     </div>
 
-    <!-- 3. Main Services Directory -->
     <main v-else class="service-main">
-      <!-- Breadcrumb Bar -->
-      <section class="page-breadcrumb-bar">
-        <div class="studio-container">
-          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-            <router-link to="/trang-chu">Trang chủ</router-link>
-            <span class="sep">/</span>
-            <span class="current-crumb">Dịch vụ</span>
-          </nav>
-        </div>
-      </section>
-
       <div class="studio-container page-body">
-        <!-- Editorial Masthead -->
-        <header v-reveal="'fade-up'" class="page-masthead">
-          <div class="masthead-left">
-            <span class="masthead-kicker">DỊCH VỤ PHÒNG ẢNH · 服務項目</span>
-            <h1 class="masthead-title font-serif">Dịch Vụ Cưới Nghệ Thuật</h1>
-          </div>
-          <p class="masthead-lead">
-            Từ chụp ảnh phóng sự cưới, trang điểm cô dâu cổ điển đến cho thuê áo dài – váy cưới tuyển chọn, mỗi hạng mục đều được thực hiện tỉ mỉ theo dấu ấn điện ảnh thập niên 90.
+        <header class="page-head">
+          <span class="script-kicker">Chăm chút từng chi tiết...</span>
+          <h1 class="page-title font-serif">
+            Dịch Vụ Cưới Nghệ Thuật
+            <svg class="title-heart-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+              <path
+                d="M2 22C8 21 15 16 19 10C21.5 6.5 25.5 5 28 7.5C30.5 10 29 15 24 18C19 21 13.5 17 14 12.5C14.5 8.5 18.5 6 21.5 8.5"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+            </svg>
+          </h1>
+          <p class="page-subtitle">
+            Chụp phóng sự cưới, trang điểm cô dâu, trang phục váy cưới & áo dài tinh tuyển cho ngày trọng đại.
           </p>
         </header>
 
-        <!-- Empty State -->
-        <div v-if="services.length === 0" class="empty-service-box">
+        <div v-if="services.length === 0" class="empty-card">
           <h3 class="empty-title font-serif">Chưa có dịch vụ nào được cập nhật</h3>
-          <p class="empty-desc">Quý khách vui lòng liên hệ trực tiếp để nhận tư vấn theo nhu cầu riêng.</p>
+          <p class="empty-desc">Vui lòng liên hệ trực tiếp với Hỷ Sự Studio để nhận tư vấn riêng.</p>
         </div>
 
-        <!-- 3-Column Editorial Directory Grid -->
-        <div v-else v-reveal="'stagger'" class="services-catalog-grid">
-          <article
-            v-for="(service, idx) in services"
+        <!-- Minimal-Text Full-Bleed Image-First Service Cards -->
+        <section v-else class="services-grid" aria-label="Danh sách dịch vụ cưới">
+          <router-link
+            v-for="service in services"
             :key="service.serviceId"
-            class="service-editorial-card"
+            :to="`/dich-vu/${service.slug}`"
+            class="visual-service-card"
           >
-            <router-link :to="`/dich-vu/${service.slug}`" class="card-inner-link">
-              <div class="card-image-box">
-                <img
-                  :src="service.imageUrl || defaultServiceCover"
-                  :alt="service.name"
-                  class="service-img film-photo"
-                  loading="lazy"
-                />
-                <span class="service-index">{{ String((page - 1) * 9 + idx + 1).padStart(2, '0') }}</span>
-              </div>
+            <img
+              :src="service.imageUrl || defaultServiceCover"
+              :alt="service.name"
+              class="service-img"
+              loading="lazy"
+            />
+            <div class="service-scrim"></div>
 
-              <div class="card-content-box">
-                <h2 class="service-title font-serif">{{ service.name }}</h2>
+            <div class="service-top">
+              <span v-if="service.price" class="price-glass-pill">
+                Từ {{ formatCurrency(service.price) }}
+              </span>
+              <span class="arrow-circle" aria-hidden="true">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+            </div>
 
-                <p v-if="service.description" class="service-desc">
-                  {{ truncateText(service.description, 105) }}
-                </p>
+            <div class="service-bottom">
+              <h2 class="service-title font-serif">{{ service.name }}</h2>
+            </div>
+          </router-link>
+        </section>
 
-                <div class="card-foot">
-                  <span class="explore-label">Xem chi tiết dịch vụ</span>
-                  <i class="fa-solid fa-arrow-right-long arrow-icon"></i>
-                </div>
-              </div>
-            </router-link>
-          </article>
-        </div>
-
-        <!-- Pagination -->
+        <!-- Clean Pagination -->
         <div v-if="totalPages > 1" class="pagination-row">
           <button
             type="button"
@@ -93,9 +79,7 @@
             <i class="fa-solid fa-chevron-left"></i>
           </button>
 
-          <span class="page-indicator">
-            {{ String(page).padStart(2, '0') }} / {{ String(totalPages).padStart(2, '0') }}
-          </span>
+          <span class="page-indicator">{{ page }} / {{ totalPages }}</span>
 
           <button
             type="button"
@@ -127,12 +111,12 @@ const {
   setPage,
 } = useService()
 
-const defaultServiceCover = 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80'
+const defaultServiceCover =
+  'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80'
 
-function truncateText(text?: string | null, maxLen = 105): string {
-  if (!text) return ''
-  if (text.length <= maxLen) return text
-  return text.slice(0, maxLen).trim() + '...'
+function formatCurrency(val?: number | null): string {
+  if (!val) return ''
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val)
 }
 
 onMounted(async () => {
@@ -143,269 +127,239 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .service-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
-  padding-bottom: 88px;
-}
-
-.page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
 }
 
 .page-body {
-  padding-top: clamp(32px, 5vw, 56px);
+  padding-top: 16px;
+  padding-bottom: 56px;
 }
 
-// Masthead
-.page-masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 24px 48px;
-  align-items: end;
-  padding-bottom: 32px;
-  margin-bottom: 44px;
-  border-bottom: 1px solid var(--color-border);
+.service-error-state {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
 
-  @media (max-width: 840px) {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .masthead-kicker {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--color-burgundy);
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  .masthead-title {
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-    font-weight: 500;
-    line-height: 1.08;
-    margin: 0;
-    color: var(--color-ink);
-  }
-
-  .masthead-lead {
-    font-size: 0.92rem;
-    line-height: 1.75;
-    color: var(--color-ink-soft);
-    margin: 0;
-  }
-}
-
-// 3-Column Editorial Directory Grid
-.services-catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-
-  @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-}
-
-.service-editorial-card {
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-
-  .card-inner-link {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    height: 100%;
-  }
-
-  .card-image-box {
-    position: relative;
+  .error-card {
+    max-width: 440px;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: var(--color-paper-dark);
-    border-bottom: 1px solid var(--color-border-light);
-
-    .service-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .service-index {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      padding: 3px 9px;
-      background-color: rgba(17, 34, 32, 0.82);
-      color: var(--color-amber);
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      font-weight: 500;
-    }
+    padding: 36px 28px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--color-border-light);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
   }
 
-  .card-content-box {
-    padding: 22px 24px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex-grow: 1;
-
-    .service-title {
-      font-size: 1.5rem;
-      font-weight: 500;
-      color: var(--color-ink);
-      margin: 0;
-      line-height: 1.24;
-      transition: color 0.2s ease;
-    }
-
-    .service-desc {
-      font-size: 0.87rem;
-      line-height: 1.68;
-      color: var(--color-ink-soft);
-      margin: 0;
-      flex-grow: 1;
-    }
-
-    .card-foot {
-      margin-top: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--color-border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--color-ink-soft);
-      transition: color 0.2s ease;
-
-      .arrow-icon {
-        font-size: 0.85rem;
-        transition: transform 0.25s ease;
-      }
-    }
+  .error-icon {
+    font-size: 2rem;
+    color: var(--color-burgundy);
+    margin-bottom: 12px;
   }
+
+  .error-title {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+  }
+
+  .error-desc {
+    margin: 0 0 22px;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+  }
+}
+
+.retry-btn {
+  padding: 10px 24px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.page-head {
+  margin-bottom: 28px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: clamp(2.15rem, 3.6vw, 3.05rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.visual-service-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1F181B;
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: #FFFFFF;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
 
   &:hover {
-    border-color: var(--color-burgundy);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
 
-    .card-image-box .service-img {
-      transform: scale(1.04);
+    .service-img {
+      transform: scale(1.05);
     }
 
-    .service-title,
-    .card-foot {
-      color: var(--color-burgundy);
-    }
-
-    .card-foot .arrow-icon {
-      transform: translateX(4px);
+    .arrow-circle {
+      background-color: var(--color-burgundy);
+      border-color: var(--color-burgundy);
     }
   }
 }
 
-.empty-service-box {
-  padding: 72px 24px;
+.service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 16, 19, 0.78) 0%,
+    rgba(24, 16, 19, 0.14) 48%,
+    rgba(24, 16, 19, 0.14) 100%
+  );
+}
+
+.service-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.price-glass-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(24, 18, 20, 0.58);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.arrow-circle {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(24, 18, 20, 0.45);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.service-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+}
+
+.service-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.8vw, 1.68rem);
+  font-weight: 500;
+  line-height: 1.22;
+  color: #FFFFFF;
+}
+
+.empty-card {
+  padding: 52px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border-light);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
   text-align: center;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
 
   .empty-title {
-    font-size: 1.6rem;
-    font-weight: 500;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
+    font-size: 1.55rem;
   }
 
   .empty-desc {
+    margin: 0;
     color: var(--color-ink-soft);
     font-size: 0.9rem;
-    margin: 0;
   }
 }
 
 .pagination-row {
-  margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid var(--color-border-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 14px;
+  margin-top: 36px;
+}
 
-  .page-arrow-btn {
-    background: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    width: 38px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-ink);
-    cursor: pointer;
-    transition: all 0.2s ease;
+.page-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  cursor: pointer;
 
-    &:hover:not(:disabled) {
-      border-color: var(--color-burgundy);
-      color: var(--color-burgundy);
-    }
-
-    &:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+  &:hover:not(:disabled) {
+    border-color: var(--color-burgundy);
+    color: var(--color-burgundy);
   }
 
-  .page-indicator {
-    font-size: 0.84rem;
-    letter-spacing: 0.14em;
-    color: var(--color-ink-soft);
-    font-weight: 500;
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }
 
-.service-error-state {
-  min-height: 55vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  .error-box {
-    max-width: 480px;
-    padding: 44px 36px;
-    text-align: center;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-
-    .error-icon {
-      font-size: 2rem;
-      color: var(--color-burgundy);
-      margin-bottom: 14px;
-    }
-
-    .error-title {
-      font-size: 1.55rem;
-      margin: 0 0 8px;
-    }
-
-    .error-desc {
-      color: var(--color-ink-soft);
-      font-size: 0.9rem;
-      margin: 0 0 24px;
-    }
-  }
+.page-indicator {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
 }
 </style>

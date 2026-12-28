@@ -436,16 +436,16 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.83rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 }
 
@@ -455,8 +455,8 @@ onMounted(() => {
   gap: 6px;
   padding: 8px 14px;
   background: #ffffff;
-  color: #9b1d20;
-  border: 1px solid #9b1d20;
+  color: #B82948;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -503,7 +503,7 @@ onMounted(() => {
 
 .price-col {
   font-weight: 600;
-  color: #9b1d20;
+  color: #B82948;
   white-space: nowrap;
 }
 
@@ -559,8 +559,8 @@ onMounted(() => {
   gap: 5px;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.danger:hover {
@@ -620,7 +620,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -637,8 +637,8 @@ onMounted(() => {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+    border-color: #B82948;
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
 }
 
@@ -705,7 +705,7 @@ select.cms-input {
       .btn-rm-sv {
         border: none;
         background: transparent;
-        color: #9b1d20;
+        color: #B82948;
         cursor: pointer;
         padding: 2px 5px;
       }
@@ -722,7 +722,7 @@ select.cms-input {
   cursor: pointer;
 
   input {
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 }
 
