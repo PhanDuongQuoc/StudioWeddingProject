@@ -619,25 +619,25 @@ onBeforeUnmount(() => {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #9B1D20;
+  background-color: #B82948;
   color: #FFFFFF;
-  border: 1px solid #7A1417;
+  border: 1px solid #941E38;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.08rem;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(155, 29, 32, 0.28);
+  box-shadow: 0 8px 22px rgba(184, 41, 72, 0.28);
   transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 
   &:hover,
   &.is-active {
-    background-color: #7A1417;
+    background-color: #941E38;
     transform: translateY(-1px);
   }
 
   &.is-active {
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.2), 0 8px 22px rgba(155, 29, 32, 0.3);
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.2), 0 8px 22px rgba(184, 41, 72, 0.3);
   }
 
   .trigger-online-dot {
@@ -716,7 +716,7 @@ onBeforeUnmount(() => {
   padding: 13px 16px;
   background-color: #FFFFFF;
   border-bottom: 1px solid #EAE6DF;
-  border-top: 3px solid #9B1D20;
+  border-top: 3px solid #B82948;
 }
 
 .admin-chat-brand {
@@ -731,7 +731,7 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #9B1D20;
+  background-color: #B82948;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -793,7 +793,7 @@ onBeforeUnmount(() => {
   transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 
   &:hover:not(:disabled) {
-    color: #9B1D20;
+    color: #B82948;
     background-color: #FAF8F5;
     border-color: #E2DDD5;
   }
@@ -841,7 +841,7 @@ onBeforeUnmount(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #9B1D20;
+  background-color: #B82948;
   animation: quietFade 1.2s ease-in-out infinite;
 }
 
@@ -857,7 +857,7 @@ onBeforeUnmount(() => {
       background-color: #FAF9F7;
       color: #1C1B18;
       border: 1px solid #EAE6DF;
-      border-left: 2px solid #9B1D20;
+      border-left: 2px solid #B82948;
       border-radius: 4px;
       padding: 11px 13px 9px;
     }
@@ -887,7 +887,7 @@ onBeforeUnmount(() => {
   &.is-error .msg-box {
     background-color: #FEF2F2;
     border-color: #FECACA;
-    border-left-color: #9B1D20;
+    border-left-color: #B82948;
   }
 }
 
@@ -959,7 +959,7 @@ onBeforeUnmount(() => {
 
   :deep(.msg-heading) {
     font-weight: 600;
-    color: #9B1D20;
+    color: #B82948;
     margin: 6px 0 4px;
   }
 }
@@ -978,14 +978,14 @@ onBeforeUnmount(() => {
   padding: 5px 11px;
   font-size: 0.77rem;
   font-weight: 500;
-  color: #9B1D20;
+  color: #B82948;
   background-color: #FFFFFF;
-  border: 1px solid #9B1D20;
+  border: 1px solid #B82948;
   border-radius: 4px;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background-color: #9B1D20;
+    background-color: #B82948;
     color: #FFFFFF;
   }
 }
@@ -1006,7 +1006,7 @@ onBeforeUnmount(() => {
   padding: 5px 10px;
   font-size: 0.76rem;
   font-weight: 500;
-  color: #9B1D20;
+  color: #B82948;
   background-color: #FFFFFF;
   border: 1px solid #DDD6CC;
   border-radius: 4px;
@@ -1018,8 +1018,8 @@ onBeforeUnmount(() => {
   }
 
   &:hover {
-    background-color: #9B1D20;
-    border-color: #9B1D20;
+    background-color: #B82948;
+    border-color: #B82948;
     color: #FFFFFF;
   }
 }
@@ -1056,9 +1056,9 @@ onBeforeUnmount(() => {
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 
   &:hover {
-    border-color: #9B1D20;
+    border-color: #B82948;
     background-color: #FDF8F8;
-    color: #9B1D20;
+    color: #B82948;
   }
 }
 
@@ -1073,7 +1073,7 @@ onBeforeUnmount(() => {
   color: #5B554D;
   background-color: #FAF9F7;
   border: 1px solid #EAE6DF;
-  border-left: 2px solid #9B1D20;
+  border-left: 2px solid #B82948;
   border-radius: 4px;
 }
 
@@ -1087,7 +1087,7 @@ onBeforeUnmount(() => {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background-color: #9B1D20;
+    background-color: #B82948;
     animation: quietFade 1.1s ease-in-out infinite;
 
     &:nth-child(2) {
@@ -1154,7 +1154,7 @@ onBeforeUnmount(() => {
 
   &:focus {
     background-color: #FFFFFF;
-    border-color: #9B1D20;
+    border-color: #B82948;
   }
 
   &:disabled {
@@ -1170,15 +1170,15 @@ onBeforeUnmount(() => {
   font-size: 0.84rem;
   font-weight: 500;
   color: #FFFFFF;
-  background-color: #9B1D20;
-  border: 1px solid #9B1D20;
+  background-color: #B82948;
+  border: 1px solid #B82948;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 
   &:hover:not(:disabled) {
-    background-color: #7A1417;
-    border-color: #7A1417;
+    background-color: #941E38;
+    border-color: #941E38;
   }
 
   &:disabled {

@@ -12,14 +12,24 @@
     </section>
 
     <main class="contact-main studio-container">
-      <!-- Editorial Masthead -->
+      <!-- Romantic Editorial Header -->
       <header class="page-masthead">
         <div class="masthead-left">
-          <span class="masthead-kicker">LIÊN HỆ · ĐẶT LỊCH TƯ VẤN</span>
-          <h1 class="masthead-title font-serif">Gửi Lời Hẹn Với Phòng Ảnh</h1>
+          <span class="script-kicker">Gửi lời hẹn tư vấn...</span>
+          <h1 class="masthead-title font-serif">
+            Liên Hệ Phòng Ảnh
+            <svg class="title-heart-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+              <path
+                d="M2 22C8 21 15 16 19 10C21.5 6.5 25.5 5 28 7.5C30.5 10 29 15 24 18C19 21 13.5 17 14 12.5C14.5 8.5 18.5 6 21.5 8.5"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+            </svg>
+          </h1>
         </div>
         <p class="masthead-lead">
-          Chia sẻ ngày cưới dự kiến và câu chuyện của hai bạn — đội ngũ Hỷ Sự Studio sẽ chuẩn bị sẵn trà ấm, bộ ảnh mẫu và tư vấn chi tiết trong vòng 24 giờ.
+          Chia sẻ ngày cưới dự kiến và mong muốn của hai bạn — Hỷ Sự Studio sẽ chuẩn bị tư vấn chi tiết trong vòng 24 giờ.
         </p>
       </header>
 
@@ -239,47 +249,34 @@ async function handleSubmit() {
 <style lang="scss" scoped>
 .contact-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
-  padding-bottom: 88px;
+  padding-bottom: 64px;
 }
 
 .page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
+  display: none;
 }
 
 .contact-main {
-  padding-top: clamp(32px, 5vw, 56px);
+  padding-top: 20px;
 }
 
 // Masthead
 .page-masthead {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 24px 48px;
+  gap: 18px 40px;
   align-items: end;
-  padding-bottom: 32px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 28px;
 
   @media (max-width: 840px) {
     grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .masthead-kicker {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--color-burgundy);
-    font-weight: 600;
-    margin-bottom: 10px;
+    gap: 12px;
   }
 
   .masthead-title {
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+    font-size: clamp(2.15rem, 3.6vw, 3.05rem);
     font-weight: 500;
     line-height: 1.08;
     margin: 0;
@@ -288,7 +285,7 @@ async function handleSubmit() {
 
   .masthead-lead {
     font-size: 0.92rem;
-    line-height: 1.75;
+    line-height: 1.65;
     color: var(--color-ink-soft);
     margin: 0;
   }
@@ -298,7 +295,7 @@ async function handleSubmit() {
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(28px, 4.5vw, 56px);
+  gap: clamp(22px, 3.5vw, 36px);
   align-items: start;
 
   @media (max-width: 960px) {
@@ -308,10 +305,12 @@ async function handleSubmit() {
 
 // Left: Stationery Form
 .stationery-sheet {
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-burgundy);
-  padding: clamp(26px, 4vw, 44px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: clamp(26px, 3.8vw, 42px);
 
   .sheet-head {
     display: flex;

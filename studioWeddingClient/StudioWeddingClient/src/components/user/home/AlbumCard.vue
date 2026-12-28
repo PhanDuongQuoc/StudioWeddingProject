@@ -1,21 +1,22 @@
 <template>
-  <router-link :to="`/album/${album.slug}`" class="album-entry" :class="`variant-${variant}`">
-    <div class="album-frame">
-      <img
-        :src="album?.coverImageUrl || defaultCover"
-        :alt="album?.title || 'Album ảnh cưới'"
-        class="album-cover film-photo"
-        loading="lazy"
-      />
+  <router-link :to="`/album/${album.slug}`" class="visual-album-card" :class="`variant-${variant}`">
+    <img
+      :src="album?.coverImageUrl || defaultCover"
+      :alt="album?.title || 'Album ảnh cưới'"
+      class="album-cover"
+      loading="lazy"
+    />
+    <div class="album-scrim"></div>
+
+    <div class="album-top">
+      <span v-if="album?.categoryName" class="glass-pill">{{ album.categoryName }}</span>
+      <span v-if="album?.totalPhotos" class="glass-count">
+        <i class="fa-regular fa-images"></i> {{ album.totalPhotos }}
+      </span>
     </div>
 
-    <div class="album-caption">
-      <div class="album-meta">
-        <span v-if="album?.categoryName" class="album-category">{{ album.categoryName }}</span>
-        <span v-if="album?.totalPhotos" class="album-count">{{ album.totalPhotos }} khung hình</span>
-      </div>
+    <div class="album-bottom">
       <h3 class="album-title font-serif">{{ album?.title }}</h3>
-      <p v-if="album?.description" class="album-desc">{{ album.description }}</p>
     </div>
   </router-link>
 </template>
@@ -38,44 +39,42 @@ const defaultCover =
 </script>
 
 <style lang="scss" scoped>
-.album-entry {
-  display: flex;
-  flex-direction: column;
+.visual-album-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1F181B;
+  box-shadow: var(--shadow-card);
   text-decoration: none;
-  color: inherit;
+  color: #FFFFFF;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+  &.variant-lead {
+    aspect-ratio: 16 / 10;
+  }
+
+  &.variant-portrait {
+    aspect-ratio: 4 / 4.25;
+
+    @media (max-width: 900px) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  &.variant-editorial {
+    aspect-ratio: 16 / 11;
+  }
 
   &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+
     .album-cover {
-      transform: scale(1.035);
-    }
-
-    .album-title {
-      color: var(--color-burgundy);
+      transform: scale(1.045);
     }
   }
-}
-
-.album-frame {
-  width: 100%;
-  overflow: hidden;
-  background-color: var(--color-paper-dark);
-  border: 1px solid var(--color-border-light);
-}
-
-.variant-lead .album-frame {
-  aspect-ratio: 16 / 10;
-}
-
-.variant-portrait .album-frame {
-  aspect-ratio: 4 / 5;
-
-  @media (max-width: 900px) {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-.variant-editorial .album-frame {
-  aspect-ratio: 4 / 3;
 }
 
 .album-cover {
@@ -83,54 +82,57 @@ const defaultCover =
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.album-caption {
-  padding-top: 16px;
+.album-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(22, 15, 18, 0.72) 0%,
+    rgba(22, 15, 18, 0.1) 46%,
+    rgba(22, 15, 18, 0.14) 100%
+  );
 }
 
-.album-meta {
+.album-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
-  font-size: 0.8rem;
+  gap: 8px;
 }
 
-.album-category {
-  color: var(--color-burgundy);
+.glass-pill,
+.glass-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(24, 18, 20, 0.56);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.74rem;
   font-weight: 500;
 }
 
-.album-count {
-  color: var(--color-muted);
-  font-weight: 300;
+.album-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
 }
 
 .album-title {
-  margin: 0 0 6px;
-  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
-  font-weight: 500;
-  color: var(--color-ink);
-  line-height: 1.22;
-  transition: color 0.25s ease;
-}
-
-.variant-lead .album-title {
-  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
-}
-
-.album-desc {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--color-ink-soft);
-  font-weight: 300;
-  max-width: 56ch;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #FFFFFF;
 }
 </style>

@@ -130,13 +130,12 @@ function toggleContact() {
   position: absolute;
   right: calc(100% + 10px);
   white-space: nowrap;
-  background-color: var(--color-film-dark);
-  color: var(--color-ivory-on-dark);
+  background-color: var(--color-burgundy);
+  color: #FFFFFF;
   font-size: 0.84rem;
-  padding: 5px 11px;
-  border-radius: var(--radius-xs);
-  border: 1px solid rgba(201, 138, 58, 0.35);
-  box-shadow: 0 6px 18px rgba(17, 34, 32, 0.22);
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(184, 41, 72, 0.24);
   opacity: 0;
   visibility: hidden;
   transform: translateX(6px);
@@ -158,8 +157,8 @@ function toggleContact() {
   justify-content: center;
   cursor: pointer;
   font-size: 1.08rem;
-  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-  box-shadow: 0 8px 24px rgba(17, 34, 32, 0.24);
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  box-shadow: 0 8px 22px rgba(184, 41, 72, 0.26);
 
   &:hover {
     transform: translateY(-2px);
@@ -167,36 +166,37 @@ function toggleContact() {
 }
 
 .chatbot-trigger {
-  background-color: var(--color-film-dark);
-  color: var(--color-ivory-on-dark);
-  border: 1px solid rgba(201, 138, 58, 0.65);
+  background-color: #FFFFFF;
+  color: var(--color-burgundy);
+  border: 1.5px solid var(--color-burgundy);
 
   &:hover,
   &.is-active {
-    background-color: var(--color-film-teal);
-    border-color: var(--color-amber);
+    background-color: var(--color-burgundy);
+    color: #FFFFFF;
+    border-color: var(--color-burgundy);
   }
 
   &.is-active {
-    box-shadow: 0 0 0 3px rgba(201, 138, 58, 0.25), 0 8px 24px rgba(17, 34, 32, 0.28);
+    box-shadow: 0 0 0 4px rgba(184, 41, 72, 0.18), 0 8px 22px rgba(184, 41, 72, 0.28);
   }
 
   .online-dot {
     position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 9px;
-    height: 9px;
+    top: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background-color: var(--color-amber);
-    border: 2px solid var(--color-film-dark);
+    background-color: var(--color-burgundy-soft);
+    border: 2px solid #FFFFFF;
   }
 }
 
 .seal-trigger {
-  background-color: var(--color-burgundy);
-  color: #F7F3EB;
-  border: 1px solid rgba(247, 243, 235, 0.35);
+  background: linear-gradient(135deg, #D64B68 0%, #B82948 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
 
   .trigger-seal {
     font-size: 1.15rem;
@@ -204,7 +204,7 @@ function toggleContact() {
   }
 
   &:hover {
-    background-color: var(--color-burgundy-dark);
+    background: linear-gradient(135deg, #B82948 0%, #941E38 100%);
   }
 }
 

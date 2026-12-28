@@ -62,24 +62,24 @@
     <q-drawer v-model="leftDrawerOpen" show-if-above :width="236" class="admin-sidebar">
       <router-link to="/quan-tri-hy-su-studio/tong-quan" class="sidebar-brand">
         <svg class="brand-flower-logo" viewBox="0 0 24 24" width="32" height="32" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.75" />
+          <circle cx="12" cy="12" r="11" fill="#B82948" stroke="#FAF6F4" stroke-width="0.75" />
           <path
             d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
           <path
             d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
           <path
             d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
           <path
             d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
-          <circle cx="12" cy="12" r="2.2" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.6" />
+          <circle cx="12" cy="12" r="2.2" fill="#B82948" stroke="#FAF6F4" stroke-width="0.6" />
         </svg>
         <span class="brand-name font-serif">Hỷ Sự Studio</span>
       </router-link>
@@ -152,6 +152,15 @@
           >
             <i class="fa-regular fa-images nav-ico"></i>
             <span class="nav-txt">Album &amp; Thư viện ảnh</span>
+          </router-link>
+
+          <router-link
+            to="/quan-tri-hy-su-studio/video"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-film nav-ico"></i>
+            <span class="nav-txt">Video cưới</span>
           </router-link>
 
           <router-link
@@ -278,6 +287,7 @@ const currentPageTitle = computed(() => {
   if (path.includes('/khach-hang')) return 'Danh bạ khách hàng'
   if (path.includes('/tu-van')) return 'Yêu cầu tư vấn'
   if (path.includes('/album')) return 'Album & Thư viện hình ảnh'
+  if (path.includes('/video')) return 'Quản lý Video cưới'
   if (path.includes('/banner')) return 'Banner & Ảnh trang chủ'
   if (path.includes('/dich-vu')) return 'Quản lý dịch vụ cưới'
   if (path.includes('/goi-cuoi')) return 'Quản lý gói cưới trọn gói'

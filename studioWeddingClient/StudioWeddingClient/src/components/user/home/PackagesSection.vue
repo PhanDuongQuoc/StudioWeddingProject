@@ -2,8 +2,9 @@
   <section id="goi-cuoi" class="packages-section" v-reveal>
     <div class="studio-container">
       <SectionTitle
+        tag="Minh bạch & trọn vẹn..."
         title="Các gói cưới trọn gói"
-        subtitle="Thiết kế đồng bộ từ trang phục, trang điểm đến album in ấn mỹ thuật — rõ ràng ngay từ buổi tư vấn đầu tiên."
+        subtitle="Thiết kế đồng bộ từ trang phục, trang điểm đến album in ấn mỹ thuật."
         align="center"
       />
 
@@ -17,7 +18,7 @@
       </div>
 
       <div class="packages-footer-link">
-        <router-link to="/goi-cuoi" class="see-all-packages">
+        <router-link to="/goi-cuoi" class="btn-vintage-outline see-all-packages">
           So sánh chi tiết tất cả gói cưới
         </router-link>
       </div>
@@ -37,42 +38,34 @@ defineProps<{
 
 <style lang="scss" scoped>
 .packages-section {
-  padding: clamp(72px, 9vw, 120px) 0;
-  background-color: var(--color-paper-silk);
-  border-top: 1px solid var(--color-border-light);
-  border-bottom: 1px solid var(--color-border-light);
+  padding: clamp(44px, 6vw, 76px) 0;
+  background: transparent;
 }
 
 .folios-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.5vw, 32px);
+  gap: 22px;
   align-items: stretch;
 
-  @media (max-width: 980px) {
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 600px) {
     grid-template-columns: 1fr;
-    max-width: 520px;
-    margin: 0 auto;
-    gap: 28px;
+    gap: 18px;
   }
 }
 
 .packages-footer-link {
   text-align: center;
-  margin-top: 40px;
+  margin-top: 32px;
 
   .see-all-packages {
-    display: inline-block;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--color-burgundy);
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--color-burgundy);
-
-    &:hover {
-      color: var(--color-burgundy-dark);
-      border-bottom-color: var(--color-burgundy-dark);
-    }
+    padding: 10px 24px;
+    font-size: 0.88rem;
   }
 }
 </style>

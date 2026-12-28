@@ -975,14 +975,14 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.active {
     background: #fdf3f3;
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
   }
 }
@@ -992,9 +992,9 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 8px;
   font-size: 0.83rem;
   font-weight: 600;
@@ -1002,7 +1002,7 @@ onMounted(() => {
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 
   &:disabled {
@@ -1059,7 +1059,7 @@ onMounted(() => {
   &.role-admin {
     background: #fdf3f3;
     border: 1px solid #e5b4b5;
-    color: #9b1d20;
+    color: #B82948;
   }
 
   &.role-staff {
@@ -1089,7 +1089,7 @@ onMounted(() => {
 
   &.locked {
     background: #fdf3f3;
-    color: #9b1d20;
+    color: #B82948;
   }
 }
 
@@ -1111,8 +1111,8 @@ onMounted(() => {
   gap: 5px;
 
   &:hover:not(:disabled) {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &:disabled {
@@ -1121,12 +1121,12 @@ onMounted(() => {
   }
 
   &.primary {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
 
     &:hover:not(:disabled) {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
     }
   }
@@ -1199,9 +1199,9 @@ onMounted(() => {
   }
 
   &.active {
-    border-color: #9b1d20;
+    border-color: #B82948;
     background: #fdf9f9;
-    box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.08);
+    box-shadow: 0 0 0 2px rgba(184, 41, 72, 0.08);
   }
 
   .role-card-top {
@@ -1227,7 +1227,7 @@ onMounted(() => {
   .role-perm-meta {
     font-size: 0.74rem;
     font-weight: 600;
-    color: #9b1d20;
+    color: #B82948;
   }
 }
 
@@ -1276,7 +1276,7 @@ onMounted(() => {
       border-radius: 99px;
       background: #fdf3f3;
       border: 1px solid #e5b4b5;
-      color: #9b1d20;
+      color: #B82948;
       font-size: 0.74rem;
       font-weight: 600;
     }
@@ -1311,8 +1311,8 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     background: #fdf3f3;
   }
 }
@@ -1337,7 +1337,7 @@ onMounted(() => {
   }
 
   thead th {
-    background: #9b1d20;
+    background: #B82948;
     color: #ffffff;
     font-size: 0.73rem;
     font-weight: 600;
@@ -1346,17 +1346,17 @@ onMounted(() => {
     padding: 12px 14px;
     text-align: left;
     white-space: nowrap;
-    border-top: 1px solid #84171a;
-    border-bottom: 1px solid #84171a;
+    border-top: 1px solid #9E223D;
+    border-bottom: 1px solid #9E223D;
     border-right: 1px solid rgba(255, 255, 255, 0.24);
 
     &:first-child {
-      border-left: 1px solid #84171a;
+      border-left: 1px solid #9E223D;
       border-top-left-radius: 10px;
     }
 
     &:last-child {
-      border-right: 1px solid #84171a;
+      border-right: 1px solid #9E223D;
       border-top-right-radius: 10px;
     }
 
@@ -1409,7 +1409,7 @@ onMounted(() => {
     border-radius: 8px;
     background: #fdf3f3;
     border: 1px solid #eed6d7;
-    color: #9b1d20;
+    color: #B82948;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1464,14 +1464,14 @@ onMounted(() => {
   }
 
   &:hover:not(.readonly) .cb-box {
-    border-color: #9b1d20;
+    border-color: #B82948;
   }
 
   .matrix-cb:checked + .cb-box {
-    background: #9b1d20;
-    border-color: #9b1d20;
+    background: #B82948;
+    border-color: #B82948;
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(155, 29, 32, 0.25);
+    box-shadow: 0 2px 6px rgba(184, 41, 72, 0.25);
   }
 }
 
@@ -1492,14 +1492,14 @@ onMounted(() => {
   transition: all 0.15s ease;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.active {
     background: #fdf3f3;
     border-color: #e5b4b5;
-    color: #9b1d20;
+    color: #B82948;
   }
 }
 
@@ -1539,7 +1539,7 @@ onMounted(() => {
       display: block;
       font-size: 0.68rem;
       letter-spacing: 0.14em;
-      color: #9b1d20;
+      color: #B82948;
       font-weight: 600;
     }
 
@@ -1579,7 +1579,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -1596,8 +1596,8 @@ onMounted(() => {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+    border-color: #B82948;
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
 }
 
@@ -1618,7 +1618,7 @@ onMounted(() => {
 
   input {
     margin-top: 3px;
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 
   strong {

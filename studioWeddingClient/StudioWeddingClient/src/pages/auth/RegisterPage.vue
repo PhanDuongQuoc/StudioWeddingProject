@@ -2,10 +2,10 @@
   <div class="auth-page-form register-form-container">
     <!-- Form Header -->
     <div class="form-header">
-      <span class="sub-badge font-chinese">喜事・註冊</span>
+      <span class="script-kicker">Chào mừng đến Hỷ Sự...</span>
       <h1 class="form-title font-serif">Đăng Ký Tài Khoản</h1>
       <p class="form-subtitle">
-        Trở thành thành viên của Hỷ Sự Studio để nhận các ưu đãi và quản lý lịch hẹn chụp ảnh cưới.
+        Tạo tài khoản để quản lý lịch hẹn chụp ảnh cưới và nhận ưu đãi riêng.
       </p>
     </div>
 

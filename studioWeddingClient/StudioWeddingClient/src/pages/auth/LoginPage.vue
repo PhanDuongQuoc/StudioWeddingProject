@@ -242,8 +242,8 @@ async function handleLogin() {
   }
 
   &:focus {
-    border-bottom-color: #9B1D20;
-    box-shadow: 0 1px 0 0 #9B1D20;
+    border-bottom-color: var(--color-burgundy);
+    box-shadow: 0 1px 0 0 var(--color-burgundy);
   }
 }
 
@@ -288,18 +288,20 @@ async function handleLogin() {
   height: 48px;
   margin-top: 4px;
   border: none;
-  border-radius: 2px;
-  background-color: #9B1D20;
-  color: #FAF7F2;
+  border-radius: 999px;
+  background-color: var(--color-burgundy);
+  color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px rgba(184, 41, 72, 0.24);
   cursor: pointer;
-  transition: background-color 0.22s ease;
+  transition: background-color 0.22s ease, transform 0.18s ease;
 
   &:hover:not(:disabled) {
-    background-color: #7A1417;
+    background-color: var(--color-burgundy-dark);
+    transform: translateY(-1px);
   }
 
   &:disabled {
@@ -315,16 +317,16 @@ async function handleLogin() {
 
   .register-link {
     margin-left: 6px;
-    color: #9B1D20;
+    color: var(--color-burgundy);
     font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px solid rgba(155, 29, 32, 0.35);
+    border-bottom: 1px solid rgba(184, 41, 72, 0.35);
     padding-bottom: 1px;
     transition: border-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      color: #7A1417;
-      border-bottom-color: #7A1417;
+      color: var(--color-burgundy-dark);
+      border-bottom-color: var(--color-burgundy-dark);
     }
   }
 }

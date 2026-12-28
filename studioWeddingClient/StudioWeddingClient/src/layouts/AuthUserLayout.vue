@@ -21,29 +21,30 @@
       </div>
     </aside>
 
-    <!-- Quiet Warm Stationery Sign-In Column -->
+    <!-- Quiet Warm Blush Stationery Sign-In Column -->
     <main class="stationery-pane">
+      <img src="/images/floral-corner-tr.jpg" alt="" class="auth-floral-tr" aria-hidden="true" />
       <header class="stationery-header">
         <router-link to="/trang-chu" class="brand-mark">
           <svg class="flower-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="11" fill="#9B1D20" stroke="#FAF7F2" stroke-width="0.75" />
+            <circle cx="12" cy="12" r="11" fill="#B82948" stroke="#FAF6F4" stroke-width="0.75" />
             <path
               d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
-              fill="#FAF7F2"
+              fill="#FAF6F4"
             />
             <path
               d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
-              fill="#FAF7F2"
+              fill="#FAF6F4"
             />
             <path
               d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
-              fill="#FAF7F2"
+              fill="#FAF6F4"
             />
             <path
               d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
-              fill="#FAF7F2"
+              fill="#FAF6F4"
             />
-            <circle cx="12" cy="12" r="2.2" fill="#9B1D20" stroke="#FAF7F2" stroke-width="0.6" />
+            <circle cx="12" cy="12" r="2.2" fill="#B82948" stroke="#FAF6F4" stroke-width="0.6" />
           </svg>
           <span class="brand-wordmark font-serif">Hỷ Sự Studio</span>
         </router-link>
@@ -191,10 +192,12 @@
   }
 }
 
-// ==================== RIGHT: QUIET STATIONERY COLUMN ====================
+// ==================== RIGHT: QUIET BLUSH STATIONERY COLUMN ====================
 .stationery-pane {
-  background-color: #FAF7F2;
-  border-left: 1px solid #E8E0D4;
+  position: relative;
+  overflow: hidden;
+  background-color: #FAF6F4;
+  border-left: 1px solid #EBE0E2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -202,9 +205,30 @@
 
   @media (max-width: 920px) {
     border-left: none;
-    border-top: 1px solid #E8E0D4;
+    border-top: 1px solid #EBE0E2;
     padding: 28px 22px 32px;
   }
+}
+
+.auth-floral-tr {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 220px;
+  opacity: 0.72;
+  mix-blend-mode: multiply;
+  filter: brightness(1.07) contrast(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 100% 0%, #000 36%, transparent 82%);
+  mask-image: radial-gradient(ellipse 68% 68% at 100% 0%, #000 36%, transparent 82%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stationery-header,
+.stationery-body,
+.stationery-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .stationery-header {

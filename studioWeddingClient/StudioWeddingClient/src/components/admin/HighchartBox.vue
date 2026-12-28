@@ -79,7 +79,7 @@ function renderChart() {
       padding: 6,
       backgroundColor: '#FFFFFF',
       itemStyle: { color: '#45433D', fontWeight: '500', fontSize: '12px' },
-      itemHoverStyle: { color: '#9B1D20' },
+      itemHoverStyle: { color: '#B82948' },
       itemHiddenStyle: { color: '#BDB7AC' },
       ...props.options.legend
     },

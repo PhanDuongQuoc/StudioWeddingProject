@@ -281,7 +281,7 @@ function clearSearch() {
 
   &:focus {
     border-color: var(--color-burgundy);
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
 }
 
@@ -317,7 +317,7 @@ function clearSearch() {
 
   &:focus-within {
     border-color: var(--color-burgundy);
-    box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
 
   .search-ico {
@@ -464,7 +464,7 @@ function clearSearch() {
   }
 
   thead th {
-    background: #9b1d20;
+    background: #B82948;
     color: #ffffff;
     font-weight: 600;
     font-size: 0.74rem;
@@ -473,18 +473,18 @@ function clearSearch() {
     padding: 13px 14px;
     text-align: left;
     white-space: nowrap;
-    border-top: 1px solid #84171a;
-    border-bottom: 1px solid #84171a;
+    border-top: 1px solid #9E223D;
+    border-bottom: 1px solid #9E223D;
     border-right: 1px solid rgba(255, 255, 255, 0.24);
     user-select: none;
 
     &:first-child {
-      border-left: 1px solid #84171a;
+      border-left: 1px solid #9E223D;
       border-top-left-radius: 10px;
     }
 
     &:last-child {
-      border-right: 1px solid #84171a;
+      border-right: 1px solid #9E223D;
       border-top-right-radius: 10px;
     }
 
@@ -493,7 +493,7 @@ function clearSearch() {
       transition: background-color 0.15s ease;
 
       &:hover {
-        background: #7a1417;
+        background: #941E38;
       }
     }
 
@@ -612,7 +612,7 @@ function clearSearch() {
 
     &:focus {
       border-color: var(--color-burgundy);
-      box-shadow: 0 0 0 3px rgba(155, 29, 32, 0.08);
+      box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
     }
   }
 }
@@ -648,8 +648,8 @@ function clearSearch() {
   }
 
   .pg-num-btn.active {
-    background: #9b1d20;
-    border-color: #9b1d20;
+    background: #B82948;
+    border-color: #B82948;
     color: #ffffff;
     font-weight: 700;
   }

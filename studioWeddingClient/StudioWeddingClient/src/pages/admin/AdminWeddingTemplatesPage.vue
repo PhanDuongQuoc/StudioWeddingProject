@@ -559,8 +559,8 @@ onMounted(async () => {
   cursor: pointer;
 
   &.active {
-    border-color: #9B1D20;
-    color: #9B1D20;
+    border-color: #B82948;
+    color: #B82948;
     background-color: #FDF7F7;
   }
 }
@@ -570,16 +570,16 @@ onMounted(async () => {
   align-items: center;
   gap: 7px;
   padding: 8px 15px;
-  background-color: #9B1D20;
+  background-color: #B82948;
   color: #FFFFFF;
-  border: 1px solid #9B1D20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background-color: #7A1417;
+    background-color: #941E38;
   }
 }
 
@@ -616,7 +616,7 @@ onMounted(async () => {
 
 .price-col {
   font-weight: 600;
-  color: #9B1D20;
+  color: #B82948;
 }
 
 .status-pill {
@@ -655,8 +655,8 @@ onMounted(async () => {
   text-decoration: none;
 
   &:hover {
-    border-color: #9B1D20;
-    color: #9B1D20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.danger:hover {
@@ -736,7 +736,7 @@ onMounted(async () => {
     outline: none;
 
     &:focus {
-      border-color: #9B1D20;
+      border-color: #B82948;
     }
   }
 }

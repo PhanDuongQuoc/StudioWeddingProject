@@ -5,8 +5,9 @@
         <!-- Left: Atmospheric Portrait & Studio Details Directly on Paper -->
         <div class="studio-side">
           <SectionTitle
+            tag="Đặt lịch hẹn..."
             title="Hẹn một buổi trà tại Studio"
-            subtitle="Ghé thăm Hỷ Sự để xem trực tiếp các cuốn photobook in màu phim, thử áo dài cưới và trò chuyện cùng nhiếp ảnh gia."
+            subtitle="Ghé thăm Hỷ Sự để xem trực tiếp các cuốn photobook, thử váy cưới và trò chuyện cùng nhiếp ảnh gia."
           />
 
           <div class="studio-details">
@@ -201,31 +202,32 @@ const handleSubmit = async () => {
 
 <style lang="scss" scoped>
 .contact-section {
-  padding: clamp(72px, 9vw, 120px) 0;
-  background-color: var(--color-paper-silk);
-  border-top: 1px solid var(--color-border-light);
+  padding: clamp(40px, 6vw, 72px) 0 44px;
+  background: transparent;
 }
 
 .stationery-split {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: clamp(36px, 6vw, 84px);
+  gap: clamp(28px, 5vw, 64px);
   align-items: start;
 
   @media (max-width: 920px) {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 32px;
   }
 }
 
 .studio-details {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: 28px;
+  gap: 12px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--color-border-light);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
 }
 
 .detail-row {
@@ -253,7 +255,8 @@ const handleSubmit = async () => {
 
 .studio-portrait {
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
 
   .portrait-img {
     width: 100%;
@@ -264,9 +267,12 @@ const handleSubmit = async () => {
 }
 
 .letter-form-side {
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  padding: clamp(28px, 4vw, 48px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: clamp(26px, 3.8vw, 42px);
 }
 
 .letter-form-heading {

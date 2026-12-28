@@ -395,19 +395,17 @@ onMounted(() => {
 <style scoped lang="scss">
 .booking-checkout-page {
   min-height: 82vh;
-  padding-bottom: 88px;
-  background-color: var(--color-paper);
+  padding-bottom: 72px;
+  background: transparent;
   color: var(--color-ink);
 }
 
 .page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
+  display: none;
 }
 
 .page-body {
-  padding-top: clamp(32px, 5vw, 52px);
+  padding-top: 20px;
 }
 
 .page-masthead {
@@ -741,19 +739,22 @@ onMounted(() => {
 
 .empty-cart-box {
   max-width: 560px;
-  margin: 48px auto;
-  padding: 52px 36px;
+  margin: 40px auto;
+  padding: 48px 36px;
   text-align: center;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-burgundy);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
 
   .empty-seal {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     margin: 0 auto 18px;
     background-color: var(--color-burgundy);
-    color: var(--color-ivory-on-dark);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -790,16 +791,19 @@ onMounted(() => {
 .success-banner {
   padding: 40px 32px;
   text-align: center;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-burgundy);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
 
   .success-seal {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     margin: 0 auto 14px;
     background-color: var(--color-burgundy);
-    color: var(--color-ivory-on-dark);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;

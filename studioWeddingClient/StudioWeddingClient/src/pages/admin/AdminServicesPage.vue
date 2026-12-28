@@ -371,16 +371,16 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.83rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 }
 
@@ -418,7 +418,7 @@ onMounted(() => {
 
 .price-col {
   font-weight: 600;
-  color: #9b1d20;
+  color: #B82948;
   white-space: nowrap;
 }
 
@@ -458,8 +458,8 @@ onMounted(() => {
   gap: 5px;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.danger:hover {
@@ -519,7 +519,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -534,7 +534,7 @@ onMounted(() => {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
+    border-color: #B82948;
   }
 }
 
@@ -547,7 +547,7 @@ onMounted(() => {
   cursor: pointer;
 
   input {
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 }
 
