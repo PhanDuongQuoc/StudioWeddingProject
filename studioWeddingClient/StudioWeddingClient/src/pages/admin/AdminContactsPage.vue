@@ -204,20 +204,6 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
-.pill-filter {
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #dfd9cf;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #242421;
-  font-size: 0.85rem;
-  outline: none;
-  cursor: pointer;
-
-  &:focus { border-color: var(--color-burgundy); }
-}
-
 .bold-txt { font-weight: 600; color: #1f2421; }
 .sub-txt { font-size: 0.76rem; color: #8c8880; }
 .msg-txt { margin: 2px 0 0; color: #45433d; font-size: 0.84rem; max-width: 400px; white-space: pre-line; }

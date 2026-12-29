@@ -1,123 +1,92 @@
 <template>
   <div class="package-page">
-    <!-- 1. Loading State -->
-    <VintageLoading v-if="isLoading" text="Đang mở thiệp báo giá gói cưới..." />
+    <VintageLoading v-if="isLoading" text="Đang mở bảng gói cưới..." />
 
-    <!-- 2. Error State -->
     <div v-else-if="error" class="package-error-state studio-container">
-      <div class="error-box">
+      <div class="error-card">
         <i class="fa-solid fa-circle-exclamation error-icon"></i>
         <h2 class="error-title font-serif">Không thể tải danh sách Gói Cưới</h2>
         <p class="error-desc">{{ error }}</p>
-        <button type="button" @click="fetchPackages" class="btn-vintage">
-          <i class="fa-solid fa-rotate-right"></i>
-          <span>Thử lại</span>
-        </button>
+        <button type="button" class="btn-vintage retry-btn" @click="fetchPackages">Thử lại</button>
       </div>
     </div>
 
-    <!-- 3. Main Packages Folio -->
     <main v-else class="package-main">
-      <!-- Breadcrumb Bar -->
-      <section class="page-breadcrumb-bar">
-        <div class="studio-container">
-          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-            <router-link to="/trang-chu">Trang chủ</router-link>
-            <span class="sep">/</span>
-            <span class="current-crumb">Gói cưới</span>
-          </nav>
-        </div>
-      </section>
-
       <div class="studio-container page-body">
-        <!-- Editorial Masthead -->
-        <header class="page-masthead">
-          <div class="masthead-left">
-            <span class="masthead-kicker">THIỆP BÁO GIÁ · 婚紗套系</span>
-            <h1 class="masthead-title font-serif">Gói Cưới Trọn Gói</h1>
-          </div>
-          <p class="masthead-lead">
-            Các ấn bản gói chụp cưới được thiết kế minh bạch trọn vẹn từ trang phục, trang điểm đến in ấn album mỹ thuật — không phát sinh phụ phí ẩn.
+        <header class="page-head">
+          <span class="script-kicker">Trọn vẹn & minh bạch...</span>
+          <h1 class="page-title font-serif">
+            Gói Cưới Trọn Gói
+            <svg class="title-heart-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+              <path
+                d="M2 22C8 21 15 16 19 10C21.5 6.5 25.5 5 28 7.5C30.5 10 29 15 24 18C19 21 13.5 17 14 12.5C14.5 8.5 18.5 6 21.5 8.5"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+            </svg>
+          </h1>
+          <p class="page-subtitle">
+            Các gói chụp cưới trọn gói từ trang phục, trang điểm đến album in ấn — không phát sinh phụ phí ẩn.
           </p>
         </header>
 
-        <!-- Empty State -->
-        <div v-if="packages.length === 0" class="empty-package-box">
+        <div v-if="packages.length === 0" class="empty-card">
           <h3 class="empty-title font-serif">Chưa có gói cưới nào được cập nhật</h3>
           <p class="empty-desc">Vui lòng liên hệ trực tiếp với Hỷ Sự Studio để nhận báo giá theo yêu cầu.</p>
         </div>
 
-        <!-- 3-Column Invitation Folio Cards -->
-        <div v-else class="packages-catalog-grid">
+        <!-- Luxury Compact Package Cards Grid -->
+        <section v-else class="packages-grid" aria-label="Danh sách gói cưới">
           <article
-            v-for="(pkg, idx) in packages"
+            v-for="pkg in packages"
             :key="pkg.packageId"
-            class="folio-card"
+            class="luxury-pkg-card"
             :class="{ 'is-featured': pkg.isPopular }"
           >
-            <div class="folio-top-bar">
-              <span class="folio-edition">ẤN BẢN {{ String((page - 1) * 9 + idx + 1).padStart(2, '0') }}</span>
-              <span v-if="pkg.isPopular" class="folio-popular-tag">ĐƯỢC CHỌN NHIỀU NHẤT</span>
-            </div>
-
-            <router-link :to="`/goi-cuoi/${pkg.slug}`" class="folio-image-wrap">
+            <router-link :to="`/goi-cuoi/${pkg.slug}`" class="pkg-cover-wrap">
               <img
                 :src="pkg.imageUrl || defaultPackageCover"
                 :alt="pkg.name"
-                class="pkg-img film-photo"
+                class="pkg-cover"
                 loading="lazy"
               />
+              <div class="pkg-cover-scrim"></div>
+              <span v-if="pkg.isPopular" class="pkg-pill solid">
+                <i class="fa-solid fa-star"></i> Phổ biến nhất
+              </span>
+              <span v-else class="pkg-pill glass">Trọn gói</span>
+
+              <div class="pkg-cover-bottom">
+                <h2 class="pkg-name font-serif">{{ pkg.name }}</h2>
+                <div class="pkg-price font-serif">{{ formatCurrency(pkg.price) }}</div>
+              </div>
             </router-link>
 
-            <div class="folio-body">
-              <h2 class="pkg-title font-serif">
-                <router-link :to="`/goi-cuoi/${pkg.slug}`">
-                  {{ pkg.name }}
-                </router-link>
-              </h2>
-
-              <div class="pkg-price-row">
-                <span class="pkg-price font-serif">{{ formatCurrency(pkg.price) }}</span>
-                <span class="price-note">Trọn gói</span>
-              </div>
-
+            <div class="pkg-body">
               <ul class="pkg-checklist">
                 <li
-                  v-for="(service, sIdx) in (pkg.includedServices && pkg.includedServices.length > 0 ? pkg.includedServices : pkg.includedServiceNames)"
+                  v-for="(service, sIdx) in getTopServices(pkg)"
                   :key="sIdx"
                   class="checklist-item"
                 >
                   <i class="fa-solid fa-check check-mark"></i>
-                  <span>
-                    {{ typeof service === 'string' ? service : service.name }}
-                    <em v-if="typeof service !== 'string' && service.quantity > 1" class="qty">(×{{ service.quantity }})</em>
-                  </span>
+                  <span>{{ service }}</span>
                 </li>
-
-                <template v-if="!pkg.includedServices?.length && !pkg.includedServiceNames?.length">
-                  <li class="checklist-item"><i class="fa-solid fa-check check-mark"></i><span>Chụp ảnh cưới nghệ thuật</span></li>
-                  <li class="checklist-item"><i class="fa-solid fa-check check-mark"></i><span>Makeup cô dâu &amp; chú rể</span></li>
-                  <li class="checklist-item"><i class="fa-solid fa-check check-mark"></i><span>Váy cưới &amp; Âu phục cao cấp</span></li>
-                  <li class="checklist-item"><i class="fa-solid fa-check check-mark"></i><span>Album photobook mở phẳng</span></li>
-                  <li class="checklist-item"><i class="fa-solid fa-check check-mark"></i><span>Bàn giao toàn bộ file gốc</span></li>
-                </template>
               </ul>
 
-              <div class="folio-btn-wrap">
-                <router-link
-                  :to="`/goi-cuoi/${pkg.slug}`"
-                  class="btn-order"
-                  :class="pkg.isPopular ? 'btn-featured' : 'btn-regular'"
-                >
-                  <span>Xem chi tiết &amp; Đặt lịch</span>
-                  <i class="fa-solid fa-arrow-right-long"></i>
-                </router-link>
-              </div>
+              <router-link
+                :to="`/goi-cuoi/${pkg.slug}`"
+                class="pkg-cta"
+                :class="pkg.isPopular ? 'btn-vintage' : 'btn-vintage-outline'"
+              >
+                Xem chi tiết &amp; Đặt lịch
+              </router-link>
             </div>
           </article>
-        </div>
+        </section>
 
-        <!-- Pagination -->
+        <!-- Clean Pagination -->
         <div v-if="totalPages > 1" class="pagination-row">
           <button
             type="button"
@@ -129,9 +98,7 @@
             <i class="fa-solid fa-chevron-left"></i>
           </button>
 
-          <span class="page-indicator">
-            {{ String(page).padStart(2, '0') }} / {{ String(totalPages).padStart(2, '0') }}
-          </span>
+          <span class="page-indicator">{{ page }} / {{ totalPages }}</span>
 
           <button
             type="button"
@@ -152,6 +119,7 @@
 import { onMounted } from 'vue'
 import { usePackage } from '@/composables/usePackage'
 import VintageLoading from '@/components/common/VintageLoading.vue'
+import type { PackageItemDto } from '@/types/package'
 
 const {
   packages,
@@ -163,11 +131,29 @@ const {
   setPage,
 } = usePackage()
 
-const defaultPackageCover = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
+const defaultPackageCover =
+  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80'
 
-function formatCurrency(amount?: number | null): string {
-  if (amount == null) return '0đ'
-  return new Intl.NumberFormat('vi-VN').format(amount) + 'đ'
+function formatCurrency(val?: number | null): string {
+  if (!val) return 'Liên hệ'
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val)
+}
+
+function getTopServices(pkg: PackageItemDto): string[] {
+  if (pkg.includedServices && pkg.includedServices.length > 0) {
+    return pkg.includedServices.slice(0, 4).map((s) =>
+      s.quantity > 1 ? `${s.name} (×${s.quantity})` : s.name
+    )
+  }
+  if (pkg.includedServiceNames && pkg.includedServiceNames.length > 0) {
+    return pkg.includedServiceNames.slice(0, 4)
+  }
+  return [
+    'Chụp ảnh cưới nghệ thuật trọn buổi',
+    'Trang điểm cô dâu & làm tóc',
+    'Váy cưới & vest chú rể cao cấp',
+    'Album photobook mở phẳng cao cấp'
+  ]
 }
 
 onMounted(async () => {
@@ -178,394 +164,280 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .package-page {
   min-height: 100vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
-  padding-bottom: 88px;
-}
-
-.page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
 }
 
 .page-body {
-  padding-top: clamp(32px, 5vw, 56px);
+  padding-top: 16px;
+  padding-bottom: 56px;
 }
 
-// Masthead
-.page-masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 24px 48px;
-  align-items: end;
-  padding-bottom: 32px;
-  margin-bottom: 44px;
-  border-bottom: 1px solid var(--color-border);
+.package-error-state {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
 
-  @media (max-width: 840px) {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .error-card {
+    max-width: 440px;
+    width: 100%;
+    padding: 36px 28px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--color-border-light);
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+    text-align: center;
   }
 
-  .masthead-kicker {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+  .error-icon {
+    font-size: 2rem;
     color: var(--color-burgundy);
-    font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
-  .masthead-title {
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-    font-weight: 500;
-    line-height: 1.08;
-    margin: 0;
-    color: var(--color-ink);
+  .error-title {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
   }
 
-  .masthead-lead {
-    font-size: 0.92rem;
-    line-height: 1.75;
+  .error-desc {
+    margin: 0 0 22px;
     color: var(--color-ink-soft);
-    margin: 0;
+    font-size: 0.9rem;
   }
 }
 
-// 3-Column Folio Grid
-.packages-catalog-grid {
+.retry-btn {
+  padding: 10px 24px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.page-head {
+  margin-bottom: 28px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: clamp(2.15rem, 3.6vw, 3.05rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.packages-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 
   @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 600px) {
     grid-template-columns: 1fr;
-    gap: 24px;
   }
 }
 
-.folio-card {
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  padding: 22px;
+.luxury-pkg-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-burgundy);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
 
-    .folio-image-wrap .pkg-img {
-      transform: scale(1.04);
+    .pkg-cover {
+      transform: scale(1.045);
     }
   }
 
-  .folio-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-
-    .folio-edition {
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      color: var(--color-muted);
-      font-weight: 600;
-    }
-
-    .folio-popular-tag {
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      font-weight: 600;
-      color: var(--color-amber);
-      border: 1px solid rgba(201, 138, 58, 0.55);
-      padding: 2px 8px;
-    }
-  }
-
-  .folio-image-wrap {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: var(--color-paper-dark);
-    border: 1px solid var(--color-border-light);
-    display: block;
-    margin-bottom: 20px;
-
-    .pkg-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-  }
-
-  .folio-body {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  .pkg-title {
-    font-size: 1.55rem;
-    font-weight: 500;
-    color: var(--color-ink);
-    margin: 0 0 10px;
-    line-height: 1.22;
-
-    a {
-      color: inherit;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: var(--color-burgundy);
-      }
-    }
-  }
-
-  .pkg-price-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 16px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--color-border-light);
-
-    .pkg-price {
-      font-size: 1.85rem;
-      font-weight: 600;
-      color: var(--color-burgundy);
-      line-height: 1;
-    }
-
-    .price-note {
-      font-size: 0.76rem;
-      color: var(--color-muted);
-      letter-spacing: 0.06em;
-    }
-  }
-
-  .pkg-checklist {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex-grow: 1;
-
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.86rem;
-      color: var(--color-ink-soft);
-      line-height: 1.5;
-
-      .check-mark {
-        font-size: 0.72rem;
-        color: var(--color-burgundy);
-        margin-top: 5px;
-        flex-shrink: 0;
-      }
-
-      .qty {
-        color: var(--color-burgundy);
-        font-style: normal;
-        font-weight: 600;
-        font-size: 0.8rem;
-      }
-    }
-  }
-
-  .folio-btn-wrap {
-    margin-top: auto;
-
-    .btn-order {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: var(--radius-xs);
-      font-size: 0.86rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-
-      &.btn-regular {
-        background-color: transparent;
-        color: var(--color-ink);
-        border: 1px solid var(--color-ink);
-
-        &:hover {
-          background-color: var(--color-ink);
-          color: var(--color-ivory-on-dark);
-        }
-      }
-
-      &.btn-featured {
-        background-color: var(--color-burgundy);
-        color: var(--color-ivory-on-dark);
-        border: 1px solid var(--color-burgundy);
-
-        &:hover {
-          background-color: var(--color-burgundy-dark);
-          border-color: var(--color-burgundy-dark);
-        }
-      }
-    }
-  }
-
-  // Featured Midnight Jade Folio Edition
   &.is-featured {
-    background-color: var(--color-film-dark);
-    border-color: var(--color-film-dark);
-    color: var(--color-ivory-on-dark);
-
-    &:hover {
-      border-color: var(--color-amber);
-    }
-
-    .folio-edition {
-      color: var(--color-muted-on-dark);
-    }
-
-    .folio-image-wrap {
-      border-color: rgba(244, 239, 229, 0.16);
-    }
-
-    .pkg-title {
-      color: var(--color-ivory-on-dark);
-
-      a:hover {
-        color: var(--color-amber);
-      }
-    }
-
-    .pkg-price-row {
-      border-bottom-color: rgba(244, 239, 229, 0.14);
-
-      .pkg-price {
-        color: var(--color-amber);
-      }
-
-      .price-note {
-        color: var(--color-muted-on-dark);
-      }
-    }
-
-    .pkg-checklist .checklist-item {
-      color: rgba(244, 239, 229, 0.86);
-
-      .check-mark,
-      .qty {
-        color: var(--color-amber);
-      }
-    }
+    border-color: var(--color-blush-border);
+    box-shadow: 0 16px 40px rgba(184, 41, 72, 0.12);
   }
 }
 
-.empty-package-box {
-  padding: 72px 24px;
+.pkg-cover-wrap {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #1F181B;
+  text-decoration: none;
+}
+
+.pkg-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pkg-cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 16, 19, 0.8) 0%,
+    rgba(24, 16, 19, 0.14) 52%,
+    rgba(24, 16, 19, 0.14) 100%
+  );
+}
+
+.pkg-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+
+  &.solid {
+    background-color: var(--color-burgundy);
+    color: #FFFFFF;
+  }
+
+  &.glass {
+    background-color: rgba(24, 18, 20, 0.56);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+  }
+}
+
+.pkg-cover-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  color: #FFFFFF;
+}
+
+.pkg-name {
+  margin: 0 0 2px;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.pkg-price {
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: #FAD3DC;
+}
+
+.pkg-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pkg-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--color-ink-soft);
+
+  .check-mark {
+    color: var(--color-burgundy);
+    font-size: 0.76rem;
+    flex-shrink: 0;
+  }
+}
+
+.pkg-cta {
+  margin-top: auto;
+  width: 100%;
+  padding: 10px 18px;
+  font-size: 0.86rem;
   text-align: center;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
+}
+
+.empty-card {
+  padding: 52px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border-light);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
 
   .empty-title {
-    font-size: 1.6rem;
-    font-weight: 500;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
+    font-size: 1.55rem;
   }
 
   .empty-desc {
+    margin: 0;
     color: var(--color-ink-soft);
     font-size: 0.9rem;
-    margin: 0;
   }
 }
 
 .pagination-row {
-  margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid var(--color-border-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 14px;
+  margin-top: 36px;
+}
 
-  .page-arrow-btn {
-    background: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
-    width: 38px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-ink);
-    cursor: pointer;
-    transition: all 0.2s ease;
+.page-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  cursor: pointer;
 
-    &:hover:not(:disabled) {
-      border-color: var(--color-burgundy);
-      color: var(--color-burgundy);
-    }
-
-    &:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+  &:hover:not(:disabled) {
+    border-color: var(--color-burgundy);
+    color: var(--color-burgundy);
   }
 
-  .page-indicator {
-    font-size: 0.84rem;
-    letter-spacing: 0.14em;
-    color: var(--color-ink-soft);
-    font-weight: 500;
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }
 
-.package-error-state {
-  min-height: 55vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  .error-box {
-    max-width: 480px;
-    padding: 44px 36px;
-    text-align: center;
-    background-color: var(--color-paper-light);
-    border: 1px solid var(--color-border);
-
-    .error-icon {
-      font-size: 2rem;
-      color: var(--color-burgundy);
-      margin-bottom: 14px;
-    }
-
-    .error-title {
-      font-size: 1.55rem;
-      margin: 0 0 8px;
-    }
-
-    .error-desc {
-      color: var(--color-ink-soft);
-      font-size: 0.9rem;
-      margin: 0 0 24px;
-    }
-  }
+.page-indicator {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
 }
 </style>

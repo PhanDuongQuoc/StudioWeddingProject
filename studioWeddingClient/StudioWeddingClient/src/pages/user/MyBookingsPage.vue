@@ -267,19 +267,17 @@ onMounted(() => {
 <style scoped lang="scss">
 .my-bookings-page {
   min-height: 82vh;
-  padding-bottom: 88px;
-  background-color: var(--color-paper);
+  padding-bottom: 72px;
+  background: transparent;
   color: var(--color-ink);
 }
 
 .page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
+  display: none;
 }
 
 .page-body {
-  padding-top: clamp(32px, 5vw, 52px);
+  padding-top: 20px;
 }
 
 .header-row {

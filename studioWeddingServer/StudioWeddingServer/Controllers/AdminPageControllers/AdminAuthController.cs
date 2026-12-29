@@ -154,6 +154,15 @@ public class AdminAuthController : ControllerBase
             .Distinct()
             .ToList();
 
+        if (!roles.Any(r => r == "ADMIN" || r == "STAFF"))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new AdminMeResponse
+            {
+                Success = false,
+                Message = "Tài khoản không còn quyền truy cập cổng quản trị."
+            });
+        }
+
         var permissions = user.UserRoles
             .Where(ur => ur.Role != null)
             .SelectMany(ur => ur.Role.RolePermissions)

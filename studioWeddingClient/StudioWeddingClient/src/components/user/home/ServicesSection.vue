@@ -1,66 +1,68 @@
 <template>
-  <section id="dich-vu" class="darkroom-services">
+  <section id="dich-vu" class="services-atelier-section">
     <div class="studio-container">
-      <SectionTitle
-        title="Dịch vụ tại Hỷ Sự Studio"
-        subtitle="Từ trang phục áo dài truyền thống, trang điểm cổ điển đến phóng sự ảnh phim cho ngày trọng đại."
-        :dark="true"
-      >
-        <template #action>
-          <router-link to="/dich-vu" class="dark-all-link">
-            Xem tất cả dịch vụ
-          </router-link>
-        </template>
-      </SectionTitle>
+      <div class="atelier-shell">
+        <SectionTitle
+          tag="Trọn vẹn ngày chung đôi..."
+          title="Dịch vụ tại Hỷ Sự Studio"
+          subtitle="Từ trang phục áo dài truyền thống, trang điểm cô dâu đến quay chụp phóng sự nghệ thuật."
+        >
+          <template #action>
+            <router-link to="/dich-vu" class="btn-vintage-outline all-svc-pill">
+              Xem tất cả dịch vụ
+            </router-link>
+          </template>
+        </SectionTitle>
 
-      <div v-if="serviceList.length > 0" class="atelier-split">
-        <!-- Left: Interactive Hairline Service Directory -->
-        <div class="atelier-list" role="list">
-          <router-link
-            v-for="(svc, idx) in serviceList"
-            :key="svc.serviceId"
-            :to="`/dich-vu/${svc.slug}`"
-            class="atelier-row"
-            :class="{ active: activeIdx === idx }"
-            role="listitem"
-            @mouseenter="activeIdx = idx"
-            @focus="activeIdx = idx"
-          >
-            <div class="row-mobile-thumb">
-              <img :src="svc.imageUrl || fallbackImg" :alt="svc.name" loading="lazy" />
-            </div>
+        <div v-if="serviceList.length > 0" class="atelier-split">
+          <!-- Left: Interactive Clean Directory -->
+          <div class="atelier-list" role="list">
+            <router-link
+              v-for="(svc, idx) in serviceList"
+              :key="svc.serviceId"
+              :to="`/dich-vu/${svc.slug}`"
+              class="atelier-row"
+              :class="{ active: activeIdx === idx }"
+              role="listitem"
+              @mouseenter="activeIdx = idx"
+              @focus="activeIdx = idx"
+            >
+              <div class="row-mobile-thumb">
+                <img :src="svc.imageUrl || fallbackImg" :alt="svc.name" loading="lazy" />
+              </div>
 
-            <div class="row-content">
-              <div class="row-top">
-                <h3 class="row-name font-serif">{{ svc.name }}</h3>
-                <span v-if="svc.price" class="row-price">
-                  Từ {{ formatCurrency(svc.price) }}
+              <div class="row-content">
+                <div class="row-top">
+                  <h3 class="row-name font-serif">{{ svc.name }}</h3>
+                  <span v-if="svc.price" class="row-price">
+                    Từ {{ formatCurrency(svc.price) }}
+                  </span>
+                </div>
+                <p v-if="svc.description" class="row-desc">{{ svc.description }}</p>
+              </div>
+            </router-link>
+          </div>
+
+          <!-- Right: Rounded Editorial Preview Frame -->
+          <aside class="atelier-preview" aria-live="polite">
+            <div class="preview-frame">
+              <transition name="preview-fade" mode="out-in">
+                <img
+                  :key="activeService?.serviceId || 'fallback'"
+                  :src="activeService?.imageUrl || fallbackImg"
+                  :alt="activeService?.name || 'Dịch vụ Hỷ Sự Studio'"
+                  class="preview-img"
+                />
+              </transition>
+              <div v-if="activeService" class="preview-overlay">
+                <span class="preview-title font-serif">{{ activeService.name }}</span>
+                <span v-if="activeService.durationMinutes" class="preview-duration">
+                  {{ formatDuration(activeService.durationMinutes) }}
                 </span>
               </div>
-              <p v-if="svc.description" class="row-desc">{{ svc.description }}</p>
             </div>
-          </router-link>
+          </aside>
         </div>
-
-        <!-- Right: Sticky 35mm Cinema Preview Frame (Desktop) -->
-        <aside class="atelier-preview" aria-live="polite">
-          <div class="preview-frame">
-            <transition name="preview-fade" mode="out-in">
-              <img
-                :key="activeService?.serviceId || 'fallback'"
-                :src="activeService?.imageUrl || fallbackImg"
-                :alt="activeService?.name || 'Dịch vụ Hỷ Sự Studio'"
-                class="preview-img"
-              />
-            </transition>
-          </div>
-          <div v-if="activeService" class="preview-meta">
-            <span class="preview-title font-serif">{{ activeService.name }}</span>
-            <span v-if="activeService.durationMinutes" class="preview-duration">
-              Thời lượng khoảng {{ formatDuration(activeService.durationMinutes) }}
-            </span>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
@@ -97,30 +99,28 @@ function formatDuration(minutes: number) {
 </script>
 
 <style lang="scss" scoped>
-.darkroom-services {
-  padding: clamp(72px, 9vw, 120px) 0;
-  background-color: var(--color-film-dark);
-  color: var(--color-ivory-on-dark);
+.services-atelier-section {
+  padding: clamp(32px, 5vw, 60px) 0;
 }
 
-.dark-all-link {
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: var(--color-amber);
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(201, 138, 58, 0.6);
+.atelier-shell {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 28px;
+  box-shadow: var(--shadow-card);
+  padding: clamp(28px, 4.5vw, 52px);
+}
 
-  &:hover {
-    color: var(--color-ivory-on-dark);
-    border-bottom-color: var(--color-ivory-on-dark);
-  }
+.all-svc-pill {
+  padding: 9px 20px;
+  font-size: 0.85rem;
 }
 
 .atelier-split {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: clamp(36px, 5vw, 76px);
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: clamp(24px, 4.5vw, 56px);
   align-items: start;
 
   @media (max-width: 960px) {
@@ -129,36 +129,39 @@ function formatDuration(minutes: number) {
 }
 
 .atelier-list {
-  border-top: 1px solid rgba(244, 239, 229, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .atelier-row {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 22px 12px 22px 0;
-  border-bottom: 1px solid rgba(244, 239, 229, 0.14);
-  color: var(--color-ivory-on-dark);
-  transition: padding-left 0.25s ease, border-color 0.25s ease;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  color: var(--color-ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 
   &:hover,
   &.active {
-    border-bottom-color: rgba(201, 138, 58, 0.55);
-    padding-left: 12px;
+    background-color: var(--color-blush-soft);
+    border-color: var(--color-blush-border);
 
     .row-name {
-      color: var(--color-amber);
+      color: var(--color-burgundy);
     }
   }
 }
 
 .row-mobile-thumb {
   display: none;
-  width: 74px;
-  height: 74px;
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1px solid rgba(244, 239, 229, 0.2);
 
   img {
     width: 100%;
@@ -181,44 +184,38 @@ function formatDuration(minutes: number) {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  margin-bottom: 4px;
   flex-wrap: wrap;
-  margin-bottom: 6px;
 }
 
 .row-name {
   margin: 0;
-  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--color-ivory-on-dark);
-  transition: color 0.25s ease;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
 .row-price {
-  font-size: 0.9rem;
-  color: var(--color-amber);
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
 }
 
 .row-desc {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--color-muted-on-dark);
-  font-weight: 300;
-  max-width: 58ch;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-// Sticky Right Cinema Preview Frame
 .atelier-preview {
   position: sticky;
-  top: calc(var(--header-height) + 28px);
+  top: 100px;
 
   @media (max-width: 960px) {
     display: none;
@@ -226,11 +223,12 @@ function formatDuration(minutes: number) {
 }
 
 .preview-frame {
-  padding: 12px;
-  background-color: rgba(244, 239, 229, 0.04);
-  border: 1px solid rgba(244, 239, 229, 0.16);
-  aspect-ratio: 4 / 5;
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 22px;
   overflow: hidden;
+  background-color: #1F181B;
+  box-shadow: var(--shadow-card);
 }
 
 .preview-img {
@@ -238,31 +236,36 @@ function formatDuration(minutes: number) {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: saturate(0.86) contrast(1.04) sepia(0.06);
 }
 
-.preview-meta {
+.preview-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(22, 15, 18, 0.78), rgba(22, 15, 18, 0));
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
-  margin-top: 14px;
+  justify-content: space-between;
+  gap: 10px;
+  color: #FFFFFF;
+}
 
-  .preview-title {
-    font-size: 1.15rem;
-    font-style: italic;
-    color: var(--color-ivory-on-dark);
-  }
+.preview-title {
+  font-size: 1.3rem;
+  font-weight: 500;
+}
 
-  .preview-duration {
-    font-size: 0.82rem;
-    color: var(--color-muted-on-dark);
-  }
+.preview-duration {
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
 }
 
 .preview-fade-enter-active,
 .preview-fade-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.26s ease;
 }
 
 .preview-fade-enter-from,

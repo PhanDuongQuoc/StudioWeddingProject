@@ -25,6 +25,8 @@ public partial class User
 
     public virtual ICollection<ContactRequest> ContactRequests { get; set; } = new List<ContactRequest>();
 
+    public virtual ICollection<CoupleWedding> CoupleWeddings { get; set; } = new List<CoupleWedding>();
+
     public virtual ICollection<Customer> Customers { get; set; } = new List<Customer>();
 
     public virtual ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();

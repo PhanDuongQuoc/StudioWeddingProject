@@ -62,24 +62,24 @@
     <q-drawer v-model="leftDrawerOpen" show-if-above :width="236" class="admin-sidebar">
       <router-link to="/quan-tri-hy-su-studio/tong-quan" class="sidebar-brand">
         <svg class="brand-flower-logo" viewBox="0 0 24 24" width="32" height="32" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.75" />
+          <circle cx="12" cy="12" r="11" fill="#B82948" stroke="#FAF6F4" stroke-width="0.75" />
           <path
             d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
           <path
             d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
           <path
             d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
           <path
             d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
-            fill="#F7F3EB"
+            fill="#FAF6F4"
           />
-          <circle cx="12" cy="12" r="2.2" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.6" />
+          <circle cx="12" cy="12" r="2.2" fill="#B82948" stroke="#FAF6F4" stroke-width="0.6" />
         </svg>
         <span class="brand-name font-serif">Hỷ Sự Studio</span>
       </router-link>
@@ -155,6 +155,15 @@
           </router-link>
 
           <router-link
+            to="/quan-tri-hy-su-studio/video"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-film nav-ico"></i>
+            <span class="nav-txt">Video cưới</span>
+          </router-link>
+
+          <router-link
             v-if="authStore.hasPermission('BANNER_VIEW')"
             to="/quan-tri-hy-su-studio/banner"
             class="side-link"
@@ -183,6 +192,28 @@
             <i class="fa-solid fa-box-open nav-ico"></i>
             <span class="nav-txt">Gói cưới trọn gói</span>
           </router-link>
+
+          <router-link
+            to="/quan-tri-hy-su-studio/mau-thiep-cuoi"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-regular fa-envelope-open nav-ico"></i>
+            <span class="nav-txt">Mẫu thiệp cưới</span>
+          </router-link>
+        </nav>
+
+        <nav v-if="authStore.hasRole('ADMIN')" class="nav-group" aria-label="Hệ thống">
+          <div class="nav-group-label">Hệ thống</div>
+
+          <router-link
+            to="/quan-tri-hy-su-studio/phan-quyen"
+            class="side-link"
+            active-class="active"
+          >
+            <i class="fa-solid fa-user-shield nav-ico"></i>
+            <span class="nav-txt">Tài khoản &amp; Phân quyền</span>
+          </router-link>
         </nav>
       </q-scroll-area>
 
@@ -200,6 +231,9 @@
         <router-view @refresh-badges="fetchAdminSession" />
       </div>
     </q-page-container>
+
+    <!-- Trợ lý AI Quản trị (tách biệt hoàn toàn khỏi Chatbot User) -->
+    <AdminChatBotWidget @refresh-badges="fetchAdminSession" />
   </q-layout>
 </template>
 
@@ -209,6 +243,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { useAuthStore } from '@/stores/authStore'
 import adminService from '@/services/adminService'
+import AdminChatBotWidget from '@/components/admin/AdminChatBotWidget.vue'
 import type { AdminBadgeSummary } from '@/types/admin'
 
 const route = useRoute()
@@ -252,17 +287,26 @@ const currentPageTitle = computed(() => {
   if (path.includes('/khach-hang')) return 'Danh bạ khách hàng'
   if (path.includes('/tu-van')) return 'Yêu cầu tư vấn'
   if (path.includes('/album')) return 'Album & Thư viện hình ảnh'
+  if (path.includes('/video')) return 'Quản lý Video cưới'
   if (path.includes('/banner')) return 'Banner & Ảnh trang chủ'
   if (path.includes('/dich-vu')) return 'Quản lý dịch vụ cưới'
   if (path.includes('/goi-cuoi')) return 'Quản lý gói cưới trọn gói'
+  if (path.includes('/mau-thiep-cuoi')) return 'Mẫu thiệp cưới & Trang cưới cặp đôi'
+  if (path.includes('/phan-quyen')) return 'Tài khoản & Phân quyền'
   return 'Hệ thống quản trị'
 })
 
 async function fetchAdminSession() {
   try {
     const res = await adminService.getMe()
-    if (res.success && res.badges) {
-      badges.value = res.badges
+    if (res.success) {
+      if (res.badges) {
+        badges.value = res.badges
+      }
+      authStore.syncRolesAndPermissions(res.roles || [], res.permissions || [])
+      if (route.path.includes('/phan-quyen') && !authStore.hasRole('ADMIN')) {
+        await router.replace('/quan-tri-hy-su-studio/tong-quan')
+      }
     }
   } catch (err: unknown) {
     const e = err as { response?: { status?: number } }
@@ -556,10 +600,10 @@ onMounted(() => {
 .admin-content-inner {
   width: 100%;
   max-width: none;
-  padding: 18px 22px 28px;
+  padding: 16px 20px 18px;
 
   @media (max-width: 640px) {
-    padding: 14px 12px;
+    padding: 12px 10px;
   }
 }
 </style>

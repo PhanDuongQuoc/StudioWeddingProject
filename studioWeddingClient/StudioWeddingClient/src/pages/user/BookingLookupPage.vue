@@ -12,14 +12,24 @@
     </section>
 
     <div class="studio-container page-body">
-      <!-- Editorial Masthead -->
+      <!-- Romantic Editorial Header -->
       <header class="page-masthead">
         <div class="masthead-left">
-          <span class="masthead-kicker">TRA CỨU ĐƠN · 訂單查詢</span>
-          <h1 class="masthead-title font-serif">Tra Cứu Đơn Đặt Lịch Cưới</h1>
+          <span class="script-kicker">Theo dõi lịch hẹn...</span>
+          <h1 class="masthead-title font-serif">
+            Tra Cứu Đơn Đặt Lịch
+            <svg class="title-heart-svg" viewBox="0 0 36 28" fill="none" aria-hidden="true">
+              <path
+                d="M2 22C8 21 15 16 19 10C21.5 6.5 25.5 5 28 7.5C30.5 10 29 15 24 18C19 21 13.5 17 14 12.5C14.5 8.5 18.5 6 21.5 8.5"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+            </svg>
+          </h1>
         </div>
         <p class="masthead-lead">
-          Nhập Mã đặt lịch và Số điện thoại đã đăng ký để kiểm tra tiến độ xử lý, danh sách hạng mục và thông tin thanh toán đặt cọc.
+          Nhập Mã đặt lịch và Số điện thoại đã đăng ký để kiểm tra tiến độ xử lý và thanh toán đặt cọc.
         </p>
       </header>
 
@@ -155,45 +165,32 @@ async function handleLookup() {
 <style scoped lang="scss">
 .booking-lookup-page {
   min-height: 82vh;
-  padding-bottom: 88px;
-  background-color: var(--color-paper);
+  padding-bottom: 72px;
+  background: transparent;
   color: var(--color-ink);
 }
 
 .page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
+  display: none;
 }
 
 .page-body {
-  padding-top: clamp(32px, 5vw, 56px);
+  padding-top: 20px;
 }
 
 .page-masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 20px 48px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px 40px;
   align-items: end;
-  padding-bottom: 30px;
-  margin-bottom: 36px;
-  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 28px;
 
   @media (max-width: 840px) {
     grid-template-columns: 1fr;
   }
 
-  .masthead-kicker {
-    display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    color: var(--color-burgundy);
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
   .masthead-title {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2.15rem, 3.6vw, 3.05rem);
     font-weight: 500;
     line-height: 1.08;
     margin: 0;
@@ -201,19 +198,21 @@ async function handleLookup() {
 
   .masthead-lead {
     font-size: 0.92rem;
-    line-height: 1.72;
+    line-height: 1.65;
     color: var(--color-ink-soft);
     margin: 0;
   }
 }
 
 .lookup-sheet {
-  max-width: 920px;
+  max-width: 960px;
   margin: 0 auto 28px;
-  padding: clamp(22px, 3.5vw, 32px);
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-burgundy);
+  padding: clamp(24px, 3.5vw, 34px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
 
   .lookup-grid {
     display: grid;
@@ -242,9 +241,9 @@ async function handleLookup() {
     }
 
     .editorial-input {
-      padding: 11px 14px;
+      padding: 12px 16px;
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-xs);
+      border-radius: 12px;
       background-color: #FFFFFF;
       font-family: var(--font-sans);
       font-size: 0.9rem;
@@ -254,14 +253,14 @@ async function handleLookup() {
       &:focus {
         outline: none;
         border-color: var(--color-burgundy);
-        box-shadow: 0 0 0 2px rgba(155, 29, 32, 0.08);
+        box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.1);
       }
     }
   }
 
   .lookup-btn {
-    padding: 0 24px;
-    height: 44px;
+    padding: 0 26px;
+    height: 46px;
     font-size: 0.88rem;
     gap: 8px;
   }

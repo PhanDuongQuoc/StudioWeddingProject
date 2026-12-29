@@ -274,3 +274,37 @@ export interface ServiceOptionItem {
   price: number
   isActive: boolean
 }
+
+// ==================== RBAC (ADMIN ONLY) ====================
+export interface AdminAccountRow {
+  userId: string
+  username: string
+  email: string
+  fullName: string
+  phone?: string | null
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+  roleIds: number[]
+  roleNames: string[]
+  isCurrentUser: boolean
+}
+
+export interface AdminPermissionItem {
+  permissionId: number
+  name: string
+  description?: string | null
+  groupKey: string
+  groupLabel: string
+}
+
+export interface AdminRoleDetail {
+  roleId: number
+  name: string
+  description?: string | null
+  isSystemRole: boolean
+  canEditPermissions: boolean
+  userCount: number
+  permissionIds: number[]
+  createdAt: string
+}

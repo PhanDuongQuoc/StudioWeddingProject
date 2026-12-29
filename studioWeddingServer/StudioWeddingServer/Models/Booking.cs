@@ -33,6 +33,8 @@ public partial class Booking
 
     public virtual ICollection<BookingItem> BookingItems { get; set; } = new List<BookingItem>();
 
+    public virtual ICollection<CoupleWedding> CoupleWeddings { get; set; } = new List<CoupleWedding>();
+
     public virtual Customer Customer { get; set; } = null!;
 
     public virtual ICollection<Payment> Payments { get; set; } = new List<Payment>();

@@ -1,52 +1,62 @@
 // ============================================================
-// Hỷ Sự Studio Design Tokens
-// 1990s Saigon Wedding × Hong Kong Romantic Cinema
+// Hỷ Sự Studio Design System
+// Luxury Wedding Editorial — Blush Ivory × Champagne Crimson
 // ============================================================
 
 :root {
-  // Archival Paper & Silk Surfaces
-  --color-paper: #F7F3EB;
-  --color-paper-light: #FBF9F4;
-  --color-paper-silk: #EFE9DD;
-  --color-paper-dark: #E6DEC9;
-  --color-paper-card: #FBF9F4;
+  // Blush Ivory & Luminous White Surfaces
+  --color-paper: #FAF6F4;
+  --color-paper-light: #FFFFFF;
+  --color-paper-silk: #F5ECEE;
+  --color-paper-dark: #EDE1E3;
+  --color-paper-card: #FFFFFF;
 
-  // Inks & Editorial Typography
-  --color-ink: #1C1B18;
-  --color-ink-soft: #565249;
-  --color-muted: #7C766B;
+  // Editorial Inks
+  --color-ink: #241F21;
+  --color-ink-soft: #665D61;
+  --color-muted: #8E8488;
 
-  // Saigon Wedding Lacquer Red
-  --color-burgundy: #9B1D20;
-  --color-burgundy-dark: #7A1417;
-  --color-burgundy-soft: #B53B3E;
+  // Champagne Rose Crimson Accent
+  --color-burgundy: #B82948;
+  --color-burgundy-dark: #941E38;
+  --color-burgundy-soft: #D64B68;
+  --color-blush-soft: #FDF0F3;
+  --color-blush-border: #F5D4DC;
 
-  // Wong Kar-wai Midnight Jade & Film Amber
-  --color-film-dark: #112220;
-  --color-film-teal: #1D3532;
-  --color-film-blue: #2C4845;
-  --color-amber: #C98A3A;
-  --color-ivory-on-dark: #F4EFE5;
-  --color-muted-on-dark: #B5AFA3;
+  // Darkroom & Cinema Contrast
+  --color-film-dark: #1E171A;
+  --color-film-teal: #2B2024;
+  --color-film-blue: #3C2E33;
+  --color-amber: #C9935B;
+  --color-ivory-on-dark: #FAF6F4;
+  --color-muted-on-dark: #C4B8BC;
 
-  // Borders & Hairline Rules
-  --color-border: #D8CFC0;
-  --color-border-light: #E8E1D5;
-  --color-border-dark: #B6AA97;
+  // Delicate Petal Borders
+  --color-border: #EBE0E2;
+  --color-border-light: #F3EAEB;
+  --color-border-dark: #D7C4C8;
 
-  // Typography (Vietnamese-native sans paired with optical display serif)
+  // Soft Luxury Elevations
+  --shadow-card: 0 12px 34px rgba(138, 43, 66, 0.06);
+  --shadow-card-hover: 0 18px 44px rgba(138, 43, 66, 0.11);
+  --shadow-pill: 0 8px 28px rgba(138, 43, 66, 0.07);
+
+  // Typography
   --font-serif: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Dancing Script', 'Cormorant Garamond', cursive;
   --font-chinese: 'Noto Serif TC', 'Cormorant Garamond', serif;
 
-  // Layout & Rhythm
-  --header-height: 74px;
-  --container-max-width: 1380px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
+  // Layout & Radius Scale
+  --header-height: 82px;
+  --container-max-width: 1340px;
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
 }
 
-// Global Resets & Body Styles
 *,
 *::before,
 *::after {
@@ -75,13 +85,11 @@ body {
   overflow-x: hidden;
 }
 
-// Keyboard Accessibility Focus Ring
 :focus-visible {
   outline: 2px solid var(--color-burgundy);
   outline-offset: 3px;
 }
 
-// Typography Helpers
 .font-serif {
   font-family: var(--font-serif);
 }
@@ -90,17 +98,21 @@ body {
   font-family: var(--font-sans);
 }
 
+.font-script {
+  font-family: var(--font-script);
+}
+
 .font-chinese {
   font-family: var(--font-chinese);
 }
 
-// Analog 35mm Film Photo Tone
+// Soft Editorial Photo Tone
 .film-photo {
-  filter: saturate(0.88) contrast(1.02) sepia(0.06);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  filter: saturate(0.95) contrast(1.01);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 
   &:hover {
-    filter: saturate(0.96) contrast(1.04) sepia(0.02);
+    filter: saturate(1.02) contrast(1.03);
   }
 }
 
@@ -110,11 +122,10 @@ body {
   max-width: var(--container-max-width);
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(20px, 4.5vw, 64px);
-  padding-right: clamp(20px, 4.5vw, 64px);
+  padding-left: clamp(18px, 4vw, 52px);
+  padding-right: clamp(18px, 4vw, 52px);
 }
 
-// Subtle Hairline Divider
 .editorial-divider {
   width: 100%;
   height: 1px;
@@ -123,7 +134,6 @@ body {
   border: none;
 }
 
-// Respect User Reduced Motion Preferences
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -2,11 +2,12 @@
   <section id="albums" class="featured-albums-section" v-reveal>
     <div class="studio-container">
       <SectionTitle
+        tag="Bộ sưu tập nổi bật..."
         title="Thư viện ảnh cưới tiêu biểu"
-        subtitle="Những cuộn phim lưu giữ khoảnh khắc chân thật của các cặp đôi qua từng mùa cưới."
+        subtitle="Những bộ ảnh lưu giữ khoảnh khắc chân thật của các cặp đôi qua từng mùa cưới."
       >
         <template #action>
-          <router-link to="/album" class="view-all-link">
+          <router-link to="/album" class="btn-vintage-outline view-all-pill">
             Xem tất cả album
           </router-link>
         </template>
@@ -63,50 +64,44 @@ const secondaryAlbums = computed(() => (props.albums || []).slice(2))
 
 <style lang="scss" scoped>
 .featured-albums-section {
-  padding: clamp(68px, 8.5vw, 116px) 0;
-  background-color: var(--color-paper);
+  padding: clamp(44px, 6vw, 76px) 0;
+  background: transparent;
 }
 
-.view-all-link {
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-burgundy);
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--color-burgundy);
-  white-space: nowrap;
-
-  &:hover {
-    color: var(--color-burgundy-dark);
-    border-bottom-color: var(--color-burgundy-dark);
-  }
+.view-all-pill {
+  padding: 9px 20px;
+  font-size: 0.85rem;
 }
 
 .lookbook-lead-spread {
   display: grid;
-  grid-template-columns: 1.45fr 0.95fr;
-  gap: clamp(24px, 3.5vw, 48px);
-  align-items: start;
-  margin-bottom: clamp(40px, 5vw, 64px);
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
 
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 600px) {
     grid-template-columns: 1fr;
-    gap: 36px;
   }
 }
 
 .lookbook-secondary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 40px);
+  gap: 20px;
 
-  @media (max-width: 960px) {
+  @media (max-width: 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
   @media (max-width: 600px) {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
 }
 

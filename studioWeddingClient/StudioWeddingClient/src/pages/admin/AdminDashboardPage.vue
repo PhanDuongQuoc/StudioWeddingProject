@@ -491,8 +491,8 @@ const revenueTrendOptions = computed<Highcharts.Options>(() => {
         fillColor: {
           linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
           stops: [
-            [0, 'rgba(155, 29, 32, 0.22)'],
-            [1, 'rgba(155, 29, 32, 0.01)']
+            [0, 'rgba(184, 41, 72, 0.22)'],
+            [1, 'rgba(184, 41, 72, 0.01)']
           ]
         },
         lineWidth: 2.5,
@@ -500,7 +500,7 @@ const revenueTrendOptions = computed<Highcharts.Options>(() => {
           radius: 4,
           fillColor: '#FFFFFF',
           lineWidth: 2,
-          lineColor: '#9B1D20'
+          lineColor: '#B82948'
         }
       }
     },
@@ -508,7 +508,7 @@ const revenueTrendOptions = computed<Highcharts.Options>(() => {
       {
         name: 'Doanh thu thực thu',
         type: 'areaspline',
-        color: '#9B1D20',
+        color: '#B82948',
         data: buckets.map((b) => b.revenue)
       }
     ]
@@ -617,7 +617,7 @@ const statusDonutOptions = computed<Highcharts.Options>(() => {
     CONFIRMED: '#4B6473',
     IN_PROGRESS: '#7A4E5D',
     COMPLETED: '#1D4B46',
-    CANCELLED: '#9B1D20'
+    CANCELLED: '#B82948'
   }
 
   return {
@@ -656,7 +656,7 @@ const statusDonutOptions = computed<Highcharts.Options>(() => {
         data: dist.map((d) => ({
           name: d.label,
           y: d.count,
-          color: colorMap[d.key] || '#9B1D20',
+          color: colorMap[d.key] || '#B82948',
           custom: { statusKey: d.key }
         }))
       }
@@ -667,7 +667,7 @@ const statusDonutOptions = computed<Highcharts.Options>(() => {
 // Chart 5: Modern Donut - Payment Method Breakdown
 const paymentMethodOptions = computed<Highcharts.Options>(() => {
   const rows = overview.value?.paymentMethodBreakdown || []
-  const palette = ['#9B1D20', '#1D4B46', '#C98A3A', '#4B6473', '#7A4E5D', '#857E73']
+  const palette = ['#B82948', '#1D4B46', '#C98A3A', '#4B6473', '#7A4E5D', '#857E73']
   return {
     tooltip: {
       pointFormat: 'Tổng thu: <b>{point.y:,.0f} ₫</b> ({point.percentage:.1f}%)'
@@ -1069,7 +1069,7 @@ onMounted(() => {
   gap: 8px;
   transition: border-color 0.2s ease;
 
-  &.accent-lacquer { border-top-color: #9b1d20; }
+  &.accent-lacquer { border-top-color: #B82948; }
   &.accent-jade { border-top-color: #1d4b46; }
   &.accent-amber { border-top-color: #c98a3a; }
   &.accent-slate { border-top-color: #4b6473; }
@@ -1097,7 +1097,7 @@ onMounted(() => {
       border-radius: 99px;
 
       &.up { background: #edf6f3; color: #1d4b46; }
-      &.down { background: #fdf2f2; color: #9b1d20; }
+      &.down { background: #fdf2f2; color: #B82948; }
       &.neutral { background: #f2f5f7; color: #4b6473; }
       &.warn { background: #fdf6eb; color: #9a6318; }
     }
@@ -1330,7 +1330,7 @@ onMounted(() => {
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 7px;
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
     }
   }
@@ -1351,31 +1351,38 @@ onMounted(() => {
   th {
     text-align: left;
     padding: 11px 12px;
-    background: #9b1d20;
+    background: #B82948;
     color: #ffffff;
     font-weight: 700;
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     white-space: nowrap;
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 1px solid #9E223D;
+    border-bottom: 1px solid #9E223D;
+    border-right: 1px solid rgba(255, 255, 255, 0.24);
 
     &:first-child {
+      border-left: 1px solid #9E223D;
       border-top-left-radius: 9px;
-      border-bottom-left-radius: 9px;
     }
 
     &:last-child {
+      border-right: 1px solid #9E223D;
       border-top-right-radius: 9px;
-      border-bottom-right-radius: 9px;
-      border-right: none;
     }
   }
 
   td {
     padding: 11px 12px;
-    border-bottom: 1px solid #f3efe8;
+    border-right: 1px solid #e6dfd4;
+    border-bottom: 1px solid #e6dfd4;
+    background-color: #ffffff;
     vertical-align: middle;
+
+    &:first-child {
+      border-left: 1px solid #e6dfd4;
+    }
   }
 
   tbody tr {
@@ -1385,8 +1392,12 @@ onMounted(() => {
       background-color: #faf7f2;
     }
 
-    &:last-child td {
-      border-bottom: none;
+    &:last-child td:first-child {
+      border-bottom-left-radius: 9px;
+    }
+
+    &:last-child td:last-child {
+      border-bottom-right-radius: 9px;
     }
   }
 

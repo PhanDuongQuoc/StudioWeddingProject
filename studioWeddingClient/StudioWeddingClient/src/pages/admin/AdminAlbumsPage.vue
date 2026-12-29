@@ -47,6 +47,7 @@
     <!-- TAB 1: ALBUMS TABLE -->
     <AdminDataTableShell
       v-if="activeTab === 'albums'"
+      :framed="false"
       v-model:search="filters.search"
       search-placeholder="Tìm tiêu đề Album, slug hoặc danh mục..."
       :is-loading="isLoading"
@@ -857,18 +858,28 @@ onMounted(() => {
 <style scoped lang="scss">
 .admin-cms-page {
   width: 100%;
+  height: calc(100vh - 102px);
+  min-height: 460px;
   background: #ffffff;
+  border: 1px solid #dfd8cd;
+  border-radius: 14px;
+  padding: 16px 18px 12px;
+  box-shadow: 0 4px 20px rgba(24, 35, 34, 0.045);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .cms-tabs-bar {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e6e8ec;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #efeae2;
 }
 
 .cms-tabs {
@@ -892,14 +903,14 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.active {
     background: #fdf3f3;
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
   }
 }
@@ -909,9 +920,9 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.83rem;
   font-weight: 600;
@@ -919,7 +930,7 @@ onMounted(() => {
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 
   &:disabled {
@@ -934,8 +945,8 @@ onMounted(() => {
   gap: 6px;
   padding: 8px 14px;
   background: #ffffff;
-  color: #9b1d20;
-  border: 1px solid #9b1d20;
+  color: #B82948;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1007,14 +1018,14 @@ onMounted(() => {
   padding: 4px 10px;
   border: 1px solid #e5d5d6;
   background: #fdf6f6;
-  color: #9b1d20;
+  color: #B82948;
   border-radius: 99px;
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover {
-    background: #9b1d20;
+    background: #B82948;
     color: #ffffff;
   }
 }
@@ -1060,17 +1071,17 @@ onMounted(() => {
   gap: 5px;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.primary {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
 
     &:hover {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
     }
   }
@@ -1083,33 +1094,73 @@ onMounted(() => {
 }
 
 .categories-panel {
+  flex: 1;
+  min-height: 0;
   background: #ffffff;
-  border: 1px solid #e6e8ec;
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 
   .cat-table-wrap {
-    overflow-x: auto;
+    flex: 1;
+    overflow: auto;
+    border-radius: 10px;
   }
 
   .vp-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
 
     th {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 12px 14px;
+      letter-spacing: 0.5px;
+      padding: 13px 14px;
       text-align: left;
+      white-space: nowrap;
+      border-top: 1px solid #9E223D;
+      border-bottom: 1px solid #9E223D;
+      border-right: 1px solid rgba(255, 255, 255, 0.24);
+
+      &:first-child {
+        border-left: 1px solid #9E223D;
+        border-top-left-radius: 10px;
+      }
+
+      &:last-child {
+        border-right: 1px solid #9E223D;
+        border-top-right-radius: 10px;
+      }
     }
 
     td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #eef0f4;
-      font-size: 0.84rem;
+      padding: 13px 14px;
+      border-right: 1px solid #e6dfd4;
+      border-bottom: 1px solid #e6dfd4;
+      background: #ffffff;
+      font-size: 0.85rem;
+
+      &:first-child {
+        border-left: 1px solid #e6dfd4;
+      }
+    }
+
+    tbody tr {
+      &:hover td {
+        background-color: #faf7f2;
+      }
+
+      &:last-child td:first-child {
+        border-bottom-left-radius: 10px;
+      }
+
+      &:last-child td:last-child {
+        border-bottom-right-radius: 10px;
+      }
     }
   }
 }
@@ -1177,7 +1228,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -1185,16 +1236,30 @@ onMounted(() => {
 .cms-input {
   width: 100%;
   padding: 9px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  border: 1px solid #dfd9cf;
+  border-radius: 8px;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
   color: #1c1b18;
   background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
+    border-color: #B82948;
+    box-shadow: 0 0 0 3px rgba(184, 41, 72, 0.08);
   }
+}
+
+select.cms-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%236B655D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
 }
 
 .toggle-row {
@@ -1212,7 +1277,7 @@ onMounted(() => {
   cursor: pointer;
 
   input {
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 }
 
@@ -1254,7 +1319,7 @@ onMounted(() => {
     display: block;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
-    color: #9b1d20;
+    color: #B82948;
     font-weight: 600;
   }
 
@@ -1344,7 +1409,7 @@ onMounted(() => {
       right: 8px;
       padding: 2px 8px;
       border-radius: 4px;
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
       font-size: 0.7rem;
       font-weight: 600;
@@ -1393,7 +1458,7 @@ onMounted(() => {
         cursor: pointer;
 
         input {
-          accent-color: #9b1d20;
+          accent-color: #B82948;
         }
       }
     }
@@ -1415,8 +1480,8 @@ onMounted(() => {
         cursor: pointer;
 
         &:hover:not(:disabled) {
-          border-color: #9b1d20;
-          color: #9b1d20;
+          border-color: #B82948;
+          color: #B82948;
         }
 
         &:disabled {
@@ -1430,12 +1495,12 @@ onMounted(() => {
         padding: 5px 9px;
         border: 1px solid #f3d0d1;
         background: #fdf3f3;
-        color: #9b1d20;
+        color: #B82948;
         border-radius: 5px;
         cursor: pointer;
 
         &:hover {
-          background: #9b1d20;
+          background: #B82948;
           color: #ffffff;
         }
       }

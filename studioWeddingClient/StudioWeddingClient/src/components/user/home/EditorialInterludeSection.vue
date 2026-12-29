@@ -1,33 +1,31 @@
 <template>
   <section class="story-interlude" aria-label="Triết lý nghệ thuật Hỷ Sự Studio">
-    <div class="studio-container interlude-grid">
-      <div class="interlude-text">
-        <blockquote class="interlude-quote font-serif">
-          “Một tấm ảnh cưới đẹp không nằm ở sự cầu kỳ, mà ở ánh mắt hai người nhìn nhau giữa khoảng sáng vàng năm ấy.”
-        </blockquote>
+    <div class="studio-container">
+      <div class="interlude-card">
+        <div class="interlude-text">
+          <span class="script-kicker">Triết lý Hỷ Sự...</span>
+          <blockquote class="interlude-quote font-serif">
+            “Một tấm ảnh cưới đẹp không nằm ở sự cầu kỳ, mà ở ánh mắt hai người nhìn nhau trong khoảnh khắc trọn vẹn nhất.”
+          </blockquote>
 
-        <p class="interlude-body">
-          Tại Hỷ Sự Studio, chúng tôi chọn nhịp chụp chậm rãi như những cuộn phim nhựa 35mm cuối thập niên 90 — giữ trọn sắc áo dài son đỏ, nếp lụa cổ điển và những cái nắm tay mộc mạc không diễn xuất.
-        </p>
+          <p class="interlude-body">
+            Chúng tôi chọn nhịp chụp chậm rãi và ánh sáng mềm mại, lưu giữ nét duyên tự nhiên, nếp lụa tinh tế và những cái nắm tay chân thật không diễn xuất.
+          </p>
 
-        <router-link to="/gioi-thieu" class="interlude-link">
-          Đọc câu chuyện Hỷ Sự Studio
-        </router-link>
-      </div>
+          <router-link to="/gioi-thieu" class="btn-vintage-outline interlude-pill">
+            Đọc câu chuyện Hỷ Sự Studio
+          </router-link>
+        </div>
 
-      <figure class="interlude-frame">
-        <div class="frame-photo-wrap">
+        <figure class="interlude-frame">
           <img
             src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop"
-            alt="Khoảnh khắc cưới phong cách Sài Gòn thập niên 90"
+            alt="Khoảnh khắc cưới tinh tế tại Hỷ Sự Studio"
             class="frame-photo film-photo"
             loading="lazy"
           />
-        </div>
-        <figcaption class="frame-caption font-serif">
-          Sài Gòn &amp; Hương Cảng — Lưu trữ ảnh phim từ 1996
-        </figcaption>
-      </figure>
+        </figure>
+      </div>
     </div>
   </section>
 </template>
@@ -37,83 +35,64 @@
 
 <style lang="scss" scoped>
 .story-interlude {
-  padding: clamp(64px, 8vw, 112px) 0;
-  background-color: var(--color-paper);
-  border-bottom: 1px solid var(--color-border-light);
+  padding: clamp(32px, 5vw, 56px) 0;
 }
 
-.interlude-grid {
+.interlude-card {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: 1.3fr 0.85fr;
+  gap: clamp(24px, 5vw, 64px);
   align-items: center;
+  padding: clamp(28px, 4.5vw, 52px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
   }
 }
 
 .interlude-quote {
-  margin: 0 0 24px;
-  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  margin: 0 0 16px;
+  font-size: clamp(1.55rem, 2.7vw, 2.3rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.24;
+  line-height: 1.28;
   color: var(--color-ink);
-  max-width: 24ch;
 }
 
 .interlude-body {
-  margin: 0 0 28px;
-  font-size: 0.98rem;
-  line-height: 1.75;
+  margin: 0 0 24px;
+  font-size: 0.92rem;
+  line-height: 1.7;
   color: var(--color-ink-soft);
-  font-weight: 300;
-  max-width: 54ch;
+  max-width: 52ch;
 }
 
-.interlude-link {
-  display: inline-block;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--color-burgundy);
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--color-burgundy);
-
-  &:hover {
-    color: var(--color-burgundy-dark);
-    border-bottom-color: var(--color-burgundy-dark);
-  }
+.interlude-pill {
+  padding: 10px 22px;
+  font-size: 0.86rem;
 }
 
 .interlude-frame {
   margin: 0;
-}
-
-.frame-photo-wrap {
-  padding: 12px;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .frame-photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
   display: block;
 
   @media (max-width: 900px) {
     aspect-ratio: 16 / 10;
   }
-}
-
-.frame-caption {
-  margin-top: 12px;
-  font-size: 0.92rem;
-  font-style: italic;
-  color: var(--color-muted);
-  text-align: right;
 }
 </style>

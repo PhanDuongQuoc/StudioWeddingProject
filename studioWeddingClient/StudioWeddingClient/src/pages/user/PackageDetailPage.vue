@@ -471,14 +471,13 @@ watch(
 <style scoped lang="scss">
 .package-detail-page {
   min-height: 80vh;
-  background-color: var(--color-paper);
+  background: transparent;
   color: var(--color-ink);
 }
 
 .page-breadcrumb-bar {
-  background-color: var(--color-paper-light);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 13px 0;
+  background: transparent;
+  padding: 14px 0 6px;
 
   .breadcrumb-inner {
     display: flex;
@@ -528,9 +527,11 @@ watch(
 
 .hero-poster {
   margin: 0;
-  padding: 14px;
-  background-color: var(--color-paper-light);
-  border: 1px solid var(--color-border);
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
 
   .poster-image-box {
     position: relative;

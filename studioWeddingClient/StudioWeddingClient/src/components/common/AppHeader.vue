@@ -1,44 +1,47 @@
 <template>
   <header class="app-header">
-    <div class="studio-container header-inner">
-      <!-- Brand Signature -->
-      <router-link to="/trang-chu" class="brand-logo" @click="mobileMenuOpen = false">
-        <svg class="flower-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.75" />
-          <path
-            d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
-            fill="#F7F3EB"
-          />
-          <path
-            d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
-            fill="#F7F3EB"
-          />
-          <path
-            d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
-            fill="#F7F3EB"
-          />
-          <path
-            d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
-            fill="#F7F3EB"
-          />
-          <circle cx="12" cy="12" r="2.2" fill="#9B1D20" stroke="#F7F3EB" stroke-width="0.6" />
-        </svg>
-        <span class="brand-name font-serif">Hỷ Sự Studio</span>
-      </router-link>
+    <div class="studio-container header-outer">
+      <div class="header-pill-shell">
+        <!-- Brand Signature -->
+        <router-link to="/trang-chu" class="brand-logo" @click="mobileMenuOpen = false">
+          <svg class="flower-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#B82948" stroke="#FAF6F4" stroke-width="0.75" />
+            <path
+              d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
+              fill="#FAF6F4"
+            />
+            <path
+              d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
+              fill="#FAF6F4"
+            />
+            <path
+              d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
+              fill="#FAF6F4"
+            />
+            <path
+              d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
+              fill="#FAF6F4"
+            />
+            <circle cx="12" cy="12" r="2.2" fill="#B82948" stroke="#FAF6F4" stroke-width="0.6" />
+          </svg>
+          <span class="brand-name font-serif">Hỷ Sự Studio</span>
+        </router-link>
 
-      <!-- Desktop Navigation -->
-      <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <router-link to="/trang-chu" class="nav-link" active-class="active">Trang chủ</router-link>
-        <router-link to="/gioi-thieu" class="nav-link" active-class="active">Giới thiệu</router-link>
-        <router-link to="/album" class="nav-link" active-class="active">Album</router-link>
-        <router-link to="/dich-vu" class="nav-link" active-class="active">Dịch vụ</router-link>
-        <router-link to="/goi-cuoi" class="nav-link" active-class="active">Gói cưới</router-link>
-        <router-link to="/tra-cuu" class="nav-link" active-class="active">Tra cứu đơn</router-link>
-        <router-link to="/lien-he" class="nav-link" active-class="active">Liên hệ</router-link>
-      </nav>
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="Điều hướng chính">
+          <router-link to="/trang-chu" class="nav-link" active-class="active">Trang chủ</router-link>
+          <router-link to="/gioi-thieu" class="nav-link" active-class="active">Giới thiệu</router-link>
+          <router-link to="/album" class="nav-link" active-class="active">Album</router-link>
+          <router-link to="/video-cuoi" class="nav-link" active-class="active">Video cưới</router-link>
+          <router-link to="/dich-vu" class="nav-link" active-class="active">Dịch vụ</router-link>
+          <router-link to="/goi-cuoi" class="nav-link" active-class="active">Gói cưới</router-link>
+          <router-link to="/mau-thiep-cuoi" class="nav-link" active-class="active">Thiệp cưới</router-link>
+          <router-link to="/tra-cuu" class="nav-link" active-class="active">Tra cứu đơn</router-link>
+          <router-link to="/lien-he" class="nav-link" active-class="active">Liên hệ</router-link>
+        </nav>
 
-      <!-- Utility Actions -->
-      <div class="header-right">
+        <!-- Utility Actions -->
+        <div class="header-right">
         <router-link to="/dat-lich" class="cart-icon-btn" aria-label="Giỏ đặt lịch cưới" title="Giỏ đặt lịch cưới">
           <i class="fa-solid fa-bag-shopping"></i>
           <span v-if="cartStore.totalQuantity > 0" class="cart-badge">{{ cartStore.totalQuantity }}</span>
@@ -65,6 +68,12 @@
                   <q-icon name="fa-regular fa-calendar-check" size="15px" />
                 </q-item-section>
                 <q-item-section>Lịch đặt của tôi</q-item-section>
+              </q-item>
+              <q-item clickable v-close-popup to="/thiep-cuoi-cua-toi">
+                <q-item-section avatar>
+                  <q-icon name="fa-regular fa-envelope-open" size="15px" />
+                </q-item-section>
+                <q-item-section>Thiệp cưới của tôi</q-item-section>
               </q-item>
               <q-item clickable v-close-popup v-if="authStore.isAdminOrStaff" to="/quan-tri-hy-su-studio">
                 <q-item-section avatar>
@@ -98,87 +107,177 @@
           <i class="fa-solid" :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
         </button>
       </div>
+      </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <transition name="drawer-slide">
-      <div v-if="mobileMenuOpen" class="mobile-nav-drawer">
-        <nav class="mobile-links-list" aria-label="Điều hướng di động">
-          <router-link to="/trang-chu" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Trang chủ</span>
-          </router-link>
-          <router-link to="/gioi-thieu" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Giới thiệu</span>
-          </router-link>
-          <router-link to="/album" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Album ảnh</span>
-          </router-link>
-          <router-link to="/dich-vu" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Dịch vụ</span>
-          </router-link>
-          <router-link to="/goi-cuoi" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Gói cưới</span>
-          </router-link>
-          <router-link to="/dat-lich" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Giỏ đặt lịch ({{ cartStore.totalQuantity }})</span>
-          </router-link>
-          <router-link to="/tra-cuu" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Tra cứu đơn đặt</span>
-          </router-link>
-          <router-link to="/lien-he" class="mobile-nav-link font-serif" @click="mobileMenuOpen = false">
-            <span>Liên hệ tư vấn</span>
-          </router-link>
-        </nav>
+    <!-- Left-Edge Off-Canvas Drawer for Mobile & iPad -->
+    <Teleport to="body">
+      <transition name="backdrop-fade">
+        <div
+          v-if="mobileMenuOpen"
+          class="mobile-drawer-backdrop"
+          aria-hidden="true"
+          @click="mobileMenuOpen = false"
+        ></div>
+      </transition>
 
-        <div class="mobile-drawer-footer">
-          <router-link
-            v-if="!authStore.isAuthenticated"
-            to="/dang-nhap"
-            class="btn-vintage full-width auth-btn-mobile"
-            @click="mobileMenuOpen = false"
-          >
-            Đăng nhập / Đăng ký
-          </router-link>
-
-          <div v-else class="mobile-logged-box">
-            <div class="logged-user-info">
-              <span class="logged-avatar">{{ userInitials }}</span>
-              <div class="logged-name-group">
-                <span class="logged-title">Đang đăng nhập</span>
-                <span class="logged-name">{{ authStore.currentUser?.fullName || authStore.currentUser?.username }}</span>
+      <transition name="drawer-left-slide">
+        <aside
+          v-if="mobileMenuOpen"
+          class="mobile-left-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Trình đơn điều hướng"
+        >
+          <!-- Drawer Darkroom Brand Header -->
+          <div class="drawer-head">
+            <router-link to="/trang-chu" class="drawer-brand" @click="mobileMenuOpen = false">
+              <svg class="flower-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#B82948" stroke="#FAF6F4" stroke-width="0.75" />
+                <path
+                  d="M12 4C13 6.5 14.5 8.5 17 9C14.5 10.5 13 12.5 12 15C11 12.5 9.5 10.5 7 9C9.5 8.5 11 6.5 12 4Z"
+                  fill="#FAF6F4"
+                />
+                <path
+                  d="M20 12C17.5 13 15.5 14.5 15 17C13.5 14.5 11.5 13 9 12C11.5 11 13.5 9.5 15 7C15.5 9.5 17.5 11 20 12Z"
+                  fill="#FAF6F4"
+                />
+                <path
+                  d="M12 20C11 17.5 9.5 15.5 7 15C9.5 13.5 11 11.5 12 9C13 11.5 14.5 13.5 17 15C14.5 15.5 13 17.5 12 20Z"
+                  fill="#FAF6F4"
+                />
+                <path
+                  d="M4 12C6.5 11 8.5 9.5 9 7C10.5 9.5 12.5 11 15 12C12.5 13 10.5 14.5 9 17C8.5 14.5 6.5 13 4 12Z"
+                  fill="#FAF6F4"
+                />
+                <circle cx="12" cy="12" r="2.2" fill="#B82948" stroke="#FAF6F4" stroke-width="0.6" />
+              </svg>
+              <div class="drawer-brand-text">
+                <span class="drawer-brand-name font-serif">Hỷ Sự Studio</span>
+                <span class="drawer-brand-sub">SÀI GÒN · 1998</span>
               </div>
-            </div>
-
-            <div class="mobile-account-actions">
-              <router-link to="/tai-khoan" class="btn-vintage-outline mobile-act-btn" @click="mobileMenuOpen = false">
-                Tài khoản
-              </router-link>
-              <router-link to="/don-dat-cua-toi" class="btn-vintage-outline mobile-act-btn" @click="mobileMenuOpen = false">
-                Lịch đặt của tôi
-              </router-link>
-            </div>
-
-            <router-link
-              v-if="authStore.isAdminOrStaff"
-              to="/quan-tri-hy-su-studio"
-              class="btn-vintage-outline full-width mobile-act-btn"
-              @click="mobileMenuOpen = false"
-            >
-              Trang quản trị
             </router-link>
 
-            <button type="button" class="btn-logout-mobile" @click="handleLogout">
-              Đăng xuất
+            <button
+              type="button"
+              class="drawer-close-btn"
+              aria-label="Đóng trình đơn"
+              @click="mobileMenuOpen = false"
+            >
+              <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
-        </div>
-      </div>
-    </transition>
+
+          <!-- Scrollable Editorial Links -->
+          <nav class="drawer-links-scroll" aria-label="Điều hướng di động">
+            <router-link to="/trang-chu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">01</span>
+              <span class="link-txt font-serif">Trang chủ</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/gioi-thieu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">02</span>
+              <span class="link-txt font-serif">Giới thiệu</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/album" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">03</span>
+              <span class="link-txt font-serif">Album ảnh</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/video-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">04</span>
+              <span class="link-txt font-serif">Video cưới</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/dich-vu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">05</span>
+              <span class="link-txt font-serif">Dịch vụ</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/goi-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">06</span>
+              <span class="link-txt font-serif">Gói cưới</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/mau-thiep-cuoi" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">07</span>
+              <span class="link-txt font-serif">Thiệp cưới online</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/dat-lich" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">08</span>
+              <span class="link-txt font-serif">Giỏ đặt lịch</span>
+              <span v-if="cartStore.totalQuantity > 0" class="drawer-cart-pill">{{ cartStore.totalQuantity }}</span>
+              <i v-else class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/tra-cuu" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">09</span>
+              <span class="link-txt font-serif">Tra cứu đơn đặt</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+            <router-link to="/lien-he" class="drawer-nav-link" active-class="active" @click="mobileMenuOpen = false">
+              <span class="link-idx">10</span>
+              <span class="link-txt font-serif">Liên hệ tư vấn</span>
+              <i class="fa-solid fa-chevron-right link-arrow"></i>
+            </router-link>
+          </nav>
+
+          <!-- Pinned Bottom Account Footer -->
+          <div class="drawer-footer">
+            <router-link
+              v-if="!authStore.isAuthenticated"
+              to="/dang-nhap"
+              class="btn-vintage full-width auth-btn-mobile"
+              @click="mobileMenuOpen = false"
+            >
+              Đăng nhập / Đăng ký
+            </router-link>
+
+            <div v-else class="mobile-logged-box">
+              <div class="logged-user-info">
+                <span class="logged-avatar">{{ userInitials }}</span>
+                <div class="logged-name-group">
+                  <span class="logged-title">Đang đăng nhập</span>
+                  <span class="logged-name">{{ authStore.currentUser?.fullName || authStore.currentUser?.username }}</span>
+                </div>
+              </div>
+
+              <div class="mobile-account-actions">
+                <router-link to="/tai-khoan" class="drawer-act-btn" @click="mobileMenuOpen = false">
+                  <i class="fa-regular fa-id-card"></i>
+                  <span>Tài khoản</span>
+                </router-link>
+                <router-link to="/don-dat-cua-toi" class="drawer-act-btn" @click="mobileMenuOpen = false">
+                  <i class="fa-regular fa-calendar-check"></i>
+                  <span>Lịch đặt</span>
+                </router-link>
+              </div>
+
+              <router-link
+                v-if="authStore.isAdminOrStaff"
+                to="/quan-tri-hy-su-studio"
+                class="drawer-act-btn admin-link"
+                @click="mobileMenuOpen = false"
+              >
+                <i class="fa-solid fa-gauge"></i>
+                <span>Trang quản trị</span>
+              </router-link>
+
+              <button type="button" class="btn-logout-mobile" @click="handleLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Đăng xuất</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </transition>
+    </Teleport>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
 import { useBookingCartStore } from '@/stores/bookingCartStore'
@@ -193,6 +292,25 @@ const mobileMenuOpen = ref(false)
 const userInitials = computed(() => {
   const name = authStore.currentUser?.fullName || authStore.currentUser?.username || 'U'
   return name.charAt(0).toUpperCase()
+})
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && mobileMenuOpen.value) {
+    mobileMenuOpen.value = false
+  }
+}
+
+watch(mobileMenuOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.body.style.overflow = ''
 })
 
 async function handleLogout() {
@@ -210,30 +328,44 @@ async function handleLogout() {
 
 <style lang="scss" scoped>
 .app-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
-  background-color: rgba(247, 243, 235, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border-light);
-  height: var(--header-height);
-  display: flex;
-  align-items: center;
+  padding: 12px 0 6px;
+  width: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.header-outer {
   width: 100%;
 }
 
-.header-inner {
+.header-pill-shell {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
+  padding: 10px 22px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(235, 224, 226, 0.9);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pill);
+
+  @media (max-width: 768px) {
+    padding: 9px 14px;
+  }
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: var(--color-ink);
   flex-shrink: 0;
 
@@ -242,9 +374,9 @@ async function handleLogout() {
   }
 
   .brand-name {
-    font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     color: var(--color-ink);
     white-space: nowrap;
   }
@@ -253,33 +385,42 @@ async function handleLogout() {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.2vw, 32px);
+  gap: clamp(14px, 1.65vw, 24px);
 
-  @media (max-width: 980px) {
+  @media (max-width: 1080px) {
     display: none;
   }
 
   .nav-link {
-    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
     font-weight: 400;
     color: var(--color-ink-soft);
     position: relative;
-    padding: 8px 0;
+    padding: 7px 0;
     white-space: nowrap;
     transition: color 0.2s ease;
     outline: none;
 
+    .nav-home-ico {
+      font-size: 0.78rem;
+      opacity: 0.82;
+    }
+
     &::after {
       content: '';
       position: absolute;
-      bottom: 2px;
+      bottom: 1px;
       left: 0;
       width: 100%;
-      height: 1px;
+      height: 2px;
+      border-radius: 2px;
       background-color: var(--color-burgundy);
       transform: scaleX(0);
       transform-origin: right;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     &:focus {
@@ -302,7 +443,7 @@ async function handleLogout() {
     }
 
     &.active {
-      font-weight: 500;
+      font-weight: 600;
     }
 
     &:hover::after,
@@ -316,11 +457,11 @@ async function handleLogout() {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
 
   .desktop-only {
-    @media (max-width: 980px) {
+    @media (max-width: 1080px) {
       display: none !important;
     }
   }
@@ -328,27 +469,31 @@ async function handleLogout() {
   .cart-icon-btn {
     position: relative;
     color: var(--color-ink-soft);
-    padding: 6px 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
-    font-size: 1.02rem;
-    transition: color 0.2s ease;
+    justify-content: center;
+    font-size: 0.96rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
 
     &:hover {
       color: var(--color-burgundy);
+      background-color: var(--color-blush-soft);
     }
 
     .cart-badge {
       position: absolute;
-      top: 0;
-      right: -1px;
+      top: 1px;
+      right: 1px;
       min-width: 17px;
       height: 17px;
       padding: 0 4px;
       border-radius: 99px;
       background-color: var(--color-burgundy);
-      color: #F7F3EB;
-      font-size: 0.66rem;
+      color: #FFFFFF;
+      font-size: 0.65rem;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -359,18 +504,19 @@ async function handleLogout() {
   .header-auth-btn {
     display: inline-flex;
     align-items: center;
-    font-size: 0.86rem;
+    font-size: 0.83rem;
     font-weight: 500;
-    color: #F7F3EB;
+    color: #FFFFFF;
     background-color: var(--color-burgundy);
     padding: 8px 18px;
-    border-radius: var(--radius-xs);
+    border-radius: 999px;
     border: 1px solid var(--color-burgundy);
+    box-shadow: 0 6px 16px rgba(184, 41, 72, 0.2);
     transition: background-color 0.2s ease;
 
     &:hover {
       background-color: var(--color-burgundy-dark);
-      color: #F7F3EB;
+      color: #FFFFFF;
     }
   }
 
@@ -379,32 +525,32 @@ async function handleLogout() {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 3px 10px 3px 3px;
-      background-color: var(--color-paper-light);
+      padding: 3px 12px 3px 3px;
+      background-color: #FAF6F7;
       border: 1px solid var(--color-border);
       border-radius: 99px;
       color: var(--color-ink);
 
-      @media (max-width: 980px) {
+      @media (max-width: 1080px) {
         padding: 2px;
         border-radius: 50%;
       }
 
       .user-avatar {
-        width: 26px;
-        height: 26px;
+        width: 28px;
+        height: 28px;
         background-color: var(--color-burgundy);
-        color: #F7F3EB;
+        color: #FFFFFF;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         font-weight: 600;
       }
 
       .user-name {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-weight: 500;
         max-width: 112px;
         white-space: nowrap;
@@ -416,16 +562,16 @@ async function handleLogout() {
 
   .mobile-menu-btn {
     display: none;
-    background: transparent;
+    background: #FAF6F7;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-xs);
+    border-radius: 50%;
     cursor: pointer;
     color: var(--color-ink);
     width: 38px;
     height: 38px;
-    font-size: 1.05rem;
+    font-size: 1rem;
 
-    @media (max-width: 980px) {
+    @media (max-width: 1080px) {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -433,84 +579,241 @@ async function handleLogout() {
   }
 }
 
-.mobile-nav-drawer {
-  position: absolute;
-  top: var(--header-height);
+// Left-Edge Slide-In Off-Canvas Drawer (Mobile & iPad)
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  background-color: rgba(17, 34, 32, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.mobile-left-drawer {
+  position: fixed;
+  top: 0;
   left: 0;
-  width: 100%;
+  bottom: 0;
+  z-index: 2500;
+  width: min(332px, 84vw);
+  height: 100dvh;
   background-color: var(--color-paper);
-  border-bottom: 1px solid var(--color-border);
-  padding: 18px 24px 28px;
+  border-right: 1px solid var(--color-border);
+  box-shadow: 16px 0 44px rgba(17, 34, 32, 0.24);
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  box-shadow: 0 18px 40px rgba(17, 34, 32, 0.12);
-  max-height: calc(100vh - var(--header-height));
-  overflow-y: auto;
+  overflow: hidden;
+}
 
-  .mobile-links-list {
-    display: flex;
-    flex-direction: column;
-  }
+.drawer-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-border-light);
 
-  .mobile-nav-link {
-    font-size: 1.3rem;
-    font-weight: 500;
-    color: var(--color-ink);
-    padding: 12px 0;
-    border-bottom: 1px solid var(--color-border-light);
+  .drawer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
 
-    &:hover {
-      color: var(--color-burgundy);
+    .drawer-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+
+      .drawer-brand-name {
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--color-ink);
+        letter-spacing: 0.01em;
+      }
+
+      .drawer-brand-sub {
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+        color: var(--color-burgundy);
+        margin-top: 3px;
+      }
     }
   }
+
+  .drawer-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-blush-soft);
+    color: var(--color-burgundy);
+    font-size: 0.96rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-burgundy);
+      border-color: var(--color-burgundy);
+      color: #FFFFFF;
+    }
+  }
+}
+
+.drawer-links-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+
+  .drawer-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .link-idx {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+      font-weight: 500;
+      width: 22px;
+    }
+
+    .link-txt {
+      flex: 1;
+      font-size: 1.24rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .link-arrow {
+      font-size: 0.7rem;
+      color: var(--color-border-dark);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-cart-pill {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 99px;
+      background-color: var(--color-burgundy);
+      color: #F7F3EB;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &:hover {
+      background-color: var(--color-paper-silk);
+      color: var(--color-burgundy);
+
+      .link-arrow {
+        color: var(--color-burgundy);
+        transform: translateX(3px);
+      }
+    }
+
+    &.active {
+      background-color: #FDF3F3;
+      color: var(--color-burgundy);
+      padding-left: 24px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 3px;
+        background-color: var(--color-burgundy);
+      }
+
+      .link-idx,
+      .link-arrow {
+        color: var(--color-burgundy);
+      }
+    }
+  }
+}
+
+.drawer-footer {
+  flex-shrink: 0;
+  padding: 16px 18px 20px;
+  background-color: var(--color-paper-silk);
+  border-top: 1px solid var(--color-border);
 
   .auth-btn-mobile {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 12px;
-    font-size: 0.94rem;
+    font-size: 0.9rem;
   }
 
   .mobile-logged-box {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
 
     .logged-user-info {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      background-color: var(--color-paper-silk);
+      gap: 11px;
+      padding: 9px 11px;
+      background-color: var(--color-paper-light);
       border: 1px solid var(--color-border-light);
 
       .logged-avatar {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         background-color: var(--color-burgundy);
         color: #F7F3EB;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 0.88rem;
         font-weight: 600;
+        flex-shrink: 0;
       }
 
       .logged-name-group {
         display: flex;
         flex-direction: column;
+        min-width: 0;
 
         .logged-title {
-          font-size: 0.72rem;
+          font-size: 0.68rem;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
           color: var(--color-muted);
         }
 
         .logged-name {
-          font-size: 0.9rem;
+          font-size: 0.88rem;
           font-weight: 600;
           color: var(--color-ink);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
     }
@@ -518,37 +821,83 @@ async function handleLogout() {
     .mobile-account-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .mobile-act-btn {
-      display: flex;
+    .drawer-act-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 12px;
-      font-size: 0.86rem;
+      gap: 7px;
+      padding: 8px 10px;
+      background-color: var(--color-paper-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xs);
+      color: var(--color-ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: var(--color-burgundy);
+        color: var(--color-burgundy);
+      }
+
+      &.admin-link {
+        width: 100%;
+        background-color: var(--color-burgundy);
+        border-color: var(--color-burgundy);
+        color: #FFFFFF;
+        border-radius: 999px;
+
+        &:hover {
+          background-color: var(--color-burgundy-dark);
+          color: #FFFFFF;
+        }
+      }
     }
 
     .btn-logout-mobile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       background: transparent;
       border: 1px solid rgba(155, 29, 32, 0.35);
       color: var(--color-burgundy);
-      padding: 10px;
+      padding: 8px 10px;
       border-radius: var(--radius-xs);
-      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgba(155, 29, 32, 0.08);
+      }
     }
   }
 }
 
-.drawer-slide-enter-active,
-.drawer-slide-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+.backdrop-fade-enter-active,
+.backdrop-fade-leave-active {
+  transition: opacity 0.26s ease;
 }
 
-.drawer-slide-enter-from,
-.drawer-slide-leave-to {
+.backdrop-fade-enter-from,
+.backdrop-fade-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+}
+
+.drawer-left-slide-enter-active,
+.drawer-left-slide-leave-active {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-left-slide-enter-from,
+.drawer-left-slide-leave-to {
+  transform: translateX(-100%);
 }
 </style>

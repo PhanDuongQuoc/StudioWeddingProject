@@ -2,6 +2,7 @@
   <section v-if="reviewList.length > 0" class="reviews-section">
     <div class="studio-container">
       <SectionTitle
+        tag="Yêu thương gửi lại..."
         title="Lời nhắn từ những cặp đôi"
         subtitle="Những chia sẻ chân thành sau ngày nhận cuốn album đầu tiên của gia đình nhỏ."
         align="center"
@@ -57,16 +58,19 @@ const secondaryReviews = computed(() => reviewList.value.slice(1))
 
 <style lang="scss" scoped>
 .reviews-section {
-  padding: clamp(72px, 9vw, 120px) 0;
-  background-color: var(--color-paper);
+  padding: clamp(44px, 6vw, 76px) 0;
+  background: transparent;
 }
 
 .lead-letter {
-  max-width: 780px;
-  margin: 0 auto clamp(44px, 6vw, 68px);
-  padding: clamp(28px, 4vw, 44px) 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  max-width: 820px;
+  margin: 0 auto 32px;
+  padding: clamp(28px, 4vw, 44px);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
   text-align: center;
 }
 

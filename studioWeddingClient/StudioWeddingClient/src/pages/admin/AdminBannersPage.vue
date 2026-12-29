@@ -1,16 +1,5 @@
 <template>
   <div class="admin-cms-page">
-    <div class="cms-top-bar">
-      <div>
-        <h2 class="cms-heading font-serif">Banner &amp; Ảnh Hero Trang Chủ</h2>
-        <p class="cms-sub">Quản lý các khối Banner hiển thị trên trang khách hàng và bộ ảnh desktop/mobile đi kèm.</p>
-      </div>
-      <button type="button" class="btn-primary-cms" @click="openBannerDialog(null)">
-        <i class="fa-solid fa-plus"></i>
-        <span>Tạo Banner Mới</span>
-      </button>
-    </div>
-
     <AdminDataTableShell
       v-model:search="filters.search"
       search-placeholder="Tìm tiêu đề hoặc mô tả Banner..."
@@ -28,6 +17,19 @@
       @update:page="changePage"
       @update:page-size="changePageSize"
     >
+      <template #header>
+        <div class="cms-top-bar">
+          <div>
+            <h2 class="cms-heading font-serif">Banner &amp; Ảnh Hero Trang Chủ</h2>
+            <p class="cms-sub">Quản lý các khối Banner hiển thị trên trang khách hàng và bộ ảnh desktop/mobile đi kèm.</p>
+          </div>
+          <button type="button" class="btn-primary-cms" @click="openBannerDialog(null)">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tạo Banner Mới</span>
+          </button>
+        </div>
+      </template>
+
       <template #filters>
         <select v-model="filters.status" class="pill-filter" @change="applyFilters">
           <option value="ALL">Tất cả trạng thái</option>
@@ -453,7 +455,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 
   .cms-heading {
     margin: 0;
@@ -474,16 +476,16 @@ onMounted(() => {
   align-items: center;
   gap: 7px;
   padding: 8px 16px;
-  background: #9b1d20;
+  background: #B82948;
   color: #ffffff;
-  border: 1px solid #9b1d20;
+  border: 1px solid #B82948;
   border-radius: 6px;
   font-size: 0.83rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: #7a1417;
+    background: #941E38;
   }
 
   &:disabled {
@@ -531,14 +533,14 @@ onMounted(() => {
   padding: 4px 10px;
   border: 1px solid #e5d5d6;
   background: #fdf6f6;
-  color: #9b1d20;
+  color: #B82948;
   border-radius: 99px;
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
 
   &:hover {
-    background: #9b1d20;
+    background: #B82948;
     color: #ffffff;
   }
 }
@@ -579,17 +581,17 @@ onMounted(() => {
   gap: 5px;
 
   &:hover {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
   }
 
   &.primary {
-    border-color: #9b1d20;
-    color: #9b1d20;
+    border-color: #B82948;
+    color: #B82948;
     font-weight: 600;
 
     &:hover {
-      background: #9b1d20;
+      background: #B82948;
       color: #ffffff;
     }
   }
@@ -624,7 +626,7 @@ onMounted(() => {
       display: block;
       font-size: 0.68rem;
       letter-spacing: 0.14em;
-      color: #9b1d20;
+      color: #B82948;
       font-weight: 600;
     }
 
@@ -663,7 +665,7 @@ onMounted(() => {
     color: #374151;
 
     .req {
-      color: #9b1d20;
+      color: #B82948;
     }
   }
 }
@@ -678,7 +680,7 @@ onMounted(() => {
 
   &:focus {
     outline: none;
-    border-color: #9b1d20;
+    border-color: #B82948;
   }
 }
 
@@ -691,7 +693,7 @@ onMounted(() => {
   cursor: pointer;
 
   input {
-    accent-color: #9b1d20;
+    accent-color: #B82948;
   }
 }
 

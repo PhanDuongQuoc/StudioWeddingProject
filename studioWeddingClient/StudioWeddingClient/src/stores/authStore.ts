@@ -123,6 +123,13 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
+    syncRolesAndPermissions(roles: string[], permissions: string[]) {
+      this.roles = roles || []
+      this.permissions = permissions || []
+      localStorage.setItem('auth_roles', JSON.stringify(this.roles))
+      localStorage.setItem('auth_permissions', JSON.stringify(this.permissions))
+    },
+
     logout() {
       this.token = null
       this.user = null
