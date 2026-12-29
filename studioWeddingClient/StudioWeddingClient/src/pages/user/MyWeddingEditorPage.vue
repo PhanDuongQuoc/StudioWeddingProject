@@ -1318,6 +1318,13 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+
+  @media (max-width: 600px) {
+    padding-top: 8px;
+    padding-bottom: 36px;
+    gap: 12px;
+  }
 }
 
 /* ==================== TOP COMMAND BAR ==================== */
@@ -1327,6 +1334,12 @@ onMounted(async () => {
   border: 1px solid var(--color-border-light);
   border-radius: 20px;
   box-shadow: var(--shadow-card);
+  max-width: 100%;
+  overflow: hidden;
+
+  @media (max-width: 600px) {
+    border-radius: 16px;
+  }
 }
 
 .atelier-topbar-inner {
@@ -1337,12 +1350,25 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    justify-content: space-between;
+    width: 100%;
+  }
 }
 
 .topbar-title-block {
@@ -1401,24 +1427,39 @@ onMounted(async () => {
   display: inline-flex;
   background-color: #F4EFE6;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: 10px;
   gap: 2px;
+  max-width: 100%;
+
+  @media (max-width: 768px) {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 }
 
 .atelier-tab {
   padding: 6px 13px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   font-size: 0.82rem;
   font-weight: 500;
   color: #686259;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
 
   &.active {
     background-color: #FFFFFF;
-    color: #1B1917;
+    color: #B82948;
+    font-weight: 600;
     box-shadow: 0 1px 3px rgba(27, 25, 23, 0.08);
   }
 
@@ -1426,12 +1467,30 @@ onMounted(async () => {
     opacity: 0.42;
     cursor: not-allowed;
   }
+
+  @media (max-width: 600px) {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    justify-content: space-between;
+
+    .btn-outline,
+    .btn-lacquer {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+  }
 }
 
 .hide-sm {
@@ -1541,6 +1600,7 @@ onMounted(async () => {
 /* ==================== SPLIT ATELIER EDITOR ==================== */
 .atelier-split {
   width: 100%;
+  max-width: 100%;
   display: grid;
   grid-template-columns: 440px minmax(0, 1fr);
   min-height: calc(100vh - var(--header-height) - 110px);
@@ -1551,11 +1611,18 @@ onMounted(async () => {
   background: rgba(255, 255, 255, 0.92);
 
   @media (max-width: 1080px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  @media (max-width: 600px) {
+    border-radius: 16px;
   }
 }
 
 .editor-rail {
+  min-width: 0;
+  max-width: 100%;
   background-color: #FFFFFF;
   border-right: 1px solid var(--color-border-light);
   display: flex;
@@ -1575,25 +1642,33 @@ onMounted(async () => {
 .step-pills {
   flex-shrink: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 10px 14px;
   background-color: #FAF8F4;
   border-bottom: 1px solid #EAE3D7;
+
+  @media (max-width: 600px) {
+    gap: 3px;
+    padding: 8px 8px;
+  }
 }
 
 .step-pill {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   padding: 8px 4px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: #6E675E;
   font-size: 0.72rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 
@@ -1606,15 +1681,33 @@ onMounted(async () => {
     color: #B82948;
     border-color: #E2D9CB;
   }
+
+  @media (max-width: 600px) {
+    padding: 7px 2px;
+    font-size: 0.66rem;
+    gap: 3px;
+
+    i {
+      font-size: 0.82rem;
+    }
+  }
 }
 
 .rail-body {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 20px 20px 24px;
+
+  @media (max-width: 600px) {
+    padding: 16px 14px 18px;
+    overflow-y: visible;
+  }
 }
 
 .step-panel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1647,8 +1740,12 @@ onMounted(async () => {
 
 .tpl-selector-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+
+  @media (max-width: 480px) {
+    gap: 6px;
+  }
 }
 
 .tpl-swatch-card {
@@ -1728,6 +1825,10 @@ onMounted(async () => {
   display: grid;
   grid-template-columns: 1.3fr 0.8fr 0.9fr;
   gap: 8px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .modern-field {
@@ -1811,8 +1912,12 @@ textarea {
 
 .gallery-grid-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .thumb-tile {
@@ -1851,6 +1956,11 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+
+  @media (max-width: 600px) {
+    padding: 12px 14px;
+  }
 }
 
 .step-nav-btns {
@@ -1860,12 +1970,18 @@ textarea {
 
 /* ==================== RIGHT GALLERY-WALL PREVIEW STAGE ==================== */
 .preview-stage {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   padding: 18px 24px 28px;
   background-color: rgba(250, 246, 244, 0.85);
   background-image: radial-gradient(rgba(184, 41, 72, 0.13) 1px, transparent 1px);
   background-size: 20px 20px;
+
+  @media (max-width: 600px) {
+    padding: 14px 12px 20px;
+  }
 }
 
 .stage-toolbar {
@@ -1875,6 +1991,28 @@ textarea {
   gap: 12px;
   margin-bottom: 18px;
   flex-wrap: wrap;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 14px;
+
+    .device-segmented {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      button {
+        justify-content: center;
+      }
+    }
+
+    .stage-expand-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 }
 
 .device-segmented {
@@ -1926,6 +2064,8 @@ textarea {
 
 .stage-canvas {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1934,7 +2074,7 @@ textarea {
 /* Realistic Phone Bezel */
 .phone-mockup {
   position: relative;
-  width: 394px;
+  width: min(394px, 100%);
   max-width: 100%;
   height: min(740px, calc(100vh - 208px));
   min-height: 540px;
@@ -1944,6 +2084,15 @@ textarea {
   box-shadow: 0 26px 60px rgba(27, 25, 23, 0.24), inset 0 0 0 2px #3A3631;
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 600px) {
+    width: 100%;
+    max-width: 340px;
+    height: 600px;
+    min-height: 460px;
+    padding: 8px;
+    border-radius: 32px;
+  }
 }
 
 .phone-notch {
@@ -1956,6 +2105,12 @@ textarea {
   border-radius: 999px;
   background-color: #141311;
   z-index: 5;
+
+  @media (max-width: 600px) {
+    top: 14px;
+    width: 76px;
+    height: 18px;
+  }
 }
 
 .phone-screen {
@@ -1965,6 +2120,10 @@ textarea {
   overflow-x: hidden;
   background-color: #FFFFFF;
   scrollbar-width: thin;
+
+  @media (max-width: 600px) {
+    border-radius: 25px;
+  }
 }
 
 /* Realistic Browser Frame */
@@ -1980,6 +2139,11 @@ textarea {
   box-shadow: 0 22px 54px rgba(27, 25, 23, 0.14);
   display: flex;
   flex-direction: column;
+
+  @media (max-width: 600px) {
+    height: 520px;
+    min-height: 420px;
+  }
 }
 
 .browser-chrome {
@@ -2083,8 +2247,8 @@ textarea {
 
 .wedding-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
 }
 
 .wedding-card {
@@ -2226,6 +2390,11 @@ textarea {
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 14px;
   margin-bottom: 24px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 }
 
 .kpi-tile {
@@ -2290,7 +2459,7 @@ textarea {
 
 .wishes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
 
@@ -2338,6 +2507,14 @@ textarea {
   display: flex;
   flex-direction: column;
   box-shadow: 0 30px 80px rgba(36, 31, 33, 0.3);
+
+  @media (max-width: 680px) {
+    width: 100vw;
+    max-width: 100vw !important;
+    height: 100dvh;
+    max-height: 100dvh !important;
+    border-radius: 0;
+  }
 }
 
 .demo-popup-bar {
@@ -2350,6 +2527,15 @@ textarea {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+
+  @media (max-width: 680px) {
+    padding: 10px 12px;
+    gap: 8px;
+
+    .device-segmented {
+      display: none;
+    }
+  }
 }
 
 .demo-popup-left {
@@ -2427,15 +2613,27 @@ textarea {
   }
 
   &.device-mobile .demo-popup-frame {
-    width: 390px;
+    width: min(390px, 100%);
     border: 10px solid #1C1B18;
     border-radius: 36px;
   }
 
   &.device-tablet .demo-popup-frame {
-    width: 768px;
+    width: min(768px, 100%);
     border: 8px solid #1C1B18;
     border-radius: 20px;
+  }
+
+  @media (max-width: 680px) {
+    padding: 10px;
+
+    .demo-popup-frame,
+    &.device-mobile .demo-popup-frame,
+    &.device-tablet .demo-popup-frame {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+    }
   }
 }
 
@@ -2513,7 +2711,12 @@ textarea {
 
   input {
     flex: 1;
+    min-width: 0;
     font-size: 0.81rem;
+  }
+
+  @media (max-width: 480px) {
+    flex-direction: column;
   }
 }
 
