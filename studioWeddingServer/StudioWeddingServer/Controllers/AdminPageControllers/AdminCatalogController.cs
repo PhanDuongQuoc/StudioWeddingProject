@@ -1,11 +1,14 @@
 using System.Globalization;
+using System.Security.Claims;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudioWeddingServer.DTOs.AdminPageDTOs;
+using StudioWeddingServer.DTOs.NotificationDTOs;
 using StudioWeddingServer.Models;
+using StudioWeddingServer.Services.NotificationServices;
 
 namespace StudioWeddingServer.Controllers.AdminPageControllers;
 
@@ -15,10 +18,14 @@ namespace StudioWeddingServer.Controllers.AdminPageControllers;
 public class AdminCatalogController : ControllerBase
 {
     private readonly StudioWeddingDbContext _context;
+    private readonly INotificationService _notificationService;
 
-    public AdminCatalogController(StudioWeddingDbContext context)
+    public AdminCatalogController(
+        StudioWeddingDbContext context,
+        INotificationService notificationService)
     {
         _context = context;
+        _notificationService = notificationService;
     }
 
     // ==================== SERVICES ====================
@@ -140,6 +147,25 @@ public class AdminCatalogController : ControllerBase
 
         _context.Services.Add(entity);
         await _context.SaveChangesAsync();
+
+        if (entity.IsActive)
+        {
+            var priceText = string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} đ", entity.Price);
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "SERVICE",
+                ActionType = "CREATED",
+                Title = $"Dịch vụ cưới mới: {entity.Name}",
+                Message = !string.IsNullOrWhiteSpace(entity.Description)
+                    ? entity.Description
+                    : $"Giá tham khảo {priceText} — Xem chi tiết dịch vụ mới tại Hỷ Sự Studio.",
+                ThumbnailUrl = entity.ImageUrl,
+                LinkUrl = $"/dich-vu/{entity.Slug}",
+                EntityId = entity.ServiceId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã thêm dịch vụ mới.", serviceId = entity.ServiceId });
     }
 
@@ -169,6 +195,23 @@ public class AdminCatalogController : ControllerBase
         entity.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
+
+        if (entity.IsActive)
+        {
+            var priceText = string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} đ", entity.Price);
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "SERVICE",
+                ActionType = "UPDATED",
+                Title = $"Cập nhật dịch vụ: {entity.Name}",
+                Message = $"Mức giá hiện tại {priceText} — Thông tin dịch vụ vừa được cập nhật mới.",
+                ThumbnailUrl = entity.ImageUrl,
+                LinkUrl = $"/dich-vu/{entity.Slug}",
+                EntityId = entity.ServiceId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã cập nhật dịch vụ." });
     }
 
@@ -326,6 +369,24 @@ public class AdminCatalogController : ControllerBase
             await _context.SaveChangesAsync();
         }
 
+        if (pkg.IsActive)
+        {
+            var priceText = string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} đ", pkg.Price);
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "PACKAGE",
+                ActionType = "CREATED",
+                Title = $"Gói cưới mới: {pkg.Name}",
+                Message = !string.IsNullOrWhiteSpace(pkg.Description)
+                    ? pkg.Description
+                    : $"Trọn gói {priceText} — Khám phá quyền lợi ưu đãi mới cho ngày trọng đại.",
+                ThumbnailUrl = pkg.ImageUrl,
+                LinkUrl = $"/goi-cuoi/{pkg.Slug}",
+                EntityId = pkg.PackageId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã tạo gói cưới mới.", packageId = pkg.PackageId });
     }
 
@@ -375,6 +436,23 @@ public class AdminCatalogController : ControllerBase
         }
 
         await _context.SaveChangesAsync();
+
+        if (pkg.IsActive)
+        {
+            var priceText = string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} đ", pkg.Price);
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "PACKAGE",
+                ActionType = "UPDATED",
+                Title = $"Cập nhật gói cưới: {pkg.Name}",
+                Message = $"Trọn gói {priceText} — Chi tiết và ưu đãi gói cưới vừa được cập nhật.",
+                ThumbnailUrl = pkg.ImageUrl,
+                LinkUrl = $"/goi-cuoi/{pkg.Slug}",
+                EntityId = pkg.PackageId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã cập nhật gói cưới." });
     }
 
@@ -404,6 +482,12 @@ public class AdminCatalogController : ControllerBase
         _context.Packages.Remove(pkg);
         await _context.SaveChangesAsync();
         return Ok(new { success = true, message = "Đã xóa gói cưới." });
+    }
+
+    private Guid? TryGetCurrentUserId()
+    {
+        var raw = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return Guid.TryParse(raw, out var id) ? id : null;
     }
 
     private async Task<string> EnsureUniqueServiceSlugAsync(string baseSlug, long? excludeId)

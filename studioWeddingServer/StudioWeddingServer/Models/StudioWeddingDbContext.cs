@@ -6,10 +6,6 @@ namespace StudioWeddingServer.Models;
 
 public partial class StudioWeddingDbContext : DbContext
 {
-    public StudioWeddingDbContext()
-    {
-    }
-
     public StudioWeddingDbContext(DbContextOptions<StudioWeddingDbContext> options)
         : base(options)
     {
@@ -35,6 +31,8 @@ public partial class StudioWeddingDbContext : DbContext
 
     public virtual DbSet<ImageBanner> ImageBanners { get; set; }
 
+    public virtual DbSet<Notification> Notifications { get; set; }
+
     public virtual DbSet<Package> Packages { get; set; }
 
     public virtual DbSet<PackageService> PackageServices { get; set; }
@@ -56,6 +54,8 @@ public partial class StudioWeddingDbContext : DbContext
     public virtual DbSet<Service> Services { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
+
+    public virtual DbSet<UserNotificationRead> UserNotificationReads { get; set; }
 
     public virtual DbSet<UserRole> UserRoles { get; set; }
 
@@ -489,6 +489,53 @@ public partial class StudioWeddingDbContext : DbContext
                 .HasConstraintName("fk_image_banners_banner");
         });
 
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            entity.HasKey(e => e.NotificationId).HasName("notifications_pkey");
+
+            entity.ToTable("notifications");
+
+            entity.HasIndex(e => new { e.IsActive, e.TargetUserId, e.CreatedAt }, "idx_notifications_active_feed").IsDescending(false, false, true);
+
+            entity.HasIndex(e => new { e.EventType, e.EntityId }, "idx_notifications_event_entity");
+
+            entity.Property(e => e.NotificationId).HasColumnName("notification_id");
+            entity.Property(e => e.ActionType)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("'CREATED'::character varying")
+                .HasColumnName("action_type");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("created_at");
+            entity.Property(e => e.CreatedBy).HasColumnName("created_by");
+            entity.Property(e => e.EntityId).HasColumnName("entity_id");
+            entity.Property(e => e.EventType)
+                .HasMaxLength(40)
+                .HasColumnName("event_type");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.LinkUrl)
+                .HasMaxLength(255)
+                .HasColumnName("link_url");
+            entity.Property(e => e.Message).HasColumnName("message");
+            entity.Property(e => e.TargetUserId).HasColumnName("target_user_id");
+            entity.Property(e => e.ThumbnailUrl).HasColumnName("thumbnail_url");
+            entity.Property(e => e.Title)
+                .HasMaxLength(220)
+                .HasColumnName("title");
+
+            entity.HasOne(d => d.CreatedByNavigation).WithMany(p => p.NotificationCreatedByNavigations)
+                .HasForeignKey(d => d.CreatedBy)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("fk_notifications_created_by");
+
+            entity.HasOne(d => d.TargetUser).WithMany(p => p.NotificationTargetUsers)
+                .HasForeignKey(d => d.TargetUserId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("fk_notifications_target_user");
+        });
+
         modelBuilder.Entity<Package>(entity =>
         {
             entity.HasKey(e => e.PackageId).HasName("packages_pkey");
@@ -802,6 +849,33 @@ public partial class StudioWeddingDbContext : DbContext
             entity.Property(e => e.Username)
                 .HasMaxLength(100)
                 .HasColumnName("username");
+        });
+
+        modelBuilder.Entity<UserNotificationRead>(entity =>
+        {
+            entity.HasKey(e => new { e.UserId, e.NotificationId }).HasName("pk_user_notification_reads");
+
+            entity.ToTable("user_notification_reads");
+
+            entity.HasIndex(e => new { e.UserId, e.ReadAt }, "idx_unr_user_read_at").IsDescending(false, true);
+
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.NotificationId).HasColumnName("notification_id");
+            entity.Property(e => e.DeletedAt).HasColumnName("deleted_at");
+            entity.Property(e => e.IsDeleted)
+                .HasDefaultValue(false)
+                .HasColumnName("is_deleted");
+            entity.Property(e => e.ReadAt)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP")
+                .HasColumnName("read_at");
+
+            entity.HasOne(d => d.Notification).WithMany(p => p.UserNotificationReads)
+                .HasForeignKey(d => d.NotificationId)
+                .HasConstraintName("fk_unr_notification");
+
+            entity.HasOne(d => d.User).WithMany(p => p.UserNotificationReads)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("fk_unr_user");
         });
 
         modelBuilder.Entity<UserRole>(entity =>

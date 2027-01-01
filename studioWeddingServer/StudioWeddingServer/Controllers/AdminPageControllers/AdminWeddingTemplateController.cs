@@ -1,9 +1,12 @@
+using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudioWeddingServer.DTOs.AdminPageDTOs;
+using StudioWeddingServer.DTOs.NotificationDTOs;
 using StudioWeddingServer.Models;
+using StudioWeddingServer.Services.NotificationServices;
 
 namespace StudioWeddingServer.Controllers.AdminPageControllers;
 
@@ -13,10 +16,14 @@ namespace StudioWeddingServer.Controllers.AdminPageControllers;
 public class AdminWeddingTemplateController : ControllerBase
 {
     private readonly StudioWeddingDbContext _context;
+    private readonly INotificationService _notificationService;
 
-    public AdminWeddingTemplateController(StudioWeddingDbContext context)
+    public AdminWeddingTemplateController(
+        StudioWeddingDbContext context,
+        INotificationService notificationService)
     {
         _context = context;
+        _notificationService = notificationService;
     }
 
     [HttpGet]
@@ -124,6 +131,23 @@ public class AdminWeddingTemplateController : ControllerBase
         _context.WeddingTemplates.Add(entity);
         await _context.SaveChangesAsync();
 
+        if (entity.IsActive)
+        {
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "WEDDING_TEMPLATE",
+                ActionType = "CREATED",
+                Title = $"Mẫu thiệp cưới mới: {entity.Name}",
+                Message = !string.IsNullOrWhiteSpace(entity.Description)
+                    ? entity.Description
+                    : $"Phong cách {entity.Category} vừa ra mắt — Trải nghiệm thiết kế thiệp online ngay.",
+                ThumbnailUrl = entity.PreviewImageUrl,
+                LinkUrl = "/mau-thiep-cuoi",
+                EntityId = entity.TemplateId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã tạo mẫu thiệp cưới mới.", templateId = entity.TemplateId });
     }
 
@@ -161,6 +185,22 @@ public class AdminWeddingTemplateController : ControllerBase
         entity.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
+
+        if (entity.IsActive)
+        {
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "WEDDING_TEMPLATE",
+                ActionType = "UPDATED",
+                Title = $"Cập nhật mẫu thiệp: {entity.Name}",
+                Message = $"Mẫu thiệp phong cách {entity.Category} vừa được làm mới chi tiết hiển thị.",
+                ThumbnailUrl = entity.PreviewImageUrl,
+                LinkUrl = "/mau-thiep-cuoi",
+                EntityId = entity.TemplateId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã cập nhật mẫu thiệp cưới." });
     }
 
@@ -297,6 +337,12 @@ public class AdminWeddingTemplateController : ControllerBase
         _context.CoupleWeddings.Remove(entity);
         await _context.SaveChangesAsync();
         return Ok(new { success = true, message = "Đã xóa trang thiệp cưới." });
+    }
+
+    private Guid? TryGetCurrentUserId()
+    {
+        var raw = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return Guid.TryParse(raw, out var id) ? id : null;
     }
 
     private static string NormalizeJson(string? raw)
