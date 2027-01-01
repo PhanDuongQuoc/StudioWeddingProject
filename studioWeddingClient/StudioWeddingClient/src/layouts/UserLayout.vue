@@ -21,6 +21,7 @@
     </div>
 
     <AppHeader />
+    <NotificationToastStack />
     <div class="layout-main-content">
       <router-view #default="{ Component }">
         <transition name="film-dissolve" mode="out-in">
@@ -34,11 +35,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
 import FloatingContactWidget from '@/components/common/FloatingContactWidget.vue'
+import NotificationToastStack from '@/components/common/NotificationToastStack.vue'
+import { useNotificationStore } from '@/stores/notificationStore'
+import { useAuthStore } from '@/stores/authStore'
 
+const notificationStore = useNotificationStore()
+const authStore = useAuthStore()
 const scrollProgress = ref(0)
 let rafId: number | null = null
 
@@ -52,14 +58,24 @@ function updateScrollProgress() {
   })
 }
 
+watch(
+  () => authStore.token,
+  () => {
+    void notificationStore.restartRealtime()
+  }
+)
+
 onMounted(() => {
   window.addEventListener('scroll', updateScrollProgress, { passive: true })
   updateScrollProgress()
+  void notificationStore.fetchFeed()
+  void notificationStore.startRealtime()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateScrollProgress)
   if (rafId !== null) cancelAnimationFrame(rafId)
+  void notificationStore.stopRealtime()
 })
 </script>
 

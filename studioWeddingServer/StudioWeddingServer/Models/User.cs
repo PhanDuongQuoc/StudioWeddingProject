@@ -29,5 +29,11 @@ public partial class User
 
     public virtual ICollection<Customer> Customers { get; set; } = new List<Customer>();
 
+    public virtual ICollection<Notification> NotificationCreatedByNavigations { get; set; } = new List<Notification>();
+
+    public virtual ICollection<Notification> NotificationTargetUsers { get; set; } = new List<Notification>();
+
+    public virtual ICollection<UserNotificationRead> UserNotificationReads { get; set; } = new List<UserNotificationRead>();
+
     public virtual ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 }
