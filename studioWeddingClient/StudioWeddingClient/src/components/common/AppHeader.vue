@@ -42,6 +42,8 @@
 
         <!-- Utility Actions -->
         <div class="header-right">
+        <NotificationBellPopover />
+
         <router-link to="/dat-lich" class="cart-icon-btn" aria-label="Giỏ đặt lịch cưới" title="Giỏ đặt lịch cưới">
           <i class="fa-solid fa-bag-shopping"></i>
           <span v-if="cartStore.totalQuantity > 0" class="cart-badge">{{ cartStore.totalQuantity }}</span>
@@ -49,11 +51,20 @@
 
         <!-- Authenticated User Menu -->
         <div v-if="authStore.isAuthenticated" class="user-auth-menu">
-          <q-btn-dropdown flat dense no-caps class="user-dropdown-btn" content-class="vintage-menu-popup">
+          <q-btn-dropdown
+            flat
+            dense
+            no-caps
+            no-icon-animation
+            dropdown-icon="none"
+            class="user-dropdown-btn"
+            content-class="vintage-menu-popup"
+          >
             <template #label>
               <div class="user-pill">
                 <span class="user-avatar">{{ userInitials }}</span>
                 <span class="user-name desktop-only">{{ authStore.currentUser?.fullName || authStore.currentUser?.username }}</span>
+                <i class="fa-solid fa-chevron-down user-pill-chevron desktop-only" aria-hidden="true"></i>
               </div>
             </template>
             <q-list class="user-menu-list">
@@ -281,6 +292,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
 import { useBookingCartStore } from '@/stores/bookingCartStore'
+import NotificationBellPopover from '@/components/common/NotificationBellPopover.vue'
 import { useQuasar } from 'quasar'
 
 const router = useRouter()
@@ -348,9 +360,9 @@ async function handleLogout() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
-  padding: 10px 22px;
+  padding: 9px 18px;
   background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(235, 224, 226, 0.9);
@@ -359,6 +371,7 @@ async function handleLogout() {
 
   @media (max-width: 768px) {
     padding: 9px 14px;
+    gap: 10px;
   }
 }
 
@@ -385,9 +398,10 @@ async function handleLogout() {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.65vw, 24px);
+  gap: clamp(10px, 1.3vw, 20px);
+  min-width: 0;
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     display: none;
   }
 
@@ -395,7 +409,7 @@ async function handleLogout() {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.85rem;
+    font-size: clamp(0.8rem, 0.88vw, 0.85rem);
     font-weight: 400;
     color: var(--color-ink-soft);
     position: relative;
@@ -457,11 +471,11 @@ async function handleLogout() {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
 
   .desktop-only {
-    @media (max-width: 1080px) {
+    @media (max-width: 1180px) {
       display: none !important;
     }
   }
@@ -521,17 +535,42 @@ async function handleLogout() {
   }
 
   .user-auth-menu {
+    display: inline-flex;
+    align-items: center;
+
+    .user-dropdown-btn {
+      padding: 0;
+      min-height: 0;
+      min-width: 0;
+      border-radius: 999px;
+
+      :deep(.q-btn__content) {
+        gap: 0;
+        flex-wrap: nowrap;
+      }
+
+      :deep(.q-btn-dropdown__arrow) {
+        display: none;
+      }
+    }
+
     .user-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 3px 12px 3px 3px;
+      gap: 7px;
+      padding: 3px 11px 3px 3px;
       background-color: #FAF6F7;
       border: 1px solid var(--color-border);
-      border-radius: 99px;
+      border-radius: 999px;
       color: var(--color-ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
 
-      @media (max-width: 1080px) {
+      &:hover {
+        border-color: var(--color-blush-border);
+        background-color: var(--color-blush-soft);
+      }
+
+      @media (max-width: 1180px) {
         padding: 2px;
         border-radius: 50%;
       }
@@ -547,15 +586,23 @@ async function handleLogout() {
         justify-content: center;
         font-size: 0.78rem;
         font-weight: 600;
+        flex-shrink: 0;
       }
 
       .user-name {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 500;
-        max-width: 112px;
+        max-width: 96px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .user-pill-chevron {
+        font-size: 0.64rem;
+        color: var(--color-ink-soft);
+        margin-left: 1px;
+        flex-shrink: 0;
       }
     }
   }
@@ -571,7 +618,7 @@ async function handleLogout() {
     height: 38px;
     font-size: 1rem;
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1180px) {
       display: inline-flex;
       align-items: center;
       justify-content: center;

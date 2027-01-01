@@ -1,11 +1,14 @@
 using System.Globalization;
+using System.Security.Claims;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudioWeddingServer.DTOs.AdminPageDTOs;
+using StudioWeddingServer.DTOs.NotificationDTOs;
 using StudioWeddingServer.Models;
+using StudioWeddingServer.Services.NotificationServices;
 
 namespace StudioWeddingServer.Controllers.AdminPageControllers;
 
@@ -15,10 +18,14 @@ namespace StudioWeddingServer.Controllers.AdminPageControllers;
 public class AdminPortfolioController : ControllerBase
 {
     private readonly StudioWeddingDbContext _context;
+    private readonly INotificationService _notificationService;
 
-    public AdminPortfolioController(StudioWeddingDbContext context)
+    public AdminPortfolioController(
+        StudioWeddingDbContext context,
+        INotificationService notificationService)
     {
         _context = context;
+        _notificationService = notificationService;
     }
 
     // ==================== CATEGORIES ====================
@@ -258,6 +265,23 @@ public class AdminPortfolioController : ControllerBase
         _context.Albums.Add(album);
         await _context.SaveChangesAsync();
 
+        if (album.IsActive)
+        {
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "ALBUM",
+                ActionType = "CREATED",
+                Title = $"Album ảnh cưới mới: {album.Title}",
+                Message = !string.IsNullOrWhiteSpace(album.Description)
+                    ? album.Description
+                    : "Bộ ảnh cưới mới vừa được đăng tải trên thư viện Hỷ Sự Studio.",
+                ThumbnailUrl = album.CoverImageUrl,
+                LinkUrl = $"/album/{album.Slug}",
+                EntityId = album.AlbumId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã tạo Album mới thành công.", albumId = album.AlbumId });
     }
 
@@ -294,6 +318,24 @@ public class AdminPortfolioController : ControllerBase
         album.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
+
+        if (album.IsActive)
+        {
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "ALBUM",
+                ActionType = "UPDATED",
+                Title = $"Cập nhật album: {album.Title}",
+                Message = !string.IsNullOrWhiteSpace(album.Description)
+                    ? album.Description
+                    : "Album ảnh cưới vừa được cập nhật thêm hình ảnh và thông tin mới.",
+                ThumbnailUrl = album.CoverImageUrl,
+                LinkUrl = $"/album/{album.Slug}",
+                EntityId = album.AlbumId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã cập nhật Album." });
     }
 
@@ -501,6 +543,12 @@ public class AdminPortfolioController : ControllerBase
     }
 
     // ==================== HELPERS ====================
+
+    private Guid? TryGetCurrentUserId()
+    {
+        var raw = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return Guid.TryParse(raw, out var id) ? id : null;
+    }
 
     private async Task<string> EnsureUniqueCategorySlugAsync(string baseSlug, long? excludeId)
     {

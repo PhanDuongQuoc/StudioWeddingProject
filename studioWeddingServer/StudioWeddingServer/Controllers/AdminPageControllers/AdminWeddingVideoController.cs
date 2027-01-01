@@ -1,11 +1,14 @@
 using System.Globalization;
+using System.Security.Claims;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudioWeddingServer.DTOs.AdminPageDTOs;
+using StudioWeddingServer.DTOs.NotificationDTOs;
 using StudioWeddingServer.Models;
+using StudioWeddingServer.Services.NotificationServices;
 
 namespace StudioWeddingServer.Controllers.AdminPageControllers;
 
@@ -15,10 +18,14 @@ namespace StudioWeddingServer.Controllers.AdminPageControllers;
 public class AdminWeddingVideoController : ControllerBase
 {
     private readonly StudioWeddingDbContext _context;
+    private readonly INotificationService _notificationService;
 
-    public AdminWeddingVideoController(StudioWeddingDbContext context)
+    public AdminWeddingVideoController(
+        StudioWeddingDbContext context,
+        INotificationService notificationService)
     {
         _context = context;
+        _notificationService = notificationService;
     }
 
     // ==================== WEDDING VIDEOS CRUD ====================
@@ -191,6 +198,27 @@ public class AdminWeddingVideoController : ControllerBase
         _context.WeddingVideos.Add(entity);
         await _context.SaveChangesAsync();
 
+        if (entity.IsActive)
+        {
+            var subtitle = !string.IsNullOrWhiteSpace(entity.CoupleName)
+                ? $"Thước phim mới của {entity.CoupleName} vừa ra mắt tại Hỷ Sự Studio."
+                : !string.IsNullOrWhiteSpace(entity.Description)
+                    ? entity.Description
+                    : "Khám phá thước phim cưới mới nhất vừa được đăng tải tại Hỷ Sự Studio.";
+
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "VIDEO",
+                ActionType = "CREATED",
+                Title = $"Video cưới mới: {entity.Title}",
+                Message = subtitle,
+                ThumbnailUrl = entity.ThumbnailUrl,
+                LinkUrl = $"/video-cuoi/{entity.Slug}",
+                EntityId = entity.VideoId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
+
         return Ok(new { success = true, message = "Đã thêm video cưới mới.", videoId = entity.VideoId, slug = entity.Slug });
     }
 
@@ -250,6 +278,23 @@ public class AdminWeddingVideoController : ControllerBase
         entity.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
+
+        if (entity.IsActive)
+        {
+            await _notificationService.PublishAsync(new PublishNotificationRequest
+            {
+                EventType = "VIDEO",
+                ActionType = "UPDATED",
+                Title = $"Cập nhật video cưới: {entity.Title}",
+                Message = !string.IsNullOrWhiteSpace(entity.Description)
+                    ? entity.Description
+                    : "Video cưới vừa được cập nhật thông tin và chất lượng hiển thị mới.",
+                ThumbnailUrl = entity.ThumbnailUrl,
+                LinkUrl = $"/video-cuoi/{entity.Slug}",
+                EntityId = entity.VideoId,
+                CreatedBy = TryGetCurrentUserId()
+            });
+        }
 
         return Ok(new { success = true, message = "Đã cập nhật video cưới." });
     }
@@ -387,6 +432,12 @@ public class AdminWeddingVideoController : ControllerBase
     }
 
     // ==================== HELPERS ====================
+
+    private Guid? TryGetCurrentUserId()
+    {
+        var raw = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return Guid.TryParse(raw, out var id) ? id : null;
+    }
 
     private static string NormalizeSource(string? source)
     {
