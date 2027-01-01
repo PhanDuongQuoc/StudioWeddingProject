@@ -1,13 +1,26 @@
 using System.Text;
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.IdentityModel.Tokens;
 using StudioWeddingServer.DTOs.UserPageDTOs.AuthDTOs;
+using StudioWeddingServer.Filters;
 using StudioWeddingServer.Hubs;
+using StudioWeddingServer.Middlewares;
 using StudioWeddingServer.Models;
 using StudioWeddingServer.Services.AdminPageServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminAuthServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminBannerServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminBookingServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminCatalogServices;
 using StudioWeddingServer.Services.AdminPageServices.AdminChatBotServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminCustomerContactServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminPaymentServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminPortfolioServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminReviewServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminUserRoleServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminWeddingTemplateServices;
+using StudioWeddingServer.Services.AdminPageServices.AdminWeddingVideoServices;
 using StudioWeddingServer.Services.NotificationServices;
 using StudioWeddingServer.Tools.AdminPage;
 using StudioWeddingServer.Services.AuthServices.LoginServices;
@@ -33,8 +46,12 @@ using StudioWeddingServer.Services.UserPageServices.WeddingTemplateServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services
-builder.Services.AddControllers();
+// Add services + Global FluentValidation Action Filter
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<FluentValidationActionFilter>();
+});
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddSignalR();
 
 // Đăng ký MemoryCache (dùng để lưu OTP tạm thời)
@@ -66,7 +83,20 @@ builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IWeddingTemplateService, WeddingTemplateService>();
 builder.Services.AddScoped<IWeddingVideoService, WeddingVideoService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
+
+// Admin Page Services (tách Service layer đồng bộ như UserPageServices)
 builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
+builder.Services.AddScoped<IAdminAuthService, AdminAuthService>();
+builder.Services.AddScoped<IAdminPortfolioService, AdminPortfolioService>();
+builder.Services.AddScoped<IAdminCatalogService, AdminCatalogService>();
+builder.Services.AddScoped<IAdminWeddingVideoService, AdminWeddingVideoService>();
+builder.Services.AddScoped<IAdminWeddingTemplateService, AdminWeddingTemplateService>();
+builder.Services.AddScoped<IAdminBannerService, AdminBannerService>();
+builder.Services.AddScoped<IAdminBookingService, AdminBookingService>();
+builder.Services.AddScoped<IAdminPaymentService, AdminPaymentService>();
+builder.Services.AddScoped<IAdminReviewService, AdminReviewService>();
+builder.Services.AddScoped<IAdminCustomerContactService, AdminCustomerContactService>();
+builder.Services.AddScoped<IAdminUserRoleService, AdminUserRoleService>();
 builder.Services.AddScoped<JwtService>();
 
 // Gemini AI Client & Chatbot User (dùng trực tiếp Gemini API Key từ appsettings.json)
@@ -174,6 +204,8 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
 if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 {
     app.UseSwagger();
